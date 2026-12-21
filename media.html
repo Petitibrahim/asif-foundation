@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore news, announcements, photographs and videos from Aboubakar Swideek Islamic Foundation in Yaoundé, Cameroon.">
+  <title>Posts &amp; Media | ASIF</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">ASIF</a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="media.html" class="active">Posts &amp; Media</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-banner">
+      <p class="eyebrow">DISCOVER LIFE AT ASIF</p>
+      <h1>Posts &amp; Media Centre</h1>
+      <p>News, announcements, photographs and moments from our foundation.</p>
+    </section>
+
+    <!-- FOUNDATION INTRODUCTION -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">OUR COMMUNITY</p>
+          <h2>Welcome to the ASIF Media Centre</h2>
+          <p>
+            Discover activities, educational moments and updates
+            from Aboubakar Swideek Islamic Foundation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTS AND ANNOUNCEMENTS -->
+    <section class="section strengths-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">LATEST UPDATES</p>
+          <h2>Foundation News &amp; Announcements</h2>
+          <p>
+            Read updates and important announcements from ASIF.
+          </p>
+        </div>
+
+        <div id="postsFeed" class="media-grid">
+          <p>No posts have been published yet.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAMPUS PHOTO GALLERY -->
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">PHOTO GALLERY</p>
+          <h2>Life at ASIF</h2>
+          <p>
+            A look at our educational environment, accommodation
+            and student activities.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="media-item">
+            <img src="701033.jpg" alt="ASIF students and educational activities">
+            <p>Our educational environment</p>
+          </div>
+
+          <div class="media-item">
+            <img src="701034.jpg" alt="ASIF learning activities">
+            <p>Learning and development</p>
+          </div>
+
+          <div class="media-item">
+            <img src="701035.jpg" alt="Meals and nutrition at ASIF">
+            <p>Meals and nutrition</p>
+          </div>
+
+          <div class="media-item">
+            <img src="701036.jpg" alt="ASIF programme information">
+            <p>Our educational programmes</p>
+          </div>
+
+          <div class="media-item">
+            <img src="701037.jpg" alt="ASIF campus and students">
+            <p>Life within our foundation</p>
+          </div>
+
+          <div class="media-item">
+            <img src="701039.jpg" alt="ASIF boarding accommodation">
+            <p>Boarding accommodation</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIDEO GALLERY -->
+    <section class="section strengths-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">WATCH ASIF</p>
+          <h2>Videos &amp; Highlights</h2>
+          <p>
+            Watch videos and highlights from our foundation.
+          </p>
+        </div>
+
+        <div id="uploadedVideosGrid" class="media-grid">
+          <p>Videos will appear here when available.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MEDIA SUBMISSION AREA -->
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">MEDIA MANAGEMENT</p>
+          <h2>Content Submission Area</h2>
+          <p>
+            These forms are prepared for the foundation's content
+            management workflow. Online administrator approval and
+            shared publishing will be connected separately.
+          </p>
+        </div>
+
+        <!-- NEW POST -->
+        <div class="upload-section">
+          <h2>Publish a Foundation Update</h2>
+
+          <form id="postForm" class="form-card">
+
+            <div class="form-group">
+              <label for="postTitle">Post Title</label>
+              <input
+                type="text"
+                id="postTitle"
+                placeholder="Enter the announcement title"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="postAuthor">Author</label>
+              <input
+                type="text"
+                id="postAuthor"
+                placeholder="Author or department">
+            </div>
+
+            <div class="form-group">
+              <label for="postBody">Post Content</label>
+              <textarea
+                id="postBody"
+                placeholder="Write your foundation update..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Save Post
+            </button>
+
+          </form>
+        </div>
+
+        <!-- IMAGE UPLOAD -->
+        <div class="upload-section">
+          <h2>Upload a Photograph</h2>
+
+          <form id="imageUploadForm" class="form-card">
+
+            <div class="form-group">
+              <label for="imageCaption">Photo Caption</label>
+              <input
+                type="text"
+                id="imageCaption"
+                placeholder="Describe the photograph">
+            </div>
+
+            <div class="form-group">
+              <label for="imageFile">Select Photograph</label>
+              <input
+                type="file"
+                id="imageFile"
+                accept="image/*"
+                required>
+            </div>
+
+            <p>Maximum image size: 2 MB.</p>
+
+            <button type="submit" class="btn btn-primary">
+              Save Photograph
+            </button>
+
+          </form>
+
+          <div id="uploadedImagesGrid" class="media-grid"
+            style="margin-top: 25px;">
+          </div>
+        </div>
+
+        <!-- VIDEO UPLOAD -->
+        <div class="upload-section">
+          <h2>Add a Video</h2>
+
+          <form id="videoUploadForm" class="form-card">
+
+            <div class="form-group">
+              <label for="videoCaption">Video Caption</label>
+              <input
+                type="text"
+                id="videoCaption"
+                placeholder="Describe the video">
+            </div>
+
+            <div class="form-group">
+              <label for="videoFile">Select Video</label>
+              <input
+                type="file"
+                id="videoFile"
+                accept="video/*"
+                required>
+            </div>
+
+            <p>Maximum video size: 20 MB.</p>
+
+            <button type="submit" class="btn btn-primary">
+              Preview Video
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section admissions-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">STAY CONNECTED</p>
+          <h2>Connect with ASIF</h2>
+          <p>
+            For enquiries, further information or official updates,
+            contact the foundation directly.
+          </p>
+          <a href="contact.html" class="btn btn-primary">
+            Contact the Foundation
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3>Aboubakar Swideek Islamic Foundation</h3>
+      <p>Faith • Knowledge • Excellence</p>
+      <p>Mimboman Carrefour Onambele, Yaoundé, Cameroon.</p>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="media.html">Posts &amp; Media</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <p>&copy; <span id="year"></span> ASIF. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float"
+    href="https://wa.me/237694889703"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contact ASIF on WhatsApp">
+    WhatsApp
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
