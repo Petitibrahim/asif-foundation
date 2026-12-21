@@ -283,9 +283,10 @@
         const session = sessionData.session;
 
         if (!session) {
-          window.location.replace("admin.html");
-          return;
-        }
+  loading.textContent =
+    "ERROR: No active Supabase session was found. Please check browser session storage.";
+  return;
+}
 
         const { data: admin, error: adminError } =
           await supabaseClient
@@ -296,11 +297,23 @@
 
         if (adminError) throw adminError;
 
-        if (!admin || admin.role !== "owner" || !admin.active) {
-          await supabaseClient.auth.signOut();
-          window.location.replace("admin.html");
-          return;
-        }
+        if (!admin) {
+  loading.textContent =
+    "ERROR: Your account has no matching record in admin_users.";
+  return;
+}
+
+if (admin.role !== "owner") {
+  loading.textContent =
+    "ERROR: Your database role is not owner. Current role: " + admin.role;
+  return;
+}
+
+if (!admin.active) {
+  loading.textContent =
+    "ERROR: Your owner account is inactive.";
+  return;
+}
 
         document.getElementById("ownerEmail").textContent =
           session.user.email || "Owner";
