@@ -1384,3 +1384,59 @@ li {
   }
 }
 
+/* FULL ASIF LOGO HOMEPAGE BACKGROUND */
+
+body.home-page {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+body.home-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255,255,255,.82), rgba(255,255,255,.82)),
+    url("ASIF Islamic Foundation Logo.png") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.home-page main > .section {
+  background-color: rgba(255,255,255,.76);
+}
+
+.home-page .hero {
+  background: linear-gradient(
+    120deg,
+    rgba(7,31,62,.88),
+    rgba(10,46,92,.80),
+    rgba(7,83,160,.78)
+  );
+  animation: none;
+}
+
+.home-page .hero::before {
+  background-image: none;
+}
+
+.home-page .hero-foundation-name {
+  color: white;
+  font-size: clamp(1.65rem, 4.2vw, 3.15rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.home-page .hero-tagline {
+  color: var(--gold);
+  font-size: clamp(1.35rem, 3vw, 2.15rem);
+}
+
+.home-page .hero-arabic {
+  color: white;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: bold;
+  margin: 18px 0 24px;
+}
