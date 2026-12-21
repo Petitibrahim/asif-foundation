@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071f3e">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>ASIF Owner Login</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .admin-login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #071f3e, #0a2e5c);
+    }
+
+    .admin-login-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    }
+
+    .admin-login-card h1 {
+      color: #0a2e5c;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .admin-login-card .subtitle {
+      color: #687789;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .admin-login-card label {
+      display: block;
+      font-weight: 700;
+      margin: 16px 0 7px;
+      color: #263445;
+    }
+
+    .admin-login-card input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5df;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    .admin-login-card button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 9px;
+      background: #0a2e5c;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-login-card button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .admin-message {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-message.error {
+      display: block;
+      background: #fff0f0;
+      color: #a51d1d;
+    }
+
+    .admin-message.success {
+      display: block;
+      background: #eaf8ef;
+      color: #176b36;
+    }
+
+    .admin-back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #0a2e5c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="admin-login-page">
+
+    <section class="admin-login-card">
+
+      <h1>ASIF Administration</h1>
+
+      <p class="subtitle">
+        Secure owner access to the foundation website.
+      </p>
+
+      <form id="ownerLoginForm">
+
+        <label for="ownerEmail">Owner Email</label>
+
+        <input
+          type="email"
+          id="ownerEmail"
+          autocomplete="username"
+          placeholder="Enter your owner email"
+          required
+        >
+
+        <label for="ownerPassword">Password</label>
+
+        <input
+          type="password"
+          id="ownerPassword"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          Sign In
+        </button>
+
+      </form>
+
+      <div
+        id="adminMessage"
+        class="admin-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <a href="index.html" class="admin-back">
+        Return to ASIF Website
+      </a>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    "use strict";
+
+    const ASIF_SUPABASE_URL = "rndnkdnhqyderknmqaev";
+    const ASIF_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+
+    const supabaseClient = window.supabase.createClient(
+      ASIF_SUPABASE_URL,
+      ASIF_SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const loginForm = document.getElementById("ownerLoginForm");
+    const loginButton = document.getElementById("loginButton");
+    const adminMessage = document.getElementById("adminMessage");
+
+    function showMessage(message, type) {
+      adminMessage.textContent = message;
+      adminMessage.className = "admin-message " + type;
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Signing in...";
+
+      adminMessage.className = "admin-message";
+
+      const email = document.getElementById("ownerEmail").value.trim();
+      const password = document.getElementById("ownerPassword").value;
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        const { data: admin, error: adminError } = await supabaseClient
+          .from("admin_users")
+          .select("role, active")
+          .eq("user_id", data.user.id)
+          .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin || admin.role !== "owner" || !admin.active) {
+          await supabaseClient.auth.signOut();
+          throw new Error("This account does not have ASIF owner access.");
+        }
+
+        showMessage("Owner verified. Opening dashboard...", "success");
+
+        window.location.href = "dashboard.html";
+
+      } catch (error) {
+        showMessage(error.message || "Sign-in failed.", "error");
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In";
+      }
+    });
+  </script>
+
+</body>
+</html>
