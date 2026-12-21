@@ -1586,3 +1586,39 @@ body.home-page::before {
     font-size: 1.45rem;
   }
 }
+
+
+/* =========================================
+   MOBILE BANNER IMAGE SIZE CORRECTION
+   ========================================= */
+
+@media (max-width: 768px) {
+  .home-page .hero-banner {
+    min-height: 0;
+    padding: 45px 0;
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .home-page .hero-banner .hero-content {
+    padding: 20px 12px;
+  }
+
+  .home-page .hero-banner .hero-foundation-name {
+    font-size: clamp(1.35rem, 6vw, 2rem);
+  }
+
+  .home-page .hero-banner .hero-tagline {
+    font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  }
+
+  .home-page .hero-banner .hero-arabic {
+    font-size: 1.4rem;
+  }
+
+  .home-page .hero-banner .hero-description {
+    font-size: 0.95rem;
+  }
+}
