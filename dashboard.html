@@ -271,6 +271,7 @@
     );
 
     async function verifyOwnerAccess() {
+console.log("ASIF DASHBOARD CHECK STARTED");
       const loading = document.getElementById("dashboardLoading");
       const content = document.getElementById("dashboardContent");
 
@@ -281,6 +282,7 @@
         if (sessionError) throw sessionError;
 
         const session = sessionData.session;
+console.log("SESSION RESULT:", session);
 
         if (!session) {
   loading.textContent =
@@ -296,6 +298,7 @@
             .maybeSingle();
 
         if (adminError) throw adminError;
+console.log("ADMIN RESULT:", admin, adminError);
 
         if (!admin) {
   loading.textContent =
