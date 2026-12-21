@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071f3e">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>ASIF Owner Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f2f5f9;
+      color: #1c2b3a;
+      font-family: Arial, sans-serif;
+    }
+
+    .dashboard-header {
+      background: #071f3e;
+      color: white;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-header h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+
+    .dashboard-header p {
+      margin: 5px 0 0;
+      color: #c8d8e9;
+      font-size: 13px;
+    }
+
+    .logout-button {
+      background: #d94b4b;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .dashboard-container {
+      width: min(1150px, 94%);
+      margin: 28px auto;
+    }
+
+    .welcome-panel {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
+    }
+
+    .welcome-panel h2 {
+      color: #0a2e5c;
+      margin-top: 0;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 17px;
+    }
+
+    .dashboard-card {
+      background: white;
+      padding: 23px;
+      border-radius: 13px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
+    }
+
+    .dashboard-card h3 {
+      color: #0a2e5c;
+      margin: 0 0 10px;
+    }
+
+    .dashboard-card p {
+      color: #657487;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .dashboard-card a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #087f78;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .dashboard-card a:hover {
+      text-decoration: underline;
+    }
+
+    .dashboard-status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 9px;
+      background: #e8f5ed;
+      color: #176b36;
+      font-size: 14px;
+    }
+
+    .dashboard-footer {
+      text-align: center;
+      color: #788697;
+      padding: 30px 15px;
+      font-size: 13px;
+    }
+
+    #dashboardLoading {
+      text-align: center;
+      padding: 80px 20px;
+      color: #0a2e5c;
+      font-weight: bold;
+    }
+
+    #dashboardContent {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .dashboard-header {
+        align-items: flex-start;
+      }
+
+      .dashboard-header h1 {
+        font-size: 18px;
+      }
+
+      .dashboard-container {
+        margin-top: 18px;
+      }
+
+      .welcome-panel {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="dashboardLoading">
+    Verifying owner access...
+  </div>
+
+  <div id="dashboardContent">
+
+    <header class="dashboard-header">
+      <div>
+        <h1>ASIF Administration</h1>
+        <p>Owner Control Centre</p>
+      </div>
+
+      <button class="logout-button" id="logoutButton">
+        Sign Out
+      </button>
+    </header>
+
+    <main class="dashboard-container">
+
+      <section class="welcome-panel">
+        <h2>Welcome to the ASIF Dashboard</h2>
+
+        <p>
+          Manage the foundation's website, published information,
+          media, announcements and admission enquiries.
+        </p>
+
+        <p>
+          <strong>Signed in as:</strong>
+          <span id="ownerEmail">Loading...</span>
+        </p>
+
+        <div class="dashboard-status">
+          Owner access verified. Your administration session is active.
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+
+        <article class="dashboard-card">
+          <h3>Website Content</h3>
+          <p>
+            Manage information displayed across the ASIF website.
+          </p>
+          <a href="#website-content">Open Content Management</a>
+        </article>
+
+        <article class="dashboard-card">
+          <h3>Posts & Announcements</h3>
+          <p>
+            Create, edit, publish and remove foundation announcements.
+          </p>
+          <a href="#posts">Open Posts Management</a>
+        </article>
+
+        <article class="dashboard-card">
+          <h3>Media Library</h3>
+          <p>
+            Upload and manage website photographs and other media.
+          </p>
+          <a href="#media">Open Media Library</a>
+        </article>
+
+        <article class="dashboard-card">
+          <h3>Admission Enquiries</h3>
+          <p>
+            Review and manage enquiries submitted by visitors.
+          </p>
+          <a href="#enquiries">Open Enquiries</a>
+        </article>
+
+      </section>
+
+      <section class="dashboard-card" id="website-content" style="margin-top:22px;">
+        <h3>Website Content Management</h3>
+        <p>Content editing tools will be connected here.</p>
+      </section>
+
+      <section class="dashboard-card" id="posts" style="margin-top:18px;">
+        <h3>Posts & Announcements</h3>
+        <p>Post creation and publishing tools will be connected here.</p>
+      </section>
+
+      <section class="dashboard-card" id="media" style="margin-top:18px;">
+        <h3>Media Library</h3>
+        <p>Shared media upload and management tools will be connected here.</p>
+      </section>
+
+      <section class="dashboard-card" id="enquiries" style="margin-top:18px;">
+        <h3>Admission Enquiries</h3>
+        <p>Visitor enquiry management will be connected here.</p>
+      </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+      Aboubakar Swideek Islamic Foundation (ASIF)
+      <br>
+      Owner Administration Portal
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    "use strict";
+
+    const ASIF_SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+    const ASIF_SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+    const supabaseClient = window.supabase.createClient(
+      ASIF_SUPABASE_URL,
+      ASIF_SUPABASE_PUBLISHABLE_KEY
+    );
+
+    async function verifyOwnerAccess() {
+      const loading = document.getElementById("dashboardLoading");
+      const content = document.getElementById("dashboardContent");
+
+      try {
+        const { data: sessionData, error: sessionError } =
+          await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) {
+          window.location.replace("admin.html");
+          return;
+        }
+
+        const { data: admin, error: adminError } =
+          await supabaseClient
+            .from("admin_users")
+            .select("role, active")
+            .eq("user_id", session.user.id)
+            .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin || admin.role !== "owner" || !admin.active) {
+          await supabaseClient.auth.signOut();
+          window.location.replace("admin.html");
+          return;
+        }
+
+        document.getElementById("ownerEmail").textContent =
+          session.user.email || "Owner";
+
+        loading.style.display = "none";
+        content.style.display = "block";
+
+      } catch (error) {
+        loading.textContent =
+          "Unable to verify access. Please sign in again. " +
+          (error.message || "");
+
+        console.error("ASIF dashboard access error:", error);
+      }
+    }
+
+    document.getElementById("logoutButton").addEventListener(
+      "click",
+      async function() {
+        const button = this;
+        button.disabled = true;
+        button.textContent = "Signing out...";
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+          button.disabled = false;
+          button.textContent = "Sign Out";
+          alert("Sign-out failed: " + error.message);
+          return;
+        }
+
+        window.location.replace("admin.html");
+      }
+    );
+
+    verifyOwnerAccess();
+  </script>
+
+</body>
+</html>
