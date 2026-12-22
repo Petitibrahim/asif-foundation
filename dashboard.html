@@ -257,104 +257,114 @@
 
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script>
-    "use strict";
+<script>
+"use strict";
 
-    const ASIF_SUPABASE_URL = "rndnkdnhqyderknmqaev";
-    const ASIF_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+const ASIF_SUPABASE_URL = "rndnkdnhqyderknmqaev";
+const ASIF_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
 
-    const supabaseClient = window.supabase.createClient(
+const loading = document.getElementById("dashboardLoading");
+const content = document.getElementById("dashboardContent");
+
+function showError(message) {
+  loading.style.display = "block";
+  loading.textContent = message;
+  content.style.display = "none";
+}
+
+function withTimeout(promise, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(label + " timed out after 10 seconds.")), 10000)
+    )
+  ]);
+}
+
+async function verifyOwnerAccess() {
+  try {
+    loading.textContent = "Step 1/4: Checking Supabase library...";
+
+    if (!window.supabase) {
+      throw new Error("Supabase library did not load. Check your internet connection.");
+    }
+
+    loading.textContent = "Step 2/4: Connecting to Supabase...";
+
+    const client = window.supabase.createClient(
       ASIF_SUPABASE_URL,
       ASIF_SUPABASE_PUBLISHABLE_KEY
     );
 
-    async function verifyOwnerAccess() {
-console.log("ASIF DASHBOARD CHECK STARTED");
-      const loading = document.getElementById("dashboardLoading");
-      const content = document.getElementById("dashboardContent");
+    loading.textContent = "Step 3/4: Checking login session...";
 
-      try {
-        const { data: sessionData, error: sessionError } =
-          await supabaseClient.auth.getSession();
-
-        if (sessionError) throw sessionError;
-
-        const session = sessionData.session;
-console.log("SESSION RESULT:", session);
-
-        if (!session) {
-  loading.textContent =
-    "ERROR: No active Supabase session was found. Please check browser session storage.";
-  return;
-}
-
-        const { data: admin, error: adminError } =
-          await supabaseClient
-            .from("admin_users")
-            .select("role, active")
-            .eq("user_id", session.user.id)
-            .maybeSingle();
-
-        if (adminError) throw adminError;
-console.log("ADMIN RESULT:", admin, adminError);
-
-        if (!admin) {
-  loading.textContent =
-    "ERROR: Your account has no matching record in admin_users.";
-  return;
-}
-
-if (admin.role !== "owner") {
-  loading.textContent =
-    "ERROR: Your database role is not owner. Current role: " + admin.role;
-  return;
-}
-
-if (!admin.active) {
-  loading.textContent =
-    "ERROR: Your owner account is inactive.";
-  return;
-}
-
-        document.getElementById("ownerEmail").textContent =
-          session.user.email || "Owner";
-
-        loading.style.display = "none";
-        content.style.display = "block";
-
-      } catch (error) {
-        loading.textContent =
-          "Unable to verify access. Please sign in again. " +
-          (error.message || "");
-
-        console.error("ASIF dashboard access error:", error);
-      }
-    }
-
-    document.getElementById("logoutButton").addEventListener(
-      "click",
-      async function() {
-        const button = this;
-        button.disabled = true;
-        button.textContent = "Signing out...";
-
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) {
-          button.disabled = false;
-          button.textContent = "Sign Out";
-          alert("Sign-out failed: " + error.message);
-          return;
-        }
-
-        window.location.replace("admin.html");
-      }
+    const { data, error } = await withTimeout(
+      client.auth.getSession(),
+      "Supabase session check"
     );
 
-    verifyOwnerAccess();
-  </script>
+    if (error) throw error;
 
+    const session = data.session;
+
+    if (!session) {
+      throw new Error("NO SESSION: No active login was found. Please sign in first.");
+    }
+
+    loading.textContent = "Step 4/4: Checking owner permissions...";
+
+    const result = await withTimeout(
+      client
+        .from("admin_users")
+        .select("role, active")
+        .eq("user_id", session.user.id)
+        .maybeSingle(),
+      "Owner database check"
+    );
+
+    if (result.error) throw result.error;
+
+    const admin = result.data;
+
+    if (!admin) {
+      throw new Error("No matching owner record was found in admin_users.");
+    }
+
+    if (admin.role !== "owner" || admin.active !== true) {
+      throw new Error("This account does not have active owner permissions.");
+    }
+
+    document.getElementById("ownerEmail").textContent =
+      session.user.email || "Owner";
+
+    loading.style.display = "none";
+    content.style.display = "block";
+
+    document.getElementById("logoutButton").onclick = async function() {
+      this.disabled = true;
+
+      const { error } = await client.auth.signOut();
+
+      if (error) {
+        alert("Sign-out failed: " + error.message);
+        this.disabled = false;
+        return;
+      }
+
+      window.location.replace("admin.html");
+    };
+
+  } catch (error) {
+    showError("DIAGNOSTIC RESULT: " + (error.message || "Unknown error"));
+    console.error("ASIF diagnostic:", error);
+  }
+}
+
+verifyOwnerAccess();
+</script>
+
+  
 </body>
 </html>
