@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://asif-foundation.pages.dev/sitemap.xml
