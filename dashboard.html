@@ -76,12 +76,13 @@
       margin-bottom: 7px;
     }
 
-    input {
+    input, textarea {
       width: 100%;
       padding: 12px;
       border: 1px solid #ccd5df;
       border-radius: 8px;
       font-size: 15px;
+      font-family: Arial, sans-serif;
     }
 
     .primary {
@@ -161,6 +162,20 @@
 
     .muted { color: #687789; font-size: 14px; }
 
+    .post-card {
+      border: 1px solid #e0e6ed;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .post-preview {
+      white-space: pre-wrap;
+      max-height: 110px;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
     footer {
       text-align: center;
       color: #788697;
@@ -192,8 +207,90 @@
       <p class="muted">Manage the foundation's website media and content.</p>
     </section>
 
+    <!-- POSTS AND ANNOUNCEMENTS MANAGER -->
+
+    <section class="panel" id="postsManager">
+      <h2>Posts &amp; Announcements</h2>
+      <p class="muted">
+        Create announcements, save drafts and publish updates to the public Media page.
+      </p>
+
+      <form id="postForm">
+
+        <div class="upload-grid">
+          <div>
+            <label for="postTitle">Post Title</label>
+            <input
+              type="text"
+              id="postTitle"
+              maxlength="180"
+              required
+              placeholder="Announcement title"
+            >
+          </div>
+
+          <div>
+            <label for="postSlug">URL Slug</label>
+            <input
+              type="text"
+              id="postSlug"
+              maxlength="200"
+              required
+              placeholder="announcement-title"
+            >
+          </div>
+        </div>
+
+        <div style="margin-top:15px;">
+          <label for="postBody">Announcement Content</label>
+          <textarea
+            id="postBody"
+            rows="8"
+            maxlength="20000"
+            required
+            placeholder="Write the full announcement here..."
+          ></textarea>
+        </div>
+
+        <div class="media-actions">
+          <button type="submit" class="primary" id="saveDraftButton">
+            Save as Draft
+          </button>
+
+          <button type="button" class="publish" id="publishPostButton">
+            Publish Post
+          </button>
+
+          <button
+            type="button"
+            class="view"
+            id="cancelEditButton"
+            style="display:none;"
+          >
+            Cancel Edit
+          </button>
+        </div>
+
+      </form>
+
+      <div id="postMessage" class="message" role="status"></div>
+
+      <h3 style="margin-top:28px;">Saved Posts</h3>
+
+      <button type="button" class="primary" id="refreshPostsButton">
+        Refresh Posts
+      </button>
+
+      <div id="postsList" style="margin-top:18px;">
+        Loading posts...
+      </div>
+    </section>
+
+    <!-- MEDIA LIBRARY -->
+
     <section class="panel" id="media">
       <h2>Media Library</h2>
+
       <p class="muted">
         Upload website images. Maximum file size: 30 MB.
         Supported format: JPG, PNG, WEBP and GIF.
@@ -246,6 +343,7 @@
 
     <section class="panel">
       <h2>Uploaded Images</h2>
+
       <p class="muted">
         Manage images stored in the ASIF Supabase media bucket.
       </p>
@@ -259,11 +357,6 @@
       <div id="mediaGrid" class="media-grid" style="margin-top:20px;">
         Loading media...
       </div>
-    </section>
-
-    <section class="panel">
-      <h2>Other Management Sections</h2>
-      <p>Website content, announcements and admission enquiry tools will be added next.</p>
     </section>
 
   </main>
@@ -291,6 +384,7 @@ const content = document.getElementById("dashboardContent");
 const mediaGrid = document.getElementById("mediaGrid");
 
 let client;
+let editingPostId = null;
 
 function showMessage(element, message, type) {
   element.textContent = message;
@@ -299,10 +393,16 @@ function showMessage(element, message, type) {
 
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
+
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
+
   return element;
 }
+
+/* ================================
+   OWNER ACCESS
+================================ */
 
 async function verifyOwnerAccess() {
   try {
@@ -345,18 +445,314 @@ async function verifyOwnerAccess() {
     content.style.display = "block";
 
     await loadMedia();
+    await loadPosts();
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
   }
 }
 
+/* ================================
+   POSTS AND ANNOUNCEMENTS
+================================ */
+
+function makeSlug(value) {
+  return value.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function resetPostForm() {
+  editingPostId = null;
+
+  document.getElementById("postForm").reset();
+
+  const slugField = document.getElementById("postSlug");
+  delete slugField.dataset.edited;
+
+  document.getElementById("saveDraftButton").textContent =
+    "Save as Draft";
+
+  document.getElementById("publishPostButton").textContent =
+    "Publish Post";
+
+  document.getElementById("cancelEditButton").style.display =
+    "none";
+}
+
+async function savePost(status) {
+  const message = document.getElementById("postMessage");
+
+  const title = document.getElementById("postTitle").value.trim();
+
+  const slug = makeSlug(
+    document.getElementById("postSlug").value.trim() || title
+  );
+
+  const body = document.getElementById("postBody").value.trim();
+
+  if (!title || !slug || !body) {
+    showMessage(
+      message,
+      "Please complete the title, slug and announcement content.",
+      "error"
+    );
+    return;
+  }
+
+  const payload = {
+    title: title,
+    slug: slug,
+    body: body,
+    status: status,
+    published_at:
+      status === "published" ? new Date().toISOString() : null
+  };
+
+  const buttons = [
+    document.getElementById("saveDraftButton"),
+    document.getElementById("publishPostButton")
+  ];
+
+  buttons.forEach(button => button.disabled = true);
+
+  try {
+    let result;
+
+    if (editingPostId) {
+      result = await client
+        .from("posts")
+        .update(payload)
+        .eq("id", editingPostId);
+    } else {
+      result = await client
+        .from("posts")
+        .insert(payload);
+    }
+
+    if (result.error) throw result.error;
+
+    const wasEditing = Boolean(editingPostId);
+
+    resetPostForm();
+
+    showMessage(
+      message,
+      wasEditing
+        ? (status === "published"
+            ? "Post updated and published."
+            : "Post saved as draft.")
+        : (status === "published"
+            ? "Post published successfully."
+            : "Draft saved successfully."),
+      "success"
+    );
+
+    await loadPosts();
+
+  } catch (error) {
+    showMessage(
+      message,
+      "Could not save post: " + error.message,
+      "error"
+    );
+  } finally {
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+
+async function loadPosts() {
+  const list = document.getElementById("postsList");
+
+  list.textContent = "Loading posts...";
+
+  const { data, error } = await client
+    .from("posts")
+    .select("id, title, slug, body, status, published_at")
+    .order("published_at", {
+      ascending: false,
+      nullsFirst: false
+    });
+
+  if (error) {
+    list.textContent = "Unable to load posts: " + error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent =
+      "No posts yet. Create your first announcement above.";
+    return;
+  }
+
+  data.forEach(post => {
+    const card = makeElement("article", "post-card");
+    const details = makeElement("div", "media-details");
+
+    details.appendChild(
+      makeElement("strong", "", post.title)
+    );
+
+    details.appendChild(
+      makeElement("p", "muted", "Status: " + post.status)
+    );
+
+    details.appendChild(
+      makeElement("p", "muted", "Slug: " + post.slug)
+    );
+
+    if (post.published_at) {
+      details.appendChild(
+        makeElement(
+          "p",
+          "muted",
+          "Published: " + new Date(post.published_at).toLocaleString()
+        )
+      );
+    }
+
+    const preview = makeElement("p", "post-preview", post.body);
+    details.appendChild(preview);
+
+    const actions = makeElement("div", "media-actions");
+
+    /* EDIT */
+
+    const editButton = makeElement("button", "view", "Edit");
+
+    editButton.addEventListener("click", () => {
+      editingPostId = post.id;
+
+      document.getElementById("postTitle").value = post.title || "";
+      document.getElementById("postSlug").value = post.slug || "";
+      document.getElementById("postBody").value = post.body || "";
+
+      document.getElementById("saveDraftButton").textContent =
+        "Save Draft Changes";
+
+      document.getElementById("publishPostButton").textContent =
+        "Save & Publish";
+
+      document.getElementById("cancelEditButton").style.display =
+        "inline-block";
+
+      document.getElementById("postsManager").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+
+    /* PUBLISH / UNPUBLISH */
+
+    const toggleButton = makeElement(
+      "button",
+      "publish",
+      post.status === "published" ? "Unpublish" : "Publish"
+    );
+
+    toggleButton.addEventListener("click", async () => {
+      toggleButton.disabled = true;
+
+      const nextStatus =
+        post.status === "published" ? "draft" : "published";
+
+      const { error } = await client
+        .from("posts")
+        .update({
+          status: nextStatus,
+          published_at:
+            nextStatus === "published"
+              ? new Date().toISOString()
+              : null
+        })
+        .eq("id", post.id);
+
+      if (error) {
+        alert("Could not change post status: " + error.message);
+        toggleButton.disabled = false;
+        return;
+      }
+
+      await loadPosts();
+    });
+
+    /* DELETE */
+
+    const deleteButton = makeElement("button", "delete", "Delete");
+
+    deleteButton.addEventListener("click", async () => {
+      if (!confirm("Permanently delete this post?")) return;
+
+      deleteButton.disabled = true;
+
+      const { error } = await client
+        .from("posts")
+        .delete()
+        .eq("id", post.id);
+
+      if (error) {
+        alert("Could not delete post: " + error.message);
+        deleteButton.disabled = false;
+        return;
+      }
+
+      if (editingPostId === post.id) {
+        resetPostForm();
+      }
+
+      await loadPosts();
+    });
+
+    actions.append(editButton, toggleButton, deleteButton);
+    details.appendChild(actions);
+
+    card.appendChild(details);
+    list.appendChild(card);
+  });
+}
+
+/* POST FORM EVENTS */
+
+document.getElementById("postTitle").addEventListener("input", event => {
+  const slugField = document.getElementById("postSlug");
+
+  if (!editingPostId && !slugField.dataset.edited) {
+    slugField.value = makeSlug(event.target.value);
+  }
+});
+
+document.getElementById("postSlug").addEventListener("input", event => {
+  event.target.dataset.edited = "true";
+});
+
+document.getElementById("postForm").addEventListener("submit", event => {
+  event.preventDefault();
+  savePost("draft");
+});
+
+document.getElementById("publishPostButton").addEventListener("click", () => {
+  savePost("published");
+});
+
+document.getElementById("cancelEditButton").addEventListener("click", resetPostForm);
+
+document.getElementById("refreshPostsButton").addEventListener("click", loadPosts);
+
+/* ================================
+   MEDIA LIBRARY
+================================ */
+
 async function loadMedia() {
   mediaGrid.textContent = "Loading media...";
 
   const { data, error } = await client
     .from("media_assets")
-    .select("id, storage_path, file_name, mime_type, caption, alt_text, visibility, is_published, created_at")
+    .select(
+      "id, storage_path, file_name, mime_type, caption, alt_text, visibility, is_published, created_at"
+    )
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -385,11 +781,21 @@ async function loadMedia() {
 
     const details = makeElement("div", "media-details");
 
-    details.appendChild(makeElement("strong", "", item.file_name));
-    details.appendChild(makeElement("p", "", item.caption || "No caption"));
-    details.appendChild(makeElement("p", "",
-      "Status: " + (item.is_published ? "Published" : "Unpublished")
-    ));
+    details.appendChild(
+      makeElement("strong", "", item.file_name)
+    );
+
+    details.appendChild(
+      makeElement("p", "", item.caption || "No caption")
+    );
+
+    details.appendChild(
+      makeElement(
+        "p",
+        "",
+        "Status: " + (item.is_published ? "Published" : "Unpublished")
+      )
+    );
 
     const actions = makeElement("div", "media-actions");
 
@@ -414,6 +820,8 @@ async function loadMedia() {
 
       if (error) {
         alert("Could not update image: " + error.message);
+        publishButton.disabled = false;
+        return;
       }
 
       await loadMedia();
@@ -442,8 +850,10 @@ async function loadMedia() {
         .eq("id", item.id);
 
       if (databaseError) {
-        alert("Image file deleted, but database cleanup failed: " +
-          databaseError.message);
+        alert(
+          "Image file deleted, but database cleanup failed: " +
+          databaseError.message
+        );
       }
 
       await loadMedia();
@@ -451,10 +861,13 @@ async function loadMedia() {
 
     actions.append(viewLink, publishButton, deleteButton);
     details.appendChild(actions);
+
     card.append(image, details);
     mediaGrid.appendChild(card);
   });
 }
+
+/* IMAGE UPLOAD */
 
 document.getElementById("uploadForm").addEventListener(
   "submit",
@@ -485,6 +898,7 @@ document.getElementById("uploadForm").addEventListener(
 
     try {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
       const uniqueName =
         Date.now() + "-" +
         Math.random().toString(36).slice(2, 10) +
@@ -501,6 +915,11 @@ document.getElementById("uploadForm").addEventListener(
 
       if (uploadError) throw uploadError;
 
+      const { data: userData, error: userError } =
+        await client.auth.getUser();
+
+      if (userError) throw userError;
+
       const { error: databaseError } = await client
         .from("media_assets")
         .insert({
@@ -511,7 +930,7 @@ document.getElementById("uploadForm").addEventListener(
           alt_text: altText,
           visibility: "public",
           is_published: false,
-          created_by: (await client.auth.getUser()).data.user.id
+          created_by: userData.user.id
         });
 
       if (databaseError) {
@@ -537,6 +956,8 @@ document.getElementById("uploadForm").addEventListener(
   }
 );
 
+/* REFRESH AND SIGN OUT */
+
 document.getElementById("refreshButton").addEventListener(
   "click",
   loadMedia
@@ -560,6 +981,7 @@ document.getElementById("logoutButton").addEventListener(
 );
 
 verifyOwnerAccess();
+
 </script>
 
 </body>
