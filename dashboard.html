@@ -206,6 +206,70 @@
       <p>Signed in as: <strong id="ownerEmail"></strong></p>
       <p class="muted">Manage the foundation's website media and content.</p>
     </section>
+<!-- HOMEPAGE INFORMATION MANAGER -->
+<section class="panel" id="homepageManager">
+  <h2>Homepage Information</h2>
+  <p class="muted">Edit the information displayed on the public homepage.</p>
+
+  <div class="upload-grid">
+    <div>
+      <label>Welcome label</label>
+      <input id="homeEyebrow">
+    </div>
+    <div>
+      <label>Foundation heading</label>
+      <input id="homeTitle">
+    </div>
+    <div>
+      <label>Homepage tagline</label>
+      <input id="homeTagline">
+    </div>
+    <div>
+      <label>Main introduction</label>
+      <textarea id="homeHeroDescription" rows="3"></textarea>
+    </div>
+    <div>
+      <label>Welcome section heading</label>
+      <input id="homeWelcomeHeading">
+    </div>
+    <div>
+      <label>Welcome section description</label>
+      <textarea id="homeWelcomeDescription" rows="4"></textarea>
+    </div>
+    <div>
+      <label>Why choose ASIF heading</label>
+      <input id="homeStrengthsHeading">
+    </div>
+    <div>
+      <label>Admissions heading</label>
+      <input id="homeAdmissionsHeading">
+    </div>
+    <div>
+      <label>Admissions information</label>
+      <textarea id="homeAdmissionsDescription" rows="3"></textarea>
+    </div>
+    <div>
+      <label>Foundation address</label>
+      <input id="homeAddress">
+    </div>
+    <div>
+      <label>First WhatsApp number</label>
+      <input id="homeWhatsappOne">
+    </div>
+    <div>
+      <label>Second WhatsApp number</label>
+      <input id="homeWhatsappTwo">
+    </div>
+  </div>
+
+  <div class="media-actions">
+    <button type="button" class="view" id="saveHomepageDraftButton">Save Draft</button>
+    <button type="button" class="primary" id="publishHomepageButton">Publish Homepage</button>
+  </div>
+
+  <div id="homepageMessage" class="message" role="status"></div>
+  <p class="muted" id="homepageStatus">Loading homepage information...</p>
+</section>
 
     <!-- POSTS AND ANNOUNCEMENTS MANAGER -->
 
@@ -444,6 +508,7 @@ async function verifyOwnerAccess() {
     loading.style.display = "none";
     content.style.display = "block";
 
+        await loadHomepageContent();
     await loadMedia();
     await loadPosts();
 
@@ -451,6 +516,148 @@ async function verifyOwnerAccess() {
     loading.textContent = "Dashboard error: " + error.message;
   }
 }
+
+/* ================================
+   HOMEPAGE INFORMATION MANAGER
+================================ */
+
+const homepageFields = {
+  hero_eyebrow: "homeEyebrow",
+  hero_title: "homeTitle",
+  hero_tagline: "homeTagline",
+  hero_description: "homeHeroDescription",
+  welcome_heading: "homeWelcomeHeading",
+  welcome_description: "homeWelcomeDescription",
+  strengths_heading: "homeStrengthsHeading",
+  admissions_heading: "homeAdmissionsHeading",
+  admissions_description: "homeAdmissionsDescription",
+  location_address: "homeAddress",
+  whatsapp_one: "homeWhatsappOne",
+  whatsapp_two: "homeWhatsappTwo"
+};
+
+const homepageDefaults = {
+  hero_eyebrow: "WELCOME TO ASIF",
+  hero_title: "ABOUBAKAR SWIDEEK ISLAMIC FOUNDATION",
+  hero_tagline: "Building Faith, Knowledge and Excellence",
+  hero_description: "More than 10 years of experience in Qur'an memorization, Islamic education and academic development.",
+  welcome_heading: "Education Rooted in Faith and Excellence",
+  welcome_description: "Aboubakar Swideek Islamic Foundation is an Islamic boarding school for boys and girls, combining Qur'an memorization, academic learning and character development.",
+  strengths_heading: "A Supportive Environment for Every Student",
+  admissions_heading: "Give Your Child an Opportunity to Grow",
+  admissions_description: "Interested in enrolling your child? Contact our foundation for current admission information and registration guidance.",
+  location_address: "Mimboman Carrefour Onambele, Yaoundé, Cameroon.",
+  whatsapp_one: "+237 694 88 97 03",
+  whatsapp_two: "+237 677 63 54 52"
+};
+
+async function loadHomepageContent() {
+  const status = document.getElementById("homepageStatus");
+
+  const { data, error } = await client
+    .from("site_content")
+    .select("content, is_published")
+    .eq("id", "homepage")
+    .maybeSingle();
+
+  if (error) {
+    status.textContent = "Could not load homepage: " + error.message;
+    return;
+  }
+
+  const values = {
+    ...homepageDefaults,
+    ...(data && data.content ? data.content : {})
+  };
+
+  Object.entries(homepageFields).forEach(([key, id]) => {
+    document.getElementById(id).value = values[key] || "";
+  });
+
+  status.textContent = data && data.is_published
+    ? "Homepage status: Published"
+    : "Homepage status: Draft. Visitors still see the existing homepage.";
+}
+
+async function saveHomepageContent(publish) {
+  const message = document.getElementById("homepageMessage");
+  const status = document.getElementById("homepageStatus");
+
+  const buttons = [
+    document.getElementById("saveHomepageDraftButton"),
+    document.getElementById("publishHomepageButton")
+  ];
+
+  const values = {};
+
+  Object.entries(homepageFields).forEach(([key, id]) => {
+    values[key] = document.getElementById(id).value.trim();
+  });
+
+  if (
+    !values.hero_title ||
+    !values.hero_description ||
+    !values.location_address
+  ) {
+    showMessage(
+      message,
+      "Please complete the foundation heading, main introduction and address.",
+      "error"
+    );
+    return;
+  }
+
+  buttons.forEach(button => button.disabled = true);
+
+  try {
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError) throw userError;
+    if (!userData.user) throw new Error("Owner session not found.");
+
+    const { error } = await client
+      .from("site_content")
+      .update({
+        content: values,
+        is_published: publish,
+        updated_at: new Date().toISOString(),
+        updated_by: userData.user.id
+      })
+      .eq("id", "homepage");
+
+    if (error) throw error;
+
+    showMessage(
+      message,
+      publish
+        ? "Homepage information published successfully."
+        : "Homepage information saved as a draft.",
+      "success"
+    );
+
+    status.textContent = publish
+      ? "Homepage status: Published"
+      : "Homepage status: Draft";
+
+  } catch (error) {
+    showMessage(
+      message,
+      "Could not save homepage: " + error.message,
+      "error"
+    );
+  } finally {
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+
+document
+  .getElementById("saveHomepageDraftButton")
+  .addEventListener("click", () => saveHomepageContent(false));
+
+document
+  .getElementById("publishHomepageButton")
+  .addEventListener("click", () => saveHomepageContent(true));
 
 /* ================================
    POSTS AND ANNOUNCEMENTS
