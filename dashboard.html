@@ -6,12 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071f3e">
   <meta name="robots" content="noindex, nofollow">
-
   <title>ASIF Owner Dashboard</title>
 
-  <link rel="stylesheet" href="style.css">
-
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #f2f5f9;
@@ -19,243 +18,262 @@
       font-family: Arial, sans-serif;
     }
 
-    .dashboard-header {
+    header {
       background: #071f3e;
       color: white;
-      padding: 18px 22px;
+      padding: 18px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .dashboard-header h1 {
-      font-size: 21px;
-      margin: 0;
-    }
+    header h1 { margin: 0; font-size: 21px; }
 
-    .dashboard-header p {
+    header p {
       margin: 5px 0 0;
       color: #c8d8e9;
       font-size: 13px;
     }
 
-    .logout-button {
-      background: #d94b4b;
-      color: white;
+    button {
       border: 0;
       border-radius: 8px;
-      padding: 11px 17px;
-      font-weight: bold;
+      padding: 11px 16px;
       cursor: pointer;
+      font-weight: bold;
     }
 
-    .dashboard-container {
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .logout { background: #d94b4b; color: white; }
+
+    main {
       width: min(1150px, 94%);
-      margin: 28px auto;
+      margin: 25px auto;
     }
 
-    .welcome-panel {
+    .panel {
       background: white;
-      padding: 24px;
-      border-radius: 14px;
-      margin-bottom: 22px;
+      padding: 22px;
+      border-radius: 13px;
+      margin-bottom: 20px;
       box-shadow: 0 3px 14px rgba(0,0,0,.05);
     }
 
-    .welcome-panel h2 {
-      color: #0a2e5c;
-      margin-top: 0;
-    }
+    h2, h3 { color: #0a2e5c; }
 
-    .dashboard-grid {
+    .upload-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd5df;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .primary {
+      background: #087f78;
+      color: white;
+      margin-top: 18px;
+    }
+
+    .message {
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    .success { display: block; background: #e8f5ed; color: #176b36; }
+    .error { display: block; background: #fff0f0; color: #a51d1d; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 17px;
     }
 
-    .dashboard-card {
+    .media-card {
+      border: 1px solid #e0e6ed;
+      border-radius: 11px;
+      overflow: hidden;
       background: white;
-      padding: 23px;
-      border-radius: 13px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.05);
     }
 
-    .dashboard-card h3 {
-      color: #0a2e5c;
-      margin: 0 0 10px;
+    .media-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #e8edf2;
     }
 
-    .dashboard-card p {
-      color: #657487;
-      line-height: 1.6;
-      font-size: 14px;
-    }
+    .media-details { padding: 13px; }
 
-    .dashboard-card a {
-      display: inline-block;
-      margin-top: 8px;
-      color: #087f78;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .dashboard-card a:hover {
-      text-decoration: underline;
-    }
-
-    .dashboard-status {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 9px;
-      background: #e8f5ed;
-      color: #176b36;
-      font-size: 14px;
-    }
-
-    .dashboard-footer {
-      text-align: center;
-      color: #788697;
-      padding: 30px 15px;
+    .media-details p {
       font-size: 13px;
+      overflow-wrap: anywhere;
     }
+
+    .media-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .media-actions button,
+    .media-actions a {
+      font-size: 12px;
+      text-decoration: none;
+      padding: 9px;
+      border-radius: 7px;
+      border: 0;
+      font-weight: bold;
+    }
+
+    .publish { background: #e4f4ef; color: #087f78; }
+    .delete { background: #fff0f0; color: #a51d1d; }
+    .view { background: #eaf0f8; color: #0a2e5c; }
 
     #dashboardLoading {
       text-align: center;
-      padding: 80px 20px;
-      color: #0a2e5c;
+      padding: 70px 20px;
       font-weight: bold;
+      color: #0a2e5c;
+      overflow-wrap: anywhere;
     }
 
-    #dashboardContent {
-      display: none;
-    }
+    #dashboardContent { display: none; }
 
-    @media (max-width: 600px) {
-      .dashboard-header {
-        align-items: flex-start;
-      }
+    .muted { color: #687789; font-size: 14px; }
 
-      .dashboard-header h1 {
-        font-size: 18px;
-      }
-
-      .dashboard-container {
-        margin-top: 18px;
-      }
-
-      .welcome-panel {
-        padding: 19px;
-      }
+    footer {
+      text-align: center;
+      color: #788697;
+      padding: 25px;
+      font-size: 13px;
     }
   </style>
 </head>
 
 <body>
 
-  <div id="dashboardLoading">
-    Verifying owner access...
-  </div>
+<div id="dashboardLoading">Verifying owner access...</div>
 
-  <div id="dashboardContent">
+<div id="dashboardContent">
 
-    <header class="dashboard-header">
-      <div>
-        <h1>ASIF Administration</h1>
-        <p>Owner Control Centre</p>
-      </div>
+  <header>
+    <div>
+      <h1>ASIF Administration</h1>
+      <p>Owner Control Centre</p>
+    </div>
+    <button class="logout" id="logoutButton">Sign Out</button>
+  </header>
 
-      <button class="logout-button" id="logoutButton">
-        Sign Out
-      </button>
-    </header>
+  <main>
 
-    <main class="dashboard-container">
+    <section class="panel">
+      <h2>Welcome to ASIF Administration</h2>
+      <p>Signed in as: <strong id="ownerEmail"></strong></p>
+      <p class="muted">Manage the foundation's website media and content.</p>
+    </section>
 
-      <section class="welcome-panel">
-        <h2>Welcome to the ASIF Dashboard</h2>
+    <section class="panel" id="media">
+      <h2>Media Library</h2>
+      <p class="muted">
+        Upload website images. Maximum file size: 30 MB.
+        Supported format: JPG, PNG, WEBP and GIF.
+      </p>
 
-        <p>
-          Manage the foundation's website, published information,
-          media, announcements and admission enquiries.
-        </p>
+      <form id="uploadForm">
 
-        <p>
-          <strong>Signed in as:</strong>
-          <span id="ownerEmail">Loading...</span>
-        </p>
+        <div class="upload-grid">
 
-        <div class="dashboard-status">
-          Owner access verified. Your administration session is active.
+          <div>
+            <label for="mediaFile">Choose Image</label>
+            <input
+              type="file"
+              id="mediaFile"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              required
+            >
+          </div>
+
+          <div>
+            <label for="mediaCaption">Image Caption</label>
+            <input
+              type="text"
+              id="mediaCaption"
+              maxlength="250"
+              placeholder="Describe the image"
+            >
+          </div>
+
+          <div>
+            <label for="mediaAlt">Alternative Text</label>
+            <input
+              type="text"
+              id="mediaAlt"
+              maxlength="250"
+              placeholder="Describe the image for accessibility"
+            >
+          </div>
+
         </div>
-      </section>
 
-      <section class="dashboard-grid">
+        <button type="submit" class="primary" id="uploadButton">
+          Upload Image
+        </button>
 
-        <article class="dashboard-card">
-          <h3>Website Content</h3>
-          <p>
-            Manage information displayed across the ASIF website.
-          </p>
-          <a href="#website-content">Open Content Management</a>
-        </article>
+      </form>
 
-        <article class="dashboard-card">
-          <h3>Posts & Announcements</h3>
-          <p>
-            Create, edit, publish and remove foundation announcements.
-          </p>
-          <a href="#posts">Open Posts Management</a>
-        </article>
+      <div id="uploadMessage" class="message" role="status"></div>
+    </section>
 
-        <article class="dashboard-card">
-          <h3>Media Library</h3>
-          <p>
-            Upload and manage website photographs and other media.
-          </p>
-          <a href="#media">Open Media Library</a>
-        </article>
+    <section class="panel">
+      <h2>Uploaded Images</h2>
+      <p class="muted">
+        Manage images stored in the ASIF Supabase media bucket.
+      </p>
 
-        <article class="dashboard-card">
-          <h3>Admission Enquiries</h3>
-          <p>
-            Review and manage enquiries submitted by visitors.
-          </p>
-          <a href="#enquiries">Open Enquiries</a>
-        </article>
+      <button type="button" class="primary" id="refreshButton">
+        Refresh Media Library
+      </button>
 
-      </section>
+      <div id="libraryMessage" class="message" role="status"></div>
 
-      <section class="dashboard-card" id="website-content" style="margin-top:22px;">
-        <h3>Website Content Management</h3>
-        <p>Content editing tools will be connected here.</p>
-      </section>
+      <div id="mediaGrid" class="media-grid" style="margin-top:20px;">
+        Loading media...
+      </div>
+    </section>
 
-      <section class="dashboard-card" id="posts" style="margin-top:18px;">
-        <h3>Posts & Announcements</h3>
-        <p>Post creation and publishing tools will be connected here.</p>
-      </section>
+    <section class="panel">
+      <h2>Other Management Sections</h2>
+      <p>Website content, announcements and admission enquiry tools will be added next.</p>
+    </section>
 
-      <section class="dashboard-card" id="media" style="margin-top:18px;">
-        <h3>Media Library</h3>
-        <p>Shared media upload and management tools will be connected here.</p>
-      </section>
+  </main>
 
-      <section class="dashboard-card" id="enquiries" style="margin-top:18px;">
-        <h3>Admission Enquiries</h3>
-        <p>Visitor enquiry management will be connected here.</p>
-      </section>
+  <footer>
+    Aboubakar Swideek Islamic Foundation (ASIF)<br>
+    Owner Administration Portal
+  </footer>
 
-    </main>
-
-    <footer class="dashboard-footer">
-      Aboubakar Swideek Islamic Foundation (ASIF)
-      <br>
-      Owner Administration Portal
-    </footer>
-
-  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -265,106 +283,284 @@
 const ASIF_SUPABASE_URL = "https://rndnkdnhqyderknmqaev.supabase.co";
 const ASIF_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
 
+const BUCKET = "asif-public-media";
+const MAX_FILE_SIZE = 30 * 1024 * 1024;
+
 const loading = document.getElementById("dashboardLoading");
 const content = document.getElementById("dashboardContent");
+const mediaGrid = document.getElementById("mediaGrid");
 
-function showError(message) {
-  loading.style.display = "block";
-  loading.textContent = message;
-  content.style.display = "none";
+let client;
+
+function showMessage(element, message, type) {
+  element.textContent = message;
+  element.className = "message " + type;
 }
 
-function withTimeout(promise, label) {
-  return Promise.race([
-    promise,
-    new Promise((_, reject) =>
-      setTimeout(() => reject(new Error(label + " timed out after 10 seconds.")), 10000)
-    )
-  ]);
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
 }
 
 async function verifyOwnerAccess() {
   try {
-    loading.textContent = "Step 1/4: Checking Supabase library...";
-
     if (!window.supabase) {
-      throw new Error("Supabase library did not load. Check your internet connection.");
+      throw new Error("Supabase library did not load.");
     }
 
-    loading.textContent = "Step 2/4: Connecting to Supabase...";
-
-    const client = window.supabase.createClient(
+    client = window.supabase.createClient(
       ASIF_SUPABASE_URL,
       ASIF_SUPABASE_PUBLISHABLE_KEY
     );
 
-    loading.textContent = "Step 3/4: Checking login session...";
-
-    const { data, error } = await withTimeout(
-      client.auth.getSession(),
-      "Supabase session check"
-    );
+    const { data, error } = await client.auth.getSession();
 
     if (error) throw error;
 
-    const session = data.session;
-
-    if (!session) {
-      throw new Error("NO SESSION: No active login was found. Please sign in first.");
+    if (!data.session) {
+      window.location.replace("admin.html");
+      return;
     }
 
-    loading.textContent = "Step 4/4: Checking owner permissions...";
+    const { data: admin, error: adminError } = await client
+      .from("admin_users")
+      .select("role, active")
+      .eq("user_id", data.session.user.id)
+      .maybeSingle();
 
-    const result = await withTimeout(
-      client
-        .from("admin_users")
-        .select("role, active")
-        .eq("user_id", session.user.id)
-        .maybeSingle(),
-      "Owner database check"
-    );
+    if (adminError) throw adminError;
 
-    if (result.error) throw result.error;
-
-    const admin = result.data;
-
-    if (!admin) {
-      throw new Error("No matching owner record was found in admin_users.");
-    }
-
-    if (admin.role !== "owner" || admin.active !== true) {
-      throw new Error("This account does not have active owner permissions.");
+    if (!admin || admin.role !== "owner" || admin.active !== true) {
+      await client.auth.signOut();
+      window.location.replace("admin.html");
+      return;
     }
 
     document.getElementById("ownerEmail").textContent =
-      session.user.email || "Owner";
+      data.session.user.email || "Owner";
 
     loading.style.display = "none";
     content.style.display = "block";
 
-    document.getElementById("logoutButton").onclick = async function() {
-      this.disabled = true;
+    await loadMedia();
 
-      const { error } = await client.auth.signOut();
+  } catch (error) {
+    loading.textContent = "Dashboard error: " + error.message;
+  }
+}
+
+async function loadMedia() {
+  mediaGrid.textContent = "Loading media...";
+
+  const { data, error } = await client
+    .from("media_assets")
+    .select("id, storage_path, file_name, mime_type, caption, alt_text, visibility, is_published, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    mediaGrid.textContent = "Unable to load media: " + error.message;
+    return;
+  }
+
+  mediaGrid.replaceChildren();
+
+  if (!data || data.length === 0) {
+    mediaGrid.textContent = "No images uploaded yet.";
+    return;
+  }
+
+  data.forEach(item => {
+    const card = makeElement("article", "media-card");
+
+    const image = document.createElement("img");
+    image.alt = item.alt_text || item.caption || item.file_name;
+
+    const { data: publicData } = client.storage
+      .from(BUCKET)
+      .getPublicUrl(item.storage_path);
+
+    image.src = publicData.publicUrl;
+
+    const details = makeElement("div", "media-details");
+
+    details.appendChild(makeElement("strong", "", item.file_name));
+    details.appendChild(makeElement("p", "", item.caption || "No caption"));
+    details.appendChild(makeElement("p", "",
+      "Status: " + (item.is_published ? "Published" : "Unpublished")
+    ));
+
+    const actions = makeElement("div", "media-actions");
+
+    const viewLink = makeElement("a", "view", "View Image");
+    viewLink.href = publicData.publicUrl;
+    viewLink.target = "_blank";
+    viewLink.rel = "noopener noreferrer";
+
+    const publishButton = makeElement(
+      "button",
+      "publish",
+      item.is_published ? "Unpublish" : "Publish"
+    );
+
+    publishButton.addEventListener("click", async () => {
+      publishButton.disabled = true;
+
+      const { error } = await client
+        .from("media_assets")
+        .update({ is_published: !item.is_published })
+        .eq("id", item.id);
 
       if (error) {
-        alert("Sign-out failed: " + error.message);
-        this.disabled = false;
+        alert("Could not update image: " + error.message);
+      }
+
+      await loadMedia();
+    });
+
+    const deleteButton = makeElement("button", "delete", "Delete");
+
+    deleteButton.addEventListener("click", async () => {
+      if (!confirm("Permanently delete this image?")) return;
+
+      deleteButton.disabled = true;
+
+      const { error: storageError } = await client.storage
+        .from(BUCKET)
+        .remove([item.storage_path]);
+
+      if (storageError) {
+        alert("Storage deletion failed: " + storageError.message);
+        deleteButton.disabled = false;
         return;
       }
 
-      window.location.replace("admin.html");
-    };
+      const { error: databaseError } = await client
+        .from("media_assets")
+        .delete()
+        .eq("id", item.id);
 
-  } catch (error) {
-    showError("DIAGNOSTIC RESULT: " + (error.message || "Unknown error"));
-    console.error("ASIF diagnostic:", error);
-  }
+      if (databaseError) {
+        alert("Image file deleted, but database cleanup failed: " +
+          databaseError.message);
+      }
+
+      await loadMedia();
+    });
+
+    actions.append(viewLink, publishButton, deleteButton);
+    details.appendChild(actions);
+    card.append(image, details);
+    mediaGrid.appendChild(card);
+  });
 }
+
+document.getElementById("uploadForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const file = document.getElementById("mediaFile").files[0];
+    const caption = document.getElementById("mediaCaption").value.trim();
+    const altText = document.getElementById("mediaAlt").value.trim();
+
+    const message = document.getElementById("uploadMessage");
+    const button = document.getElementById("uploadButton");
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showMessage(message, "Please choose an image file.", "error");
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      showMessage(message, "Image exceeds the 30 MB limit.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Uploading...";
+
+    try {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const uniqueName =
+        Date.now() + "-" +
+        Math.random().toString(36).slice(2, 10) +
+        "-" + safeName;
+
+      const storagePath = "website/" + uniqueName;
+
+      const { error: uploadError } = await client.storage
+        .from(BUCKET)
+        .upload(storagePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: databaseError } = await client
+        .from("media_assets")
+        .insert({
+          storage_path: storagePath,
+          file_name: file.name,
+          mime_type: file.type,
+          caption: caption,
+          alt_text: altText,
+          visibility: "public",
+          is_published: false,
+          created_by: (await client.auth.getUser()).data.user.id
+        });
+
+      if (databaseError) {
+        await client.storage.from(BUCKET).remove([storagePath]);
+        throw databaseError;
+      }
+
+      showMessage(
+        message,
+        "Image uploaded successfully. It is currently unpublished.",
+        "success"
+      );
+
+      this.reset();
+      await loadMedia();
+
+    } catch (error) {
+      showMessage(message, "Upload failed: " + error.message, "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Upload Image";
+    }
+  }
+);
+
+document.getElementById("refreshButton").addEventListener(
+  "click",
+  loadMedia
+);
+
+document.getElementById("logoutButton").addEventListener(
+  "click",
+  async function() {
+    this.disabled = true;
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      alert("Sign-out failed: " + error.message);
+      this.disabled = false;
+      return;
+    }
+
+    window.location.replace("admin.html");
+  }
+);
 
 verifyOwnerAccess();
 </script>
 
-  
 </body>
 </html>
