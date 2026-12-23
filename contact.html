@@ -31,48 +31,22 @@
   <meta name="twitter:description" content="Contact ASIF Foundation in Yaoundé, Cameroon.">
   <meta name="twitter:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Aboubakar Swideek Islamic Foundation",
-    "url": "https://asif-foundation.pages.dev/contact.html",
-    "description": "Contact ASIF Foundation in Mimboman Carrefour Onambele, Yaoundé, Cameroon, for enquiries about Qur'an memorization and boarding education.",
-    "inLanguage": "en",
-    "mainEntity": {
-      "@type": "School",
-      "name": "Aboubakar Swideek Islamic Foundation",
-      "alternateName": [
-        "ASIF",
-        "مؤسسة أبو بكر الصديق الإسلامية"
-      ],
-      "telephone": [
-        "+237694889703",
-        "+237677635452"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Mimboman Carrefour Onambele",
-        "addressLocality": "Yaoundé",
-        "addressCountry": "CM"
-      },
-      "url": "https://asif-foundation.pages.dev/"
-    }
-  }
-  </script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
 <header class="site-header">
   <div class="container">
     <a href="index.html" class="logo">ASIF</a>
+
     <button
       id="menuToggle"
       class="menu-toggle"
       aria-label="Toggle navigation"
       aria-expanded="false"
       aria-controls="mainNav">☰</button>
+
     <nav class="nav-menu" id="mainNav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -94,22 +68,26 @@
 
   <section class="section">
     <div class="container">
+
       <div class="section-heading">
         <h2>Get in Touch</h2>
         <p>Contact the foundation for information about admissions, Qur'an memorization and academic programmes.</p>
       </div>
 
       <div class="contact-grid">
+
         <div class="contact-info">
           <h3>Our Location</h3>
           <p>Mimboman Carrefour Onambele, Yaoundé, Cameroon.</p>
 
           <h3>Phone and WhatsApp</h3>
+
           <p>
             <a href="https://wa.me/237694889703" target="_blank" rel="noopener">
               +237 694 88 97 03
             </a>
           </p>
+
           <p>
             <a href="https://wa.me/237677635452" target="_blank" rel="noopener">
               +237 677 63 54 52
@@ -131,30 +109,82 @@
 
         <div class="contact-form-container">
           <h3>Send Us a Message</h3>
-          <form id="contactForm">
+
+          <form id="admissionEnquiryForm">
+
             <div class="form-group">
               <label for="name">Full Name</label>
-              <input type="text" id="name" name="name"
-                     placeholder="Enter your full name" required>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                maxlength="150"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address (Optional)</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="254"
+                placeholder="Enter your email address"
+                autocomplete="email">
             </div>
 
             <div class="form-group">
               <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone"
-                     placeholder="Enter your phone number" required>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                maxlength="40"
+                placeholder="Enter your phone number"
+                autocomplete="tel"
+                required>
             </div>
 
             <div class="form-group">
               <label for="message">Your Message</label>
-              <textarea id="message" name="message" rows="6"
-                        placeholder="How can we help you?" required></textarea>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                maxlength="5000"
+                placeholder="How can we help you?"
+                required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">
-              Send via WhatsApp
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="enquirySubmitButton">
+              Submit Enquiry
             </button>
+
+            <p
+              id="enquiryFormStatus"
+              role="status"
+              aria-live="polite"
+              style="margin-top:15px;">
+            </p>
+
+            <a
+              id="whatsappAfterSubmit"
+              class="btn btn-primary"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              style="display:none; margin-top:12px;">
+              Continue on WhatsApp
+            </a>
+
           </form>
         </div>
+
       </div>
     </div>
   </section>
@@ -175,9 +205,99 @@
 
 <a class="whatsapp-float"
    href="https://wa.me/237694889703"
-   target="_blank" rel="noopener"
+   target="_blank"
+   rel="noopener"
    aria-label="Contact us on WhatsApp">WhatsApp</a>
 
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("admissionEnquiryForm");
+  const status = document.getElementById("enquiryFormStatus");
+  const button = document.getElementById("enquirySubmitButton");
+  const whatsappLink = document.getElementById("whatsappAfterSubmit");
+
+  if (!form) return;
+
+  const SUPABASE_URL = "https://rndnkdnhqyderknmqaev.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !phone || !message) {
+      status.textContent = "Please complete all required fields.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    status.textContent = "Please wait while we submit your enquiry.";
+    whatsappLink.style.display = "none";
+
+    try {
+      const enquiry = {
+        name,
+        email: email || null,
+        phone,
+        message
+      };
+
+      const { error } = await client
+        .from("admission_enquiries")
+        .insert([enquiry]);
+
+      if (error) throw error;
+
+      const whatsappMessage =
+        "ASIF Website Enquiry\n\n" +
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        (email ? "Email: " + email + "\n" : "") +
+        "Message: " + message;
+
+      whatsappLink.href =
+        "https://wa.me/237694889703?text=" +
+        encodeURIComponent(whatsappMessage);
+
+      status.textContent =
+        "Thank you! Your enquiry has been submitted successfully. ASIF can now review your message.";
+
+      status.style.color = "#087f78";
+
+      whatsappLink.style.display = "inline-block";
+      form.reset();
+
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+
+      status.textContent =
+        "We could not submit your enquiry. Please try again or contact us through WhatsApp.";
+
+      status.style.color = "#b42318";
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Enquiry";
+    }
+  });
+});
+</script>
+
 <script src="script.js"></script>
+
 </body>
 </html>
