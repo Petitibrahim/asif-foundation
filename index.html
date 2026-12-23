@@ -14,6 +14,10 @@
   <meta name="theme-color" content="#071f3e">
 
   <link rel="canonical" href="https://asif-foundation.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://asif-foundation.pages.dev/">
+  <link rel="alternate" hreflang="fr" href="https://asif-foundation.pages.dev/fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://asif-foundation.pages.dev/">
+
   <link rel="stylesheet" href="style.css">
 
   <!-- Facebook and WhatsApp sharing preview -->
@@ -92,7 +96,7 @@
         <a href="programs.html">Programs</a>
         <a href="media.html">Posts &amp; Media</a>
         <a href="contact.html">Contact</a>
-<a href="fr.html" lang="fr">Français</a>
+        <a href="fr.html" lang="fr">Français</a>
       </nav>
 
     </div>
@@ -154,7 +158,9 @@
 
           <p class="eyebrow">WELCOME TO ASIF</p>
 
-          <h2 id="homeWelcomeHeading">Education Rooted in Faith and Excellence</h2>
+          <h2 id="homeWelcomeHeading">
+            Education Rooted in Faith and Excellence
+          </h2>
 
           <p id="homeWelcomeDescription">
             Aboubakar Swideek Islamic Foundation is an Islamic boarding
@@ -196,7 +202,9 @@
 
           <p class="eyebrow">WHY CHOOSE ASIF?</p>
 
-          <h2 id="homeStrengthsHeading">A Supportive Environment for Every Student</h2>
+          <h2 id="homeStrengthsHeading">
+            A Supportive Environment for Every Student
+          </h2>
 
         </div>
 
@@ -258,7 +266,9 @@
 
           <p class="eyebrow">ADMISSIONS</p>
 
-          <h2 id="homeAdmissionsHeading">Give Your Child an Opportunity to Grow</h2>
+          <h2 id="homeAdmissionsHeading">
+            Give Your Child an Opportunity to Grow
+          </h2>
 
           <p id="homeAdmissionsDescription">
             Interested in enrolling your child? Contact our foundation
@@ -336,7 +346,8 @@
         <a href="programs.html">Programs</a>
         <a href="media.html">Posts &amp; Media</a>
         <a href="contact.html">Contact</a>
-<a href="admin.html">Owner Login</a>
+        <a href="fr.html" lang="fr">Français</a>
+        <a href="admin.html">Owner Login</a>
 
       </div>
 
@@ -359,6 +370,100 @@
     WhatsApp
   </a>
 
+  <!-- SUPABASE PUBLIC HOMEPAGE CONNECTION -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+  "use strict";
+
+  (async function loadPublishedHomepage() {
+    const SUPABASE_URL =
+      "https://rndnkdnhqyderknmqaev.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+
+    try {
+      if (!window.supabase) {
+        throw new Error("Supabase library did not load.");
+      }
+
+      const client = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+      const { data, error } = await client
+        .from("site_content")
+        .select("content, is_published")
+        .eq("id", "homepage")
+        .eq("is_published", true)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data || !data.content) return;
+
+      const content = data.content;
+
+      const textFields = {
+        hero_eyebrow: "homeEyebrow",
+        hero_title: "homeTitle",
+        hero_tagline: "homeTagline",
+        hero_description: "homeHeroDescription",
+        welcome_heading: "homeWelcomeHeading",
+        welcome_description: "homeWelcomeDescription",
+        strengths_heading: "homeStrengthsHeading",
+        admissions_heading: "homeAdmissionsHeading",
+        admissions_description: "homeAdmissionsDescription",
+        location_address: "homeAddress"
+      };
+
+      Object.entries(textFields).forEach(([key, id]) => {
+        const element = document.getElementById(id);
+
+        if (
+          element &&
+          typeof content[key] === "string"
+        ) {
+          element.textContent = content[key];
+        }
+      });
+
+      function updateWhatsApp(key, id) {
+        const element = document.getElementById(id);
+        const number = content[key];
+
+        if (
+          !element ||
+          typeof number !== "string"
+        ) {
+          return;
+        }
+
+        const digits = number.replace(/\D/g, "");
+
+        if (digits.length < 8 || digits.length > 15) {
+          return;
+        }
+
+        element.href = "https://wa.me/" + digits;
+        element.textContent = "WhatsApp: " + number;
+      }
+
+      updateWhatsApp("whatsapp_one", "homeWhatsappOne");
+      updateWhatsApp("whatsapp_two", "homeWhatsappTwo");
+
+    } catch (error) {
+      console.error(
+        "ASIF homepage content could not be loaded:",
+        error
+      );
+    }
+  })();
+  </script>
+
+  <!-- EXISTING WEBSITE JAVASCRIPT -->
   <script src="script.js"></script>
 
 </body>
