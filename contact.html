@@ -13,6 +13,10 @@
   <meta name="theme-color" content="#071f3e">
 
   <link rel="canonical" href="https://asif-foundation.pages.dev/contact.html">
+  <link rel="alternate" hreflang="en" href="https://asif-foundation.pages.dev/contact.html">
+  <link rel="alternate" hreflang="fr" href="https://asif-foundation.pages.dev/contact-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://asif-foundation.pages.dev/contact.html">
+
   <link rel="stylesheet" href="style.css">
 
   <meta property="og:type" content="website">
@@ -27,7 +31,6 @@
   <meta name="twitter:description" content="Contact ASIF Foundation in Yaoundé, Cameroon.">
   <meta name="twitter:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
-  <!-- ASIF Foundation Contact Page Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +38,7 @@
     "name": "Contact Aboubakar Swideek Islamic Foundation",
     "url": "https://asif-foundation.pages.dev/contact.html",
     "description": "Contact ASIF Foundation in Mimboman Carrefour Onambele, Yaoundé, Cameroon, for enquiries about Qur'an memorization and boarding education.",
-    "inLanguage": ["en", "fr", "ar"],
+    "inLanguage": "en",
     "mainEntity": {
       "@type": "School",
       "name": "Aboubakar Swideek Islamic Foundation",
@@ -64,13 +67,19 @@
 <header class="site-header">
   <div class="container">
     <a href="index.html" class="logo">ASIF</a>
-    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
-    <nav class="nav-menu">
+    <button
+      id="menuToggle"
+      class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mainNav">☰</button>
+    <nav class="nav-menu" id="mainNav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="programs.html">Programs</a>
       <a href="media.html">Posts &amp; Media</a>
       <a href="contact.html" class="active">Contact</a>
+      <a href="contact-fr.html" lang="fr">Français</a>
     </nav>
   </div>
 </header>
@@ -157,6 +166,10 @@
     <p>Building Faith, Knowledge and Excellence.</p>
     <p>Mimboman Carrefour Onambele, Yaoundé, Cameroon.</p>
     <p>&copy; <span id="year"></span> ASIF. All rights reserved.</p>
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="contact-fr.html" lang="fr">Français</a>
+    </p>
   </div>
 </footer>
 
