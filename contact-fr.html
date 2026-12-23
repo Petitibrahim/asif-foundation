@@ -7,8 +7,7 @@
 
   <title>Contact | Fondation Islamique Aboubakar Swideek (ASIF)</title>
 
-  <meta name="description" content="Contactez la Fondation Islamique Aboubakar Swideek (ASIF) à Mimboman Carrefour Onambele, Yaoundé, Cameroun, pour toute demande concernant la mémorisation du Coran et l'internat.">
-
+  <meta name="description" content="Contactez la Fondation Islamique Aboubakar Swideek à Mimboman Carrefour Onambele, Yaoundé, Cameroun, pour toute demande concernant la mémorisation du Coran et l'internat.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071f3e">
 
@@ -16,6 +15,7 @@
   <link rel="alternate" hreflang="fr" href="https://asif-foundation.pages.dev/contact-fr.html">
   <link rel="alternate" hreflang="en" href="https://asif-foundation.pages.dev/contact.html">
   <link rel="alternate" hreflang="x-default" href="https://asif-foundation.pages.dev/contact.html">
+
   <link rel="stylesheet" href="style.css">
 
   <meta property="og:type" content="website">
@@ -65,10 +65,19 @@
 
 <header class="site-header">
   <div class="container">
-    <a href="fr.html" class="logo">ASIF</a>
-    <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
 
-    <nav class="nav-menu">
+    <a href="fr.html" class="logo">ASIF</a>
+
+    <button
+      id="menuToggle"
+      class="menu-toggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="mainNav">
+      ☰
+    </button>
+
+    <nav class="nav-menu" id="mainNav">
       <a href="fr.html">Accueil</a>
       <a href="about-fr.html">À propos</a>
       <a href="programs-fr.html">Programmes</a>
@@ -76,10 +85,12 @@
       <a href="contact-fr.html" class="active">Contact</a>
       <a href="contact.html" lang="en">English</a>
     </nav>
+
   </div>
 </header>
 
 <main>
+
   <section class="page-hero">
     <div class="container">
       <h1>Contactez-nous</h1>
@@ -104,6 +115,7 @@
       <div class="contact-grid">
 
         <div class="contact-info">
+
           <h3>Notre adresse</h3>
           <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
 
@@ -135,12 +147,15 @@
              target="_blank" rel="noopener">
             Demander des informations sur l'admission
           </a>
+
         </div>
 
         <div class="contact-form-container">
+
           <h3>Envoyez-nous un message</h3>
 
           <form id="contactForm">
+
             <div class="form-group">
               <label for="name">Nom complet</label>
               <input
@@ -174,32 +189,47 @@
             <button type="submit" class="btn btn-primary">
               Envoyer via WhatsApp
             </button>
+
           </form>
         </div>
 
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
   <div class="container">
+
     <h3>Fondation Islamique Aboubakar Swideek</h3>
+
     <p>Construire la foi, le savoir et l'excellence.</p>
+
     <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
-    <p>&copy; <span id="year"></span> ASIF. Tous droits réservés.</p>
+
     <p>
-      <a href="contact.html" lang="en">English</a> |
-      <a href="fr.html">Accueil</a>
+      &copy; <span id="year"></span> ASIF.
+      Tous droits réservés.
     </p>
+
+    <p>
+      <a href="fr.html">Accueil</a> |
+      <a href="contact.html" lang="en">English</a>
+    </p>
+
   </div>
 </footer>
 
 <a class="whatsapp-float"
    href="https://wa.me/237694889703"
-   target="_blank" rel="noopener"
-   aria-label="Contactez-nous sur WhatsApp">WhatsApp</a>
+   target="_blank"
+   rel="noopener"
+   aria-label="Contactez-nous sur WhatsApp">
+  WhatsApp
+</a>
 
 <script src="script.js"></script>
+
 </body>
 </html>
