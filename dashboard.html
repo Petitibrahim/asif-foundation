@@ -306,6 +306,59 @@
 </section>
 
 
+<!-- ASIF ACADEMIC YEAR MANAGEMENT -->
+<section class="panel" id="academicYearManager">
+  <h2>Academic Year Management</h2>
+  <p class="muted">
+    Create and manage academic years for ASIF student fee records.
+  </p>
+
+  <form id="academicYearForm">
+    <div class="upload-grid">
+      <div>
+        <label for="academicYearName">Academic Year *</label>
+        <input
+          id="academicYearName"
+          maxlength="30"
+          placeholder="2026-2027"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="academicYearStart">Start Date *</label>
+        <input id="academicYearStart" type="date" required>
+      </div>
+
+      <div>
+        <label for="academicYearEnd">End Date *</label>
+        <input id="academicYearEnd" type="date" required>
+      </div>
+    </div>
+
+    <button type="submit" class="primary" id="saveAcademicYearButton">
+      Create Academic Year
+    </button>
+  </form>
+
+  <div id="academicYearMessage" class="message" role="status"></div>
+
+  <h3 style="margin-top:28px;">Academic Years</h3>
+
+  <button
+    type="button"
+    class="primary"
+    id="refreshAcademicYearsButton"
+  >
+    Refresh Academic Years
+  </button>
+
+  <div id="academicYearsList" style="margin-top:18px;">
+    Loading academic years...
+  </div>
+</section>
+
+
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
   <h2>Homepage Information</h2>
@@ -612,7 +665,7 @@ async function verifyOwnerAccess() {
 await loadMedia();
 await loadPosts();
 await loadStudents();
-
+await loadAcademicYears();
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
@@ -1498,6 +1551,148 @@ document.getElementById("refreshStudentsButton").addEventListener(
 );
 
 
+
+
+/* ================================
+   ASIF ACADEMIC YEAR MANAGEMENT
+================================ */
+
+async function loadAcademicYears() {
+  const list = document.getElementById("academicYearsList");
+  const message = document.getElementById("academicYearMessage");
+
+  list.textContent = "Loading academic years...";
+
+  try {
+    const { data, error } = await client
+      .from("asif_academic_years")
+      .select("id, name, start_date, end_date, is_active")
+      .order("start_date", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "No academic years created yet.";
+      return;
+    }
+
+    data.forEach(function(year) {
+      const card = makeElement("div", "panel");
+      card.style.marginTop = "12px";
+
+      const heading = makeElement("h3", "", year.name);
+
+      const dates = makeElement(
+        "p",
+        "muted",
+        "Start: " + year.start_date +
+        " | End: " + year.end_date
+      );
+
+      const status = makeElement(
+        "p",
+        "",
+        "Status: " + (year.is_active ? "Active" : "Inactive")
+      );
+
+      card.append(heading, dates, status);
+      list.appendChild(card);
+    });
+
+    showMessage(
+      message,
+      data.length + " academic year(s) loaded.",
+      "success"
+    );
+
+  } catch (error) {
+    list.textContent = "Could not load academic years.";
+
+    showMessage(
+      message,
+      "Loading failed: " + error.message,
+      "error"
+    );
+  }
+}
+
+
+/* CREATE ACADEMIC YEAR */
+
+document.getElementById("academicYearForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("saveAcademicYearButton");
+    const message = document.getElementById("academicYearMessage");
+
+    const name = document.getElementById("academicYearName").value.trim();
+    const startDate = document.getElementById("academicYearStart").value;
+    const endDate = document.getElementById("academicYearEnd").value;
+
+    if (!name || !startDate || !endDate) {
+      showMessage(message, "Please complete all required fields.", "error");
+      return;
+    }
+
+    if (startDate >= endDate) {
+      showMessage(
+        message,
+        "The end date must be later than the start date.",
+        "error"
+      );
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating...";
+
+    try {
+      const { data, error } = await client
+        .from("asif_academic_years")
+        .insert({
+          name: name,
+          start_date: startDate,
+          end_date: endDate
+        })
+        .select("id, name")
+        .single();
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "Academic year created successfully: " + data.name,
+        "success"
+      );
+
+      this.reset();
+      await loadAcademicYears();
+
+    } catch (error) {
+      showMessage(
+        message,
+        "Creation failed: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Create Academic Year";
+    }
+  }
+);
+
+
+/* REFRESH ACADEMIC YEARS */
+
+document.getElementById("refreshAcademicYearsButton").addEventListener(
+  "click",
+  loadAcademicYears
+);
 
 /* REFRESH AND SIGN OUT */
 
