@@ -217,6 +217,20 @@
       <p>Signed in as: <strong id="ownerEmail"></strong></p>
       <p class="muted">Manage the foundation's website media and content.</p>
     </section>
+
+<!-- TEMPORARY MANUAL PAYMENT RPC TEST -->
+<section class="panel" id="feeRpcTestPanel">
+  <h2>School Fees — Secure Function Test</h2>
+  <p class="muted">
+    Temporary test using dummy invoice TEST-INV-001.
+    This records 25,000 XAF as a test cash payment.
+  </p>
+  <button type="button" class="primary" id="runFeeRpcTestButton">
+    Run 25,000 XAF Test
+  </button>
+  <div id="feeRpcTestMessage" class="message" role="status"></div>
+</section>
+
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
   <h2>Homepage Information</h2>
@@ -1173,6 +1187,56 @@ document.getElementById("uploadForm").addEventListener(
     }
   }
 );
+
+/* TEMPORARY SECURE MANUAL PAYMENT RPC TEST */
+
+document.getElementById("runFeeRpcTestButton").addEventListener("click", async function() {
+  const button = this;
+  const message = document.getElementById("feeRpcTestMessage");
+
+  if (!client) {
+    showMessage(message, "Owner session is not ready. Refresh and sign in again.", "error");
+    return;
+  }
+
+  if (!window.confirm("Record the dummy 25,000 XAF cash test against TEST-INV-001?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Testing...";
+
+  showMessage(message, "Calling secure payment function...", "info");
+
+  try {
+    const { data, error } = await client.rpc("asif_record_manual_payment", {
+      p_invoice_id: "6e7b0950-5d88-4567-b207-b8ac2447304d",
+      p_amount: 25000,
+      p_payment_method: "cash",
+      p_transaction_reference: "TEST-CASH-001",
+      p_bank_name: null,
+      p_notes: "Temporary owner-dashboard function test"
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      message,
+      "SUCCESS! Test payment recorded. Receipt: " +
+        data.receipt_number +
+        ". Payment ID: " + data.payment_id,
+      "success"
+    );
+
+    button.textContent = "Test completed";
+
+  } catch (error) {
+    showMessage(message, "TEST FAILED: " + error.message, "error");
+    button.disabled = false;
+    button.textContent = "Run 25,000 XAF Test";
+  }
+});
+
 
 /* REFRESH AND SIGN OUT */
 
