@@ -231,6 +231,81 @@
   <div id="feeRpcTestMessage" class="message" role="status"></div>
 </section>
 
+
+
+<!-- ASIF STUDENT MANAGEMENT -->
+<section class="panel" id="studentManager">
+  <h2>Student Management</h2>
+  <p class="muted">
+    Register students and manage their parent or guardian information.
+  </p>
+
+  <form id="studentForm">
+    <div class="upload-grid">
+
+      <div>
+        <label for="studentNumber">Student Number *</label>
+        <input id="studentNumber" maxlength="50"
+          placeholder="ASIF-2027-001" required>
+      </div>
+
+      <div>
+        <label for="studentFullName">Student Full Name *</label>
+        <input id="studentFullName" maxlength="180" required>
+      </div>
+
+      <div>
+        <label for="studentParentName">Parent / Guardian Name *</label>
+        <input id="studentParentName" maxlength="180" required>
+      </div>
+
+      <div>
+        <label for="studentParentPhone">Parent Phone *</label>
+        <input id="studentParentPhone" type="tel"
+          maxlength="30" placeholder="+237..." required>
+      </div>
+
+      <div>
+        <label for="studentParentEmail">Parent Email</label>
+        <input id="studentParentEmail" type="email" maxlength="254">
+      </div>
+
+      <div>
+        <label for="studentClass">Class *</label>
+        <input id="studentClass" maxlength="100"
+          placeholder="e.g. Class 1" required>
+      </div>
+
+      <div>
+        <label for="studentEnrollmentStatus">Enrollment Status</label>
+        <select id="studentEnrollmentStatus">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+          <option value="graduated">Graduated</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="submit" class="primary" id="saveStudentButton">
+      Register Student
+    </button>
+  </form>
+
+  <div id="studentMessage" class="message" role="status"></div>
+
+  <h3 style="margin-top:28px;">Registered Students</h3>
+
+  <button type="button" class="primary" id="refreshStudentsButton">
+    Refresh Students
+  </button>
+
+  <div id="studentsList" style="margin-top:18px;">
+    Loading students...
+  </div>
+</section>
+
+
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
   <h2>Homepage Information</h2>
@@ -534,8 +609,10 @@ async function verifyOwnerAccess() {
     content.style.display = "block";
 
         await loadHomepageContent();
-    await loadMedia();
-    await loadPosts();
+await loadMedia();
+await loadPosts();
+await loadStudents();
+
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
@@ -1236,6 +1313,190 @@ document.getElementById("runFeeRpcTestButton").addEventListener("click", async f
     button.textContent = "Run 25,000 XAF Test";
   }
 });
+
+
+/* ================================
+   ASIF STUDENT MANAGEMENT
+================================ */
+
+async function loadStudents() {
+  const list = document.getElementById("studentsList");
+  const message = document.getElementById("studentMessage");
+
+  list.textContent = "Loading students...";
+
+  try {
+    const { data, error } = await client
+      .from("asif_students")
+      .select(`
+        id,
+        student_number,
+        full_name,
+        parent_name,
+        parent_phone,
+        parent_email,
+        class_name,
+        enrollment_status,
+        created_at
+      `)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "No students registered yet.";
+      return;
+    }
+
+    data.forEach(function(student) {
+      const card = makeElement("div", "panel");
+
+      card.style.marginTop = "12px";
+
+      const name = makeElement(
+        "h3",
+        "",
+        student.full_name
+      );
+
+      const details = makeElement(
+        "p",
+        "muted",
+        "Student Number: " + student.student_number
+      );
+
+      const parent = makeElement(
+        "p",
+        "",
+        "Parent / Guardian: " + student.parent_name
+      );
+
+      const phone = makeElement(
+        "p",
+        "",
+        "Parent Phone: " + student.parent_phone
+      );
+
+      const email = makeElement(
+        "p",
+        "",
+        "Parent Email: " + (student.parent_email || "Not provided")
+      );
+
+      const className = makeElement(
+        "p",
+        "",
+        "Class: " + student.class_name
+      );
+
+      const status = makeElement(
+        "p",
+        "",
+        "Status: " + student.enrollment_status
+      );
+
+      card.append(
+        name,
+        details,
+        parent,
+        phone,
+        email,
+        className,
+        status
+      );
+
+      list.appendChild(card);
+    });
+
+    showMessage(
+      message,
+      data.length + " student(s) loaded successfully.",
+      "success"
+    );
+
+  } catch (error) {
+    list.textContent = "Could not load students.";
+    showMessage(
+      message,
+      "Student loading failed: " + error.message,
+      "error"
+    );
+  }
+}
+
+
+/* REGISTER NEW STUDENT */
+
+document.getElementById("studentForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("saveStudentButton");
+    const message = document.getElementById("studentMessage");
+
+    const student = {
+      student_number: document.getElementById("studentNumber").value.trim(),
+      full_name: document.getElementById("studentFullName").value.trim(),
+      parent_name: document.getElementById("studentParentName").value.trim(),
+      parent_phone: document.getElementById("studentParentPhone").value.trim(),
+      parent_email: document.getElementById("studentParentEmail").value.trim() || null,
+      class_name: document.getElementById("studentClass").value.trim(),
+      enrollment_status: document.getElementById("studentEnrollmentStatus").value
+    };
+
+    if (!client) {
+      showMessage(message, "Owner session is not ready. Please sign in again.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Registering...";
+
+    try {
+      const { data, error } = await client
+        .from("asif_students")
+        .insert(student)
+        .select("id, student_number, full_name")
+        .single();
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "Student registered successfully: " + data.full_name +
+        " (" + data.student_number + ")",
+        "success"
+      );
+
+      this.reset();
+
+      await loadStudents();
+
+    } catch (error) {
+      showMessage(
+        message,
+        "Registration failed: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Register Student";
+    }
+  }
+);
+
+
+/* REFRESH STUDENT LIST */
+
+document.getElementById("refreshStudentsButton").addEventListener(
+  "click",
+  loadStudents
+);
+
 
 
 /* REFRESH AND SIGN OUT */
