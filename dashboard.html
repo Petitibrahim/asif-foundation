@@ -359,6 +359,86 @@
 </section>
 
 
+<!-- ASIF FEE INVOICE MANAGEMENT -->
+<section class="panel" id="invoiceManager">
+  <h2>School Fees — Invoice Management</h2>
+  <p class="muted">
+    Create fee invoices for registered students and track payment deadlines.
+  </p>
+
+  <form id="invoiceForm">
+    <div class="upload-grid">
+
+      <div>
+        <label for="invoiceStudent">Select Student *</label>
+        <select id="invoiceStudent" required>
+          <option value="">Loading students...</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="invoiceAcademicYear">Academic Year *</label>
+        <select id="invoiceAcademicYear" required>
+          <option value="">Loading academic years...</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="invoiceDescription">Fee Description *</label>
+        <input
+          id="invoiceDescription"
+          maxlength="180"
+          placeholder="e.g. Annual School Fees"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="invoiceAmount">Amount (XAF) *</label>
+        <input
+          id="invoiceAmount"
+          type="number"
+          min="1"
+          step="1"
+          required
+          placeholder="100000"
+        >
+      </div>
+
+      <div>
+        <label for="invoiceDueDate">Payment Due Date *</label>
+        <input id="invoiceDueDate" type="date" required>
+      </div>
+
+    </div>
+
+    <button
+      type="submit"
+      class="primary"
+      id="createInvoiceButton"
+    >
+      Create Fee Invoice
+    </button>
+  </form>
+
+  <div id="invoiceMessage" class="message" role="status"></div>
+
+  <h3 style="margin-top:28px;">Fee Invoices</h3>
+
+  <button
+    type="button"
+    class="primary"
+    id="refreshInvoicesButton"
+  >
+    Refresh Invoices
+  </button>
+
+  <div id="invoicesList" style="margin-top:18px;">
+    Loading invoices...
+  </div>
+</section>
+
+
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
   <h2>Homepage Information</h2>
@@ -666,6 +746,7 @@ await loadMedia();
 await loadPosts();
 await loadStudents();
 await loadAcademicYears();
+await loadInvoices();
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
@@ -1693,6 +1774,337 @@ document.getElementById("refreshAcademicYearsButton").addEventListener(
   "click",
   loadAcademicYears
 );
+
+
+/* ================================
+   ASIF FEE INVOICE MANAGEMENT
+================================ */
+
+async function loadInvoiceOptions() {
+  const studentSelect = document.getElementById("invoiceStudent");
+  const yearSelect = document.getElementById("invoiceAcademicYear");
+
+  const [studentsResult, yearsResult] = await Promise.all([
+    client.from("asif_students")
+      .select("id, student_number, full_name")
+      .order("full_name"),
+
+    client.from("asif_academic_years")
+      .select("id, name")
+      .order("start_date", { ascending: false })
+  ]);
+
+  if (studentsResult.error) throw studentsResult.error;
+  if (yearsResult.error) throw yearsResult.error;
+
+  studentSelect.replaceChildren();
+  yearSelect.replaceChildren();
+
+  studentSelect.add(new Option("Select a student", ""));
+  yearSelect.add(new Option("Select an academic year", ""));
+
+  (studentsResult.data || []).forEach(function(student) {
+    const option = new Option(
+      student.full_name + " (" + student.student_number + ")",
+      student.id
+    );
+    studentSelect.add(option);
+  });
+
+  (yearsResult.data || []).forEach(function(year) {
+    yearSelect.add(new Option(year.name, year.id));
+  });
+}
+
+
+/* LOAD AND DISPLAY INVOICES */
+
+async function loadInvoices() {
+  const list = document.getElementById("invoicesList");
+  const message = document.getElementById("invoiceMessage");
+
+  list.textContent = "Loading invoices...";
+
+  try {
+    await loadInvoiceOptions();
+
+    const { data: invoices, error } = await client
+      .from("asif_fee_invoices")
+      .select(`
+        id,
+        student_id,
+        academic_year_id,
+        invoice_number,
+        description,
+        amount_due,
+        due_date,
+        created_at
+      `)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!invoices || invoices.length === 0) {
+      list.textContent = "No fee invoices created yet.";
+      return;
+    }
+
+    const studentIds = [...new Set(invoices.map(x => x.student_id))];
+    const yearIds = [...new Set(invoices.map(x => x.academic_year_id))];
+    const invoiceIds = invoices.map(x => x.id);
+
+    const [studentsResult, yearsResult, paymentsResult] =
+      await Promise.all([
+        client.from("asif_students")
+          .select("id, full_name, student_number, parent_name, parent_phone, parent_email")
+          .in("id", studentIds),
+
+        client.from("asif_academic_years")
+          .select("id, name")
+          .in("id", yearIds),
+
+        client.from("asif_fee_payments")
+          .select("invoice_id, amount")
+          .eq("payment_status", "confirmed")
+          .in("invoice_id", invoiceIds)
+      ]);
+
+    if (studentsResult.error) throw studentsResult.error;
+    if (yearsResult.error) throw yearsResult.error;
+    if (paymentsResult.error) throw paymentsResult.error;
+
+    const studentMap = new Map(
+      (studentsResult.data || []).map(x => [x.id, x])
+    );
+
+    const yearMap = new Map(
+      (yearsResult.data || []).map(x => [x.id, x])
+    );
+
+    const paidMap = new Map();
+
+    (paymentsResult.data || []).forEach(function(payment) {
+      const current = paidMap.get(payment.invoice_id) || 0;
+
+      paidMap.set(
+        payment.invoice_id,
+        current + Number(payment.amount)
+      );
+    });
+
+    invoices.forEach(function(invoice) {
+      const student = studentMap.get(invoice.student_id);
+      const year = yearMap.get(invoice.academic_year_id);
+
+      const total = Number(invoice.amount_due);
+      const paid = paidMap.get(invoice.id) || 0;
+      const balance = Math.max(0, total - paid);
+
+      const card = makeElement("div", "panel");
+      card.style.marginTop = "14px";
+
+      const heading = makeElement(
+        "h3",
+        "",
+        invoice.invoice_number
+      );
+
+      const studentText = makeElement(
+        "p",
+        "",
+        "Student: " + (student ? student.full_name : "Unknown student")
+      );
+
+      const numberText = makeElement(
+        "p",
+        "muted",
+        "Student Number: " + (student ? student.student_number : "N/A")
+      );
+
+      const yearText = makeElement(
+        "p",
+        "",
+        "Academic Year: " + (year ? year.name : "Unknown")
+      );
+
+      const description = makeElement(
+        "p",
+        "",
+        "Description: " + invoice.description
+      );
+
+      const amount = makeElement(
+        "p",
+        "",
+        "Invoice Amount: " + total.toLocaleString("fr-FR") + " XAF"
+      );
+
+      const paidText = makeElement(
+        "p",
+        "",
+        "Confirmed Payments: " + paid.toLocaleString("fr-FR") + " XAF"
+      );
+
+      const balanceText = makeElement(
+        "p",
+        "",
+        "Outstanding Balance: " + balance.toLocaleString("fr-FR") + " XAF"
+      );
+
+      const dueDate = makeElement(
+        "p",
+        "muted",
+        "Due Date: " + invoice.due_date
+      );
+
+      const status = makeElement(
+        "p",
+        "",
+        balance === 0
+          ? "Payment Status: PAID"
+          : paid > 0
+            ? "Payment Status: PARTIALLY PAID"
+            : "Payment Status: UNPAID"
+      );
+
+      card.append(
+        heading,
+        studentText,
+        numberText,
+        yearText,
+        description,
+        amount,
+        paidText,
+        balanceText,
+        dueDate,
+        status
+      );
+
+      list.appendChild(card);
+    });
+
+    showMessage(
+      message,
+      invoices.length + " invoice(s) loaded successfully.",
+      "success"
+    );
+
+  } catch (error) {
+    list.textContent = "Could not load invoices.";
+
+    showMessage(
+      message,
+      "Invoice loading failed: " + error.message,
+      "error"
+    );
+  }
+}
+
+
+/* CREATE NEW FEE INVOICE */
+
+document.getElementById("invoiceForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("createInvoiceButton");
+    const message = document.getElementById("invoiceMessage");
+
+    const studentId =
+      document.getElementById("invoiceStudent").value;
+
+    const academicYearId =
+      document.getElementById("invoiceAcademicYear").value;
+
+    const description =
+      document.getElementById("invoiceDescription").value.trim();
+
+    const amount =
+      Number(document.getElementById("invoiceAmount").value);
+
+    const dueDate =
+      document.getElementById("invoiceDueDate").value;
+
+    if (!studentId || !academicYearId || !description || !dueDate) {
+      showMessage(message, "Please complete all required fields.", "error");
+      return;
+    }
+
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+      showMessage(message, "Enter a valid positive XAF amount.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating Invoice...";
+
+    try {
+      const { data: userData, error: userError } =
+        await client.auth.getUser();
+
+      if (userError) throw userError;
+
+      if (!userData.user) {
+        throw new Error("Owner session not found. Please sign in again.");
+      }
+
+      const invoiceNumber =
+        "ASIF-INV-" +
+        Date.now() +
+        "-" +
+        Math.random().toString(36).slice(2, 7).toUpperCase();
+
+      const { data, error } = await client
+        .from("asif_fee_invoices")
+        .insert({
+          student_id: studentId,
+          academic_year_id: academicYearId,
+          invoice_number: invoiceNumber,
+          description: description,
+          amount_due: amount,
+          due_date: dueDate,
+          created_by: userData.user.id
+        })
+        .select("id, invoice_number")
+        .single();
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "Invoice created successfully: " + data.invoice_number,
+        "success"
+      );
+
+      this.reset();
+
+      await loadInvoices();
+
+    } catch (error) {
+      showMessage(
+        message,
+        "Invoice creation failed: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Create Fee Invoice";
+    }
+  }
+);
+
+
+/* REFRESH INVOICES */
+
+document.getElementById("refreshInvoicesButton").addEventListener(
+  "click",
+  loadInvoices
+);
+
 
 /* REFRESH AND SIGN OUT */
 
