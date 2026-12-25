@@ -6,9 +6,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>About ASIF Foundation | Our Mission & Islamic Education in Yaoundé</title>
+  <title>About ASIF Foundation | Mission, Vision & Islamic Education in Yaoundé</title>
 
-  <meta name="description" content="Learn about Aboubakar Swideek Islamic Foundation (ASIF) in Mimboman, Yaoundé, Cameroon. Discover its mission, Qur'an education, teaching philosophy, boarding environment and student development.">
+  <meta name="description" content="Discover Aboubakar Swideek Islamic Foundation (ASIF) in Mimboman, Yaoundé, Cameroon. Learn about its mission, Qur'an education, Islamic learning, educational philosophy and student development.">
 
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071f3e">
@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aboubakar Swideek Islamic Foundation">
   <meta property="og:title" content="About ASIF Foundation | Yaoundé, Cameroon">
-  <meta property="og:description" content="Discover the mission, educational philosophy and programmes of Aboubakar Swideek Islamic Foundation.">
+  <meta property="og:description" content="Discover the mission, educational philosophy and Qur'an learning pathways of Aboubakar Swideek Islamic Foundation.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/about.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
   <meta property="og:image:alt" content="Aboubakar Swideek Islamic Foundation">
@@ -43,7 +43,7 @@
     "@type": "AboutPage",
     "name": "About Aboubakar Swideek Islamic Foundation",
     "url": "https://asif-foundation.pages.dev/about.html",
-    "description": "Learn about Aboubakar Swideek Islamic Foundation (ASIF), its mission and commitment to Qur'an memorization, academic support and student care in Yaoundé, Cameroon.",
+    "description": "Learn about Aboubakar Swideek Islamic Foundation (ASIF), its mission and educational approach to Qur'an learning, Islamic education and student development in Yaoundé, Cameroon.",
     "inLanguage": "en",
     "about": {
       "@type": "School",
@@ -116,6 +116,7 @@
       border: 1px solid rgba(10, 46, 92, 0.08);
       border-radius: 12px;
       box-shadow: 0 4px 18px rgba(7, 31, 62, 0.07);
+      height: 100%;
     }
 
     .about-feature-card h3,
@@ -162,6 +163,43 @@
       margin-top: 25px;
     }
 
+    .about-detail-section .section-heading,
+    .mission-section .section-heading,
+    .teachers-section .section-heading,
+    .experience-section .section-heading {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-feature-card,
+    .mission-card,
+    .teacher-card,
+    .experience-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-feature-card:hover,
+    .mission-card:hover,
+    .teacher-card:hover,
+    .experience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(7, 31, 62, 0.11);
+    }
+
+    .about-highlight p,
+    .teacher-note p,
+    .experience-note p {
+      margin-bottom: 0;
+    }
+
+    .about-arabic-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #0a2e5c;
+      margin: 15px 0;
+    }
+
     @media (max-width: 800px) {
       .about-feature-grid,
       .mission-grid,
@@ -189,6 +227,13 @@
       .teachers-section,
       .experience-section {
         padding: 45px 0;
+      }
+
+      .about-feature-card,
+      .mission-card,
+      .teacher-card,
+      .experience-card {
+        padding: 22px;
       }
     }
   </style>
@@ -247,6 +292,10 @@
         Faith, knowledge and excellence through education.
       </p>
 
+      <p lang="ar" dir="rtl" class="about-arabic-name">
+        مؤسسة أبو بكر الصديق الإسلامية
+      </p>
+
     </section>
 
     <!-- WHO WE ARE -->
@@ -261,7 +310,7 @@
           <h2>Aboubakar Swideek Islamic Foundation</h2>
 
           <p lang="ar" dir="rtl"
-             style="font-size: 1.4rem; font-weight: bold;">
+             class="about-arabic-name">
 
             مؤسسة أبو بكر الصديق الإسلامية
 
@@ -282,7 +331,7 @@
           <p>
             ASIF brings together religious learning, educational
             support and student development within a learning
-            environment rooted in faith and discipline.
+            environment rooted in faith, discipline and respect.
           </p>
 
         </div>
@@ -297,9 +346,22 @@
 
           <img
             src="IMG-20261122-WA0038.jpg"
-            alt="ASIF educational environment"
+            alt="Educational environment at ASIF"
             loading="lazy"
           >
+
+        </div>
+
+        <div class="about-highlight">
+
+          <strong>Our identity:</strong>
+
+          <p>
+            ASIF is a foundation dedicated to Islamic education
+            and student development. Qur'an memorization is an
+            important part of its educational focus, alongside
+            academic learning and the cultivation of good character.
+          </p>
 
         </div>
 
@@ -380,9 +442,9 @@
           <h2>Learning Beyond the Classroom</h2>
 
           <p>
-            We aim to provide an environment where students can pursue
-            Qur'an memorization while receiving academic support and
-            appropriate care.
+            We aim to provide an educational environment where students
+            can pursue Qur'an learning while developing academically
+            and personally.
           </p>
 
         </div>
@@ -394,31 +456,33 @@
             <h3>Qur'an Memorization</h3>
 
             <p>
-              Structured memorization, recitation and revision form
-              important parts of the educational experience at ASIF.
+              Memorization, recitation and revision are important
+              areas of Qur'an learning within the educational
+              pathways presented by ASIF.
             </p>
 
           </article>
 
           <article class="info-card">
 
-            <h3>Academic Support</h3>
+            <h3>Academic Development</h3>
 
             <p>
-              Academic supervision complements Islamic learning
-              and encourages students to develop their knowledge
-              and abilities.
+              Academic learning complements Islamic education
+              and encourages students to develop their knowledge,
+              abilities and sense of responsibility.
             </p>
 
           </article>
 
           <article class="info-card">
 
-            <h3>Student Development</h3>
+            <h3>Personal Development</h3>
 
             <p>
-              A supervised learning and boarding environment
-              supports students throughout their educational journey.
+              Students are encouraged to develop discipline,
+              respect, perseverance and positive conduct
+              throughout their educational journey.
             </p>
 
           </article>
@@ -443,7 +507,8 @@
           <p>
             ASIF's educational vision includes learning pathways
             for beginners, memorization students and learners
-            continuing their Qur'an studies.
+            continuing their Qur'an studies. Programme availability
+            and arrangements should be confirmed with the foundation.
           </p>
 
         </div>
@@ -466,8 +531,9 @@
             <h3>Full Qur'an Memorization</h3>
 
             <p>
-              A structured pathway for learners working towards
-              memorizing the Holy Qur'an and maintaining their progress.
+              A learning pathway for students working towards
+              memorizing the Holy Qur'an and maintaining their progress
+              through regular revision.
             </p>
 
           </article>
@@ -477,8 +543,9 @@
             <h3>Children's Hifz</h3>
 
             <p>
-              Qur'an memorization learning designed around children's
-              educational stages and individual progress.
+              Qur'an memorization learning intended for children,
+              with progression adapted to their educational stages
+              and individual abilities.
             </p>
 
           </article>
@@ -590,20 +657,22 @@
 
     </section>
 
-    <!-- FACILITIES -->
+    <!-- FACILITIES AND STUDENT CARE -->
     <section class="content-section">
 
       <div class="container">
 
         <div class="section-heading">
 
-          <p class="eyebrow">OUR FACILITIES</p>
+          <p class="eyebrow">STUDENT ENVIRONMENT</p>
 
-          <h2>A Boarding Environment for Students</h2>
+          <h2>Learning and Boarding Arrangements</h2>
 
           <p>
-            ASIF provides boarding arrangements for boys and girls,
-            with accommodation, meals, supervision and student care.
+            ASIF presents educational programmes that include
+            boarding options. Families interested in residential
+            arrangements should contact the foundation to confirm
+            current availability and the services provided.
           </p>
 
         </div>
@@ -612,7 +681,7 @@
 
           <img
             src="IMG-20261122-WA0040.jpg"
-            alt="ASIF boarding accommodation"
+            alt="Student environment at ASIF"
             loading="lazy"
           >
 
@@ -631,29 +700,33 @@
             <h3>Accommodation</h3>
 
             <p>
-              Boarding arrangements support students who live
-              at the foundation during their studies.
+              Families can contact the administration for
+              information about boarding accommodation,
+              availability and applicable arrangements.
             </p>
 
           </article>
 
           <article class="info-card">
 
-            <h3>Meals and Nutrition</h3>
+            <h3>Meals and Daily Arrangements</h3>
 
             <p>
-              Meals are included as part of the boarding programme.
+              Ask the foundation to confirm meal arrangements,
+              daily routines and the services included
+              in the current boarding offer.
             </p>
 
           </article>
 
           <article class="info-card">
 
-            <h3>Uniforms and Supervision</h3>
+            <h3>Student Supervision</h3>
 
             <p>
-              Student uniforms and supervision form part of
-              the foundation's boarding arrangements.
+              Contact ASIF for details about student supervision,
+              care arrangements and the responsibilities
+              of the boarding programme.
             </p>
 
           </article>
@@ -662,12 +735,13 @@
 
         <div class="about-highlight">
 
-          <strong>Admission information:</strong>
+          <strong>Important information for parents:</strong>
 
           <p>
-            Accommodation availability, meals, uniforms, fees
-            and other boarding arrangements should be confirmed
-            directly with the foundation before registration.
+            Accommodation availability, meals, uniforms,
+            supervision, fees and other boarding arrangements
+            should be confirmed directly with the foundation
+            before registration.
           </p>
 
         </div>
@@ -688,8 +762,8 @@
           <h2>Teaching and Guidance</h2>
 
           <p>
-            Teachers and educational guidance play an important
-            role in helping students develop their Qur'an reading,
+            Teaching and educational guidance play important
+            roles in helping students develop their Qur'an reading,
             memorization and academic abilities.
           </p>
 
@@ -702,7 +776,7 @@
             <h3>Qur'an Education</h3>
 
             <p>
-              Guidance in Qur'an reading, memorization,
+              Learning support in Qur'an reading, memorization,
               recitation and revision.
             </p>
 
@@ -713,7 +787,7 @@
             <h3>Islamic Learning</h3>
 
             <p>
-              Support for students as they develop their
+              Guidance for students as they develop their
               understanding of Islamic knowledge and values.
             </p>
 
@@ -831,10 +905,10 @@
           <h2>Discover the ASIF Programmes</h2>
 
           <p>
-            Our Qur'an memorization programmes include learning
-            pathways for different student needs. Contact ASIF
-            to confirm current age requirements, programme
-            availability and admission arrangements.
+            Our Qur'an learning pathways address different
+            educational interests and learning needs.
+            Contact ASIF to confirm current age requirements,
+            programme availability and admission arrangements.
           </p>
 
           <a href="programs.html" class="btn btn-primary">
@@ -875,6 +949,14 @@
              target="_blank"
              rel="noopener">
             +237 677 63 54 52
+          </a>
+        </p>
+
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Mimboman+Carrefour+Onambele+Yaounde+Cameroon"
+             target="_blank"
+             rel="noopener">
+            Find us on Google Maps
           </a>
         </p>
 
@@ -940,5 +1022,14 @@
   <!-- EXISTING WEBSITE JAVASCRIPT -->
   <script src="script.js"></script>
 
+  <script>
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
+
 </body>
 </html>
+
