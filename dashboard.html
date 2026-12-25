@@ -834,7 +834,30 @@
   </footer>
 
 </div>
+<script>
+window.addEventListener("error", function(event) {
+  const loading = document.getElementById("dashboardLoading");
 
+  if (loading) {
+    loading.style.display = "block";
+    loading.textContent =
+      "Dashboard startup error: " +
+      (event.message || "A script failed to load.") +
+      " | Line: " + (event.lineno || "unknown");
+  }
+});
+
+window.addEventListener("unhandledrejection", function(event) {
+  const loading = document.getElementById("dashboardLoading");
+
+  if (loading) {
+    loading.style.display = "block";
+    loading.textContent =
+      "Dashboard promise error: " +
+      (event.reason?.message || String(event.reason));
+  }
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
