@@ -232,7 +232,9 @@
 
       <div>
         <label for="manualPaymentInvoice">Select Invoice *</label>
-        <select id="manualPaymentInvoice" required>
+        <select id="manualPaymentInvoice"
+  required
+  style="width:100%;max-width:100%;box-sizing:border-box;">
           <option value="">Loading invoices...</option>
         </select>
       </div>
@@ -1577,13 +1579,11 @@ async function loadManualPaymentInvoices() {
       const student = studentMap.get(invoice.student_id) || {};
 
       const label =
-        invoice.invoice_number + " — " +
-        (student.full_name || "Unknown student") +
-        " — Balance: " +
-        balance.toLocaleString("fr-FR") + " XAF";
+  invoice.invoice_number + " — " +
+  (student.full_name || "Unknown student");
 
-      select.add(new Option(label, invoice.id));
-    });
+select.add(new Option(label, invoice.id));
+   
 
   } catch (error) {
     select.replaceChildren(
