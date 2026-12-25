@@ -1622,3 +1622,150 @@ body.home-page::before {
     font-size: 0.95rem;
   }
 }
+
+/* =========================================
+   25. ASIF CLEAN BACKGROUND — READABILITY UPDATE
+   ========================================= */
+
+/* Remove the full-page logo background */
+body,
+body.home-page {
+  background: #ffffff !important;
+}
+
+body.home-page::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep ordinary sections clean and readable */
+.section,
+.content-section,
+.home-page main > .section,
+.welcome-section,
+.strengths-section,
+.location-section {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Alternate sections use a very light grey */
+.section:nth-of-type(even) {
+  background: #f5f7fa !important;
+}
+
+/* Solid navy hero backgrounds */
+.hero,
+.home-page .hero,
+.home-page .hero-banner {
+  background: #0a2e5c !important;
+  background-image: none !important;
+  animation: none !important;
+  color: #ffffff;
+}
+
+/* Remove decorative hero graphics and watermarks */
+.hero::before,
+.hero::after,
+.home-page .hero::before,
+.home-page .hero::after,
+.home-page .hero-banner::before,
+.home-page .hero-banner::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Solid navy inner-page banners */
+.page-banner {
+  background: #0a2e5c !important;
+  background-image: none !important;
+  animation: none !important;
+  color: #ffffff;
+}
+
+.page-banner::before,
+.page-banner::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep admissions section solid navy */
+.admissions-section {
+  background: #071f3e !important;
+  background-image: none !important;
+}
+
+.admissions-section::before,
+.admissions-section::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep cards bright and readable */
+.info-card,
+.program-card,
+.media-item,
+.contact-info,
+.contact-form,
+.contact-card,
+.form-card {
+  background: #ffffff !important;
+  color: #263445;
+}
+
+/* Improve paragraph readability */
+.info-card p,
+.program-card p,
+.contact-info p,
+.section-heading > p:last-child {
+  color: #526174;
+}
+
+/* Remove unnecessary animated effects */
+.hero,
+.page-banner,
+.hero::after,
+.page-banner::after,
+.admissions-section::before {
+  animation: none !important;
+}
+
+/* Preserve clear text contrast in dark sections */
+.hero h1,
+.hero h2,
+.hero h3,
+.page-banner h1,
+.admissions-section h2,
+.admissions-section h3 {
+  color: #ffffff;
+}
+
+.hero p,
+.page-banner p,
+.admissions-section p {
+  color: #ffffff;
+}
+
+/* Keep the existing gold and navy visual identity */
+.section-heading h2::after {
+  background: #f4b400 !important;
+}
+
+/* Preserve the original photographs */
+.hero-image,
+.image-grid img,
+.program-card img,
+.media-item img {
+  filter: none;
+}
+
+/* Disable background animation on all screen sizes */
+@media (prefers-reduced-motion: no-preference) {
+  .hero,
+  .page-banner,
+  .hero::after,
+  .page-banner::after,
+  .admissions-section::before {
+    animation: none !important;
+  }
+}
