@@ -218,17 +218,68 @@
       <p class="muted">Manage the foundation's website media and content.</p>
     </section>
 
-<!-- TEMPORARY MANUAL PAYMENT RPC TEST -->
-<section class="panel" id="feeRpcTestPanel">
-  <h2>School Fees — Secure Function Test</h2>
+
+<!-- ASIF MANUAL PAYMENT RECORDING -->
+<section class="panel" id="manualPaymentManager">
+  <h2>School Fees — Record Manual Payment</h2>
   <p class="muted">
-    Temporary test using dummy invoice TEST-INV-001.
-    This records 25,000 XAF as a test cash payment.
+    Record cash payments and bank transfers against existing student invoices.
+    A receipt is generated after successful recording.
   </p>
-  <button type="button" class="primary" id="runFeeRpcTestButton">
-    Run 25,000 XAF Test
-  </button>
-  <div id="feeRpcTestMessage" class="message" role="status"></div>
+
+  <form id="manualPaymentForm">
+    <div class="upload-grid">
+
+      <div>
+        <label for="manualPaymentInvoice">Select Invoice *</label>
+        <select id="manualPaymentInvoice" required>
+          <option value="">Loading invoices...</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="manualPaymentAmount">Amount (XAF) *</label>
+        <input id="manualPaymentAmount"
+          type="number" min="1" step="1"
+          placeholder="25000" required>
+      </div>
+
+      <div>
+        <label for="manualPaymentMethod">Payment Method *</label>
+        <select id="manualPaymentMethod" required>
+          <option value="cash">Cash</option>
+          <option value="bank_transfer">Bank Transfer</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="manualPaymentBank">Bank Name</label>
+        <input id="manualPaymentBank"
+          maxlength="120" placeholder="Required for bank transfers">
+      </div>
+
+      <div>
+        <label for="manualPaymentReference">Transaction Reference</label>
+        <input id="manualPaymentReference"
+          maxlength="180" placeholder="Optional">
+      </div>
+
+      <div>
+        <label for="manualPaymentNotes">Notes</label>
+        <input id="manualPaymentNotes"
+          maxlength="1000" placeholder="Optional payment notes">
+      </div>
+
+    </div>
+
+    <button type="submit" class="primary"
+      id="recordManualPaymentButton">
+      Record Payment
+    </button>
+  </form>
+
+  <div id="manualPaymentMessage"
+    class="message" role="status"></div>
 </section>
 
 
@@ -814,6 +865,7 @@ await loadPosts();
 await loadStudents();
 await loadAcademicYears();
 await loadInvoices();
+await loadManualPaymentInvoices();
 await loadTransactionLedger();
 
 
@@ -1468,54 +1520,197 @@ document.getElementById("uploadForm").addEventListener(
   }
 );
 
-/* TEMPORARY SECURE MANUAL PAYMENT RPC TEST */
 
-document.getElementById("runFeeRpcTestButton").addEventListener("click", async function() {
-  const button = this;
-  const message = document.getElementById("feeRpcTestMessage");
+/* =================================
+   ASIF MANUAL PAYMENT RECORDING
+================================= */
 
-  if (!client) {
-    showMessage(message, "Owner session is not ready. Refresh and sign in again.", "error");
-    return;
-  }
+async function loadManualPaymentInvoices() {
+  const select = document.getElementById("manualPaymentInvoice");
 
-  if (!window.confirm("Record the dummy 25,000 XAF cash test against TEST-INV-001?")) {
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Testing...";
-
-  showMessage(message, "Calling secure payment function...", "info");
+  select.replaceChildren(
+    new Option("Loading unpaid invoices...", "")
+  );
 
   try {
-    const { data, error } = await client.rpc("asif_record_manual_payment", {
-      p_invoice_id: "6e7b0950-5d88-4567-b207-b8ac2447304d",
-      p_amount: 25000,
-      p_payment_method: "cash",
-      p_transaction_reference: "TEST-CASH-001",
-      p_bank_name: null,
-      p_notes: "Temporary owner-dashboard function test"
+    const [invoiceResult, paymentResult, studentResult] =
+      await Promise.all([
+        client.from("asif_fee_invoices")
+          .select("id, invoice_number, student_id, amount_due")
+          .order("created_at", { ascending: false }),
+
+        client.from("asif_fee_payments")
+          .select("invoice_id, amount")
+          .eq("payment_status", "confirmed"),
+
+        client.from("asif_students")
+          .select("id, full_name, student_number")
+      ]);
+
+    if (invoiceResult.error) throw invoiceResult.error;
+    if (paymentResult.error) throw paymentResult.error;
+    if (studentResult.error) throw studentResult.error;
+
+    const paidMap = new Map();
+    (paymentResult.data || []).forEach(function(payment) {
+      paidMap.set(
+        payment.invoice_id,
+        (paidMap.get(payment.invoice_id) || 0) +
+          Number(payment.amount || 0)
+      );
     });
 
-    if (error) throw error;
-
-    showMessage(
-      message,
-      "SUCCESS! Test payment recorded. Receipt: " +
-        data.receipt_number +
-        ". Payment ID: " + data.payment_id,
-      "success"
+    const studentMap = new Map(
+      (studentResult.data || []).map(x => [x.id, x])
     );
 
-    button.textContent = "Test completed";
+    select.replaceChildren(
+      new Option("Select an unpaid invoice", "")
+    );
+
+    (invoiceResult.data || []).forEach(function(invoice) {
+      const paid = paidMap.get(invoice.id) || 0;
+      const balance = Number(invoice.amount_due) - paid;
+
+      if (balance <= 0) return;
+
+      const student = studentMap.get(invoice.student_id) || {};
+
+      const label =
+        invoice.invoice_number + " — " +
+        (student.full_name || "Unknown student") +
+        " — Balance: " +
+        balance.toLocaleString("fr-FR") + " XAF";
+
+      select.add(new Option(label, invoice.id));
+    });
 
   } catch (error) {
-    showMessage(message, "TEST FAILED: " + error.message, "error");
-    button.disabled = false;
-    button.textContent = "Run 25,000 XAF Test";
+    select.replaceChildren(
+      new Option("Could not load invoices", "")
+    );
+
+    showMessage(
+      document.getElementById("manualPaymentMessage"),
+      "Invoice loading failed: " + error.message,
+      "error"
+    );
   }
-});
+}
+
+
+document.getElementById("manualPaymentMethod")
+  .addEventListener("change", function() {
+    const bank = document.getElementById("manualPaymentBank");
+    bank.required = this.value === "bank_transfer";
+    bank.disabled = this.value !== "bank_transfer";
+
+    if (this.value !== "bank_transfer") {
+      bank.value = "";
+    }
+  });
+
+
+document.getElementById("manualPaymentForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById(
+      "recordManualPaymentButton"
+    );
+
+    const message = document.getElementById(
+      "manualPaymentMessage"
+    );
+
+    const invoiceId = document.getElementById(
+      "manualPaymentInvoice"
+    ).value;
+
+    const amount = Number(document.getElementById(
+      "manualPaymentAmount"
+    ).value);
+
+    const method = document.getElementById(
+      "manualPaymentMethod"
+    ).value;
+
+    const bankName = document.getElementById(
+      "manualPaymentBank"
+    ).value.trim();
+
+    const reference = document.getElementById(
+      "manualPaymentReference"
+    ).value.trim();
+
+    const notes = document.getElementById(
+      "manualPaymentNotes"
+    ).value.trim();
+
+    if (!invoiceId || !Number.isSafeInteger(amount) || amount <= 0) {
+      showMessage(
+        message,
+        "Select an invoice and enter a valid positive amount.",
+        "error"
+      );
+      return;
+    }
+
+    if (method === "bank_transfer" && !bankName) {
+      showMessage(message, "Enter the bank name.", "error");
+      return;
+    }
+
+    if (!window.confirm(
+      "Confirm recording " + formatXAF(amount) +
+      " as a " + paymentMethodLabel(method) + " payment?"
+    )) return;
+
+    button.disabled = true;
+    button.textContent = "Recording payment...";
+
+    try {
+      const { data, error } = await client.rpc(
+        "asif_record_manual_payment",
+        {
+          p_invoice_id: invoiceId,
+          p_amount: amount,
+          p_payment_method: method,
+          p_transaction_reference: reference || null,
+          p_bank_name: bankName || null,
+          p_notes: notes || null
+        }
+      );
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "Payment recorded successfully. Receipt: " +
+          data.receipt_number +
+          ". Amount: " + formatXAF(data.amount),
+        "success"
+      );
+
+      this.reset();
+
+      document.getElementById("manualPaymentBank").disabled = true;
+
+      await loadInvoices();
+      await loadTransactionLedger();
+      await loadManualPaymentInvoices();
+
+    } catch (error) {
+      showMessage(
+        message,
+        "Payment was not recorded: " + error.message,
+        "error"
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Record Payment";
+    }
+  });
 
 
 /* ================================
