@@ -8,7 +8,7 @@
 
   <title>Islamic School Programs & Fees | ASIF Foundation Yaoundé</title>
 
-  <meta name="description" content="Explore Qur'an memorization and Islamic boarding school programs at ASIF Foundation in Mimboman, Yaoundé, Cameroon. View program details and annual fees.">
+  <meta name="description" content="Explore Qur'an memorization, Qaidah and Tajweed, children's Hifz, women's Hifz, online Qur'an classes and boarding education at ASIF Foundation in Yaoundé, Cameroon.">
 
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071f3e">
@@ -26,25 +26,25 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aboubakar Swideek Islamic Foundation">
   <meta property="og:title" content="Programs & Fees | ASIF Foundation">
-  <meta property="og:description" content="Explore Qur'an memorization and boarding education programs at ASIF Foundation, Yaoundé.">
+  <meta property="og:description" content="Explore Qur'an memorization and boarding education programmes at ASIF Foundation, Yaoundé.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/programs.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
   <meta property="og:image:alt" content="Aboubakar Swideek Islamic Foundation">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Programs & Fees | ASIF Foundation">
-  <meta name="twitter:description" content="Explore ASIF Foundation's educational programs in Yaoundé, Cameroon.">
+  <meta name="twitter:description" content="Explore ASIF Foundation's educational programmes in Yaoundé, Cameroon.">
   <meta name="twitter:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
-  <!-- ASIF Foundation Programs Page Structured Data -->
+  <!-- STRUCTURED DATA -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Islamic School Programs and Fees | ASIF Foundation",
     "url": "https://asif-foundation.pages.dev/programs.html",
-    "description": "Explore Qur'an memorization and Islamic boarding school programs at Aboubakar Swideek Islamic Foundation in Yaoundé, Cameroon.",
-    "inLanguage": ["en", "fr", "ar"],
+    "description": "Explore Qur'an memorization and Islamic boarding school programmes at Aboubakar Swideek Islamic Foundation in Yaoundé, Cameroon.",
+    "inLanguage": "en",
     "about": {
       "@type": "School",
       "name": "Aboubakar Swideek Islamic Foundation",
@@ -57,7 +57,7 @@
   }
   </script>
 
-  <!-- Official ASIF logo styling -->
+  <!-- PAGE STYLING -->
   <style>
     .site-header .logo {
       display: inline-flex;
@@ -85,10 +85,163 @@
       opacity: 0.9;
     }
 
+    .program-intro,
+    .special-programs,
+    .timetable-section,
+    .admission-process,
+    .program-faq {
+      padding: 65px 0;
+    }
+
+    .special-programs,
+    .timetable-section,
+    .program-faq {
+      background: #f5f8fc;
+    }
+
+    .special-program-grid,
+    .admission-grid,
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .special-program-card,
+    .admission-card,
+    .schedule-card {
+      background: #fff;
+      border: 1px solid rgba(10, 46, 92, 0.08);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 18px rgba(7, 31, 62, 0.07);
+    }
+
+    .special-program-card h3,
+    .admission-card h3,
+    .schedule-card h3 {
+      color: #0a2e5c;
+      margin-top: 0;
+    }
+
+    .special-program-card p,
+    .admission-card p,
+    .schedule-card p {
+      line-height: 1.7;
+    }
+
+    .program-label {
+      display: inline-block;
+      color: #008f80;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .program-section-action {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .program-notice {
+      background: #fff;
+      border-left: 4px solid #00a896;
+      padding: 22px;
+      border-radius: 8px;
+      margin-top: 25px;
+      line-height: 1.8;
+    }
+
+    .program-table-wrap {
+      overflow-x: auto;
+      margin-top: 25px;
+    }
+
+    .program-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      min-width: 550px;
+    }
+
+    .program-table th,
+    .program-table td {
+      padding: 15px;
+      text-align: left;
+      border: 1px solid #dce4ed;
+      line-height: 1.6;
+    }
+
+    .program-table th {
+      background: #0a2e5c;
+      color: #fff;
+    }
+
+    .program-faq details {
+      background: #fff;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+
+    .program-faq summary {
+      color: #0a2e5c;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .program-faq details p {
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .program-card h3 {
+      color: #0a2e5c;
+      line-height: 1.4;
+    }
+
+    .program-card ul {
+      line-height: 1.9;
+    }
+
+    .program-price {
+      color: #0a2e5c;
+      margin: 18px 0;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .program-price-note {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    @media (max-width: 800px) {
+      .special-program-grid,
+      .admission-grid,
+      .schedule-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 600px) {
       .site-header .header-logo {
         width: 155px;
         height: 55px;
+      }
+
+      .special-program-grid,
+      .admission-grid,
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-intro,
+      .special-programs,
+      .timetable-section,
+      .admission-process,
+      .program-faq {
+        padding: 45px 0;
       }
     }
   </style>
@@ -103,6 +256,7 @@
 
       <a href="index.html" class="logo"
          aria-label="Aboubakar Swideek Islamic Foundation Home">
+
         <img
           src="ASIF Islamic Foundation Logo.png"
           alt="Aboubakar Swideek Islamic Foundation"
@@ -110,12 +264,16 @@
           width="190"
           height="65"
         >
+
       </a>
 
-      <button class="menu-toggle" id="menuToggle"
+      <button
+        class="menu-toggle"
+        id="menuToggle"
         aria-label="Toggle navigation"
         aria-expanded="false"
-        aria-controls="mainNav">☰</button>
+        aria-controls="mainNav"
+      >☰</button>
 
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
@@ -133,32 +291,74 @@
 
     <!-- PAGE BANNER -->
     <section class="page-banner">
+
       <p class="eyebrow">LEARN AND GROW WITH ASIF</p>
+
       <h1>Our Educational Programs</h1>
-      <p>Qur'an memorization supported by academic learning and student care.</p>
+
+      <p>
+        Qur'an memorization supported by Islamic learning,
+        academic development and student care.
+      </p>
+
     </section>
 
-    <!-- PROGRAMS -->
-    <section class="content-section">
+    <!-- INTRODUCTION -->
+    <section class="program-intro">
+
       <div class="container">
 
         <div class="section-heading">
-          <p class="eyebrow">ACADEMIC YEAR 2026–2027</p>
-          <h2>Choose a Qur'an Memorization Program</h2>
+
+          <p class="eyebrow">OUR EDUCATIONAL APPROACH</p>
+
+          <h2>Learning the Qur'an at Every Stage</h2>
 
           <p>
-            Our programmes are designed for students aged 9 years and above.
-            Both options combine Qur'an memorization with boarding and
-            educational supervision.
+            Aboubakar Swideek Islamic Foundation offers Qur'an
+            education pathways designed to support learners
+            with different needs and levels of experience.
           </p>
 
-          <p lang="ar" dir="rtl" style="font-size: 1.3rem; font-weight: bold;">
+          <p>
+            Our educational focus includes correct recitation,
+            memorization, regular revision, Islamic learning
+            and character development.
+          </p>
+
+          <p lang="ar" dir="rtl"
+             style="font-size: 1.3rem; font-weight: bold;">
             مؤسسة أبو بكر الصديق الإسلامية
           </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BOARDING AND SCHOOL PROGRAMMES -->
+    <section class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">BOARDING AND SCHOOL PROGRAMMES</p>
+
+          <h2>Qur'an Memorization with Academic Schooling</h2>
+
+          <p>
+            The following are the two school and boarding packages
+            previously listed by the foundation. Contact admissions
+            to confirm current availability and fee details.
+          </p>
+
         </div>
 
         <div class="programs-grid">
 
+          <!-- CLASSIC PROGRAMME -->
           <article class="program-card">
 
             <img
@@ -171,13 +371,18 @@
 
             <p>
               A structured programme for students seeking Qur'an
-              memorization alongside academic schooling and supervised
-              boarding.
+              memorization alongside academic schooling and
+              supervised boarding.
             </p>
 
-            <h2 style="color: var(--navy); margin: 18px 0;">
-              650,000 F / Year
-            </h2>
+            <div class="program-price">
+              650,000 XAF / Year
+            </div>
+
+            <p class="program-price-note">
+              Previously listed annual fee. Confirm the current
+              fee and included services with ASIF.
+            </p>
 
             <ul style="padding-left: 20px; margin-bottom: 20px;">
               <li>Starting age: 9 years and above</li>
@@ -198,6 +403,7 @@
 
           </article>
 
+          <!-- SPECIAL PROGRAMME -->
           <article class="program-card">
 
             <img
@@ -213,9 +419,14 @@
               academic schooling and supervised boarding arrangements.
             </p>
 
-            <h2 style="color: var(--navy); margin: 18px 0;">
-              950,000 F / Year
-            </h2>
+            <div class="program-price">
+              950,000 XAF / Year
+            </div>
+
+            <p class="program-price-note">
+              Previously listed annual fee. Confirm the current
+              fee and included services with ASIF.
+            </p>
 
             <ul style="padding-left: 20px; margin-bottom: 20px;">
               <li>Starting age: 9 years and above</li>
@@ -237,52 +448,594 @@
           </article>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- ADMISSIONS -->
-    <section class="section admissions-section">
+    <!-- SPECIALIST QUR'AN PROGRAMMES -->
+    <section class="special-programs">
+
       <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">SPECIALIST QUR'AN PROGRAMMES</p>
+
+          <h2>Explore Our Learning Pathways</h2>
+
+          <p>
+            These pathways describe the foundation's wider
+            Qur'an education offering. Ask admissions about
+            current availability, eligibility and arrangements.
+          </p>
+
+        </div>
+
+        <div class="special-program-grid">
+
+          <article class="special-program-card">
+
+            <span class="program-label">PATHWAY 01</span>
+
+            <h3>Qaidah and Tajweed</h3>
+
+            <p>
+              Develop a strong foundation in Arabic letters,
+              pronunciation, reading and the rules of Qur'an
+              recitation.
+            </p>
+
+            <p>
+              Suitable for learners who need to strengthen
+              their Qur'an reading foundations.
+            </p>
+
+            <a
+              class="program-link"
+              href="contact.html?program=Qaidah%20and%20Tajweed"
+            >
+              Enquire about this pathway →
+            </a>
+
+          </article>
+
+          <article class="special-program-card">
+
+            <span class="program-label">PATHWAY 02</span>
+
+            <h3>Full Qur'an Memorization (Hifz)</h3>
+
+            <p>
+              A structured learning pathway focused on memorizing
+              the Holy Qur'an, strengthening retention and
+              maintaining regular revision.
+            </p>
+
+            <p>
+              Students work towards steady progress through
+              consistent learning and practice.
+            </p>
+
+            <a
+              class="program-link"
+              href="contact.html?program=Full%20Quran%20Memorization"
+            >
+              Enquire about this pathway →
+            </a>
+
+          </article>
+
+          <article class="special-program-card">
+
+            <span class="program-label">PATHWAY 03</span>
+
+            <h3>Children's Hifz</h3>
+
+            <p>
+              Qur'an memorization learning designed to support
+              children as they develop recitation, memorization
+              and revision habits.
+            </p>
+
+            <p>
+              Learning arrangements should be discussed with
+              the foundation.
+            </p>
+
+            <a
+              class="program-link"
+              href="contact.html?program=Children%27s%20Hifz"
+            >
+              Enquire about this pathway →
+            </a>
+
+          </article>
+
+          <article class="special-program-card">
+
+            <span class="program-label">PATHWAY 04</span>
+
+            <h3>Women's Hifz Circle</h3>
+
+            <p>
+              A learning pathway supporting women's Qur'an
+              memorization, recitation and regular revision.
+            </p>
+
+            <p>
+              Contact ASIF to confirm current arrangements
+              and availability.
+            </p>
+
+            <a
+              class="program-link"
+              href="contact.html?program=Women%27s%20Hifz%20Circle"
+            >
+              Enquire about this pathway →
+            </a>
+
+          </article>
+
+          <article class="special-program-card">
+
+            <span class="program-label">PATHWAY 05</span>
+
+            <h3>Online Qur'an Classes</h3>
+
+            <p>
+              An online learning option for students wishing
+              to study Qur'an remotely.
+            </p>
+
+            <p>
+              Online teaching arrangements and availability
+              should be confirmed before registration.
+            </p>
+
+            <a
+              class="program-link"
+              href="contact.html?program=Online%20Quran%20Classes"
+            >
+              Enquire about this pathway →
+            </a>
+
+          </article>
+
+          <article class="special-program-card">
+
+            <span class="program-label">PATHWAY 06</span>
+
+            <h3>Revision and Ijazah</h3>
+
+            <p>
+              Continued Qur'an revision and advanced recitation
+              development for learners pursuing further study.
+            </p>
+
+            <p>
+              Ask the foundation about the current learning
+              requirements and available arrangements.
+            </p>
+
+            <a
+              class="program-link"
+              href="contact.html?program=Revision%20and%20Ijazah"
+            >
+              Enquire about this pathway →
+            </a>
+
+          </article>
+
+        </div>
+
+        <div class="program-notice">
+
+          <strong>Programme availability:</strong>
+
+          <p>
+            The specialist pathways above describe educational
+            areas of interest. Their current schedules, delivery
+            format, fees, eligibility requirements and enrolment
+            availability must be confirmed directly with ASIF.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LEARNING METHOD -->
+    <section class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">HOW LEARNING DEVELOPS</p>
+
+          <h2>A Journey of Learning and Progress</h2>
+
+          <p>
+            Qur'an education involves building foundations,
+            practising consistently and strengthening what
+            has been learned.
+          </p>
+
+        </div>
+
+        <div class="admission-grid">
+
+          <article class="admission-card">
+
+            <h3>1. Foundation</h3>
+
+            <p>
+              Learn Arabic letters, pronunciation and the
+              foundations of correct Qur'an reading.
+            </p>
+
+          </article>
+
+          <article class="admission-card">
+
+            <h3>2. Memorization</h3>
+
+            <p>
+              Develop memorization through regular learning,
+              practice and repetition.
+            </p>
+
+          </article>
+
+          <article class="admission-card">
+
+            <h3>3. Revision</h3>
+
+            <p>
+              Strengthen retention through consistent revision
+              and recitation practice.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- WEEKLY TIMETABLE -->
+    <section class="timetable-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">CLASS ORGANISATION</p>
+
+          <h2>Weekly Learning Timetable</h2>
+
+          <p>
+            Regular learning and revision are important parts
+            of Qur'an education.
+          </p>
+
+        </div>
+
+        <div class="program-table-wrap">
+
+          <table class="program-table">
+
+            <thead>
+              <tr>
+                <th>Learning Activity</th>
+                <th>Purpose</th>
+                <th>Schedule</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Qur'an Reading</td>
+                <td>Reading development and pronunciation</td>
+                <td>Confirm with ASIF</td>
+              </tr>
+
+              <tr>
+                <td>Memorization</td>
+                <td>Learning and retaining new passages</td>
+                <td>Confirm with ASIF</td>
+              </tr>
+
+              <tr>
+                <td>Revision</td>
+                <td>Strengthening previously memorized passages</td>
+                <td>Confirm with ASIF</td>
+              </tr>
+
+              <tr>
+                <td>Islamic Learning</td>
+                <td>Developing Islamic knowledge and values</td>
+                <td>Confirm with ASIF</td>
+              </tr>
+
+              <tr>
+                <td>Academic Learning</td>
+                <td>Supporting wider educational development</td>
+                <td>Confirm with ASIF</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="program-notice">
+
+          <strong>Timetable notice:</strong>
+
+          <p>
+            This is a learning-activity overview, not a confirmed
+            class timetable. Contact the foundation for actual
+            class days, times, term dates and programme schedules.
+          </p>
+
+        </div>
+
+        <div class="program-section-action">
+
+          <a href="contact.html" class="btn btn-primary">
+            Request the Current Timetable
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ADMISSIONS PROCESS -->
+    <section class="admission-process">
+
+      <div class="container">
+
         <div class="section-heading">
 
           <p class="eyebrow">ADMISSIONS AND REGISTRATION</p>
-          <h2>Interested in Enrolling Your Child?</h2>
+
+          <h2>How to Enquire About Admission</h2>
 
           <p>
-            Contact ASIF to ask about current availability, registration
-            requirements, fees and the admission process.
+            Families interested in ASIF programmes can contact
+            the foundation to receive current admission guidance.
           </p>
+
+        </div>
+
+        <div class="admission-grid">
+
+          <article class="admission-card">
+
+            <h3>Step 1: Choose a Programme</h3>
+
+            <p>
+              Review the available educational pathways and
+              identify the programme that interests you.
+            </p>
+
+          </article>
+
+          <article class="admission-card">
+
+            <h3>Step 2: Contact Admissions</h3>
+
+            <p>
+              Ask about eligibility, availability, fees,
+              boarding arrangements and registration requirements.
+            </p>
+
+          </article>
+
+          <article class="admission-card">
+
+            <h3>Step 3: Confirm Registration</h3>
+
+            <p>
+              Follow the foundation's guidance on the documents,
+              procedures and arrangements required for enrolment.
+            </p>
+
+          </article>
+
+        </div>
+
+        <div class="program-section-action">
 
           <a href="contact.html" class="btn btn-primary">
             Contact Admissions
           </a>
 
         </div>
+
       </div>
+
+    </section>
+
+    <!-- PROGRAMME FAQ -->
+    <section class="program-faq">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">HELP AND INFORMATION</p>
+
+          <h2>Frequently Asked Questions</h2>
+
+        </div>
+
+        <details>
+
+          <summary>What is the minimum age for the two boarding programmes?</summary>
+
+          <p>
+            The two school and boarding packages listed above
+            specify a starting age of 9 years and above.
+            Contact ASIF to confirm eligibility for other pathways.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>How long does Qur'an memorization take?</summary>
+
+          <p>
+            The two listed school and boarding packages specify
+            a duration of 3–5 years. Individual learning progress
+            may differ. Ask ASIF about the expectations for
+            the programme you are considering.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>What is included in the annual boarding fees?</summary>
+
+          <p>
+            The existing package descriptions list uniforms,
+            school charges, boarding accommodation, meals
+            and student supervision as included. Confirm the
+            current fee and all inclusions with admissions.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>Are there programmes for women and children?</summary>
+
+          <p>
+            The foundation's programme pathways include
+            Children's Hifz and a Women's Hifz Circle.
+            Contact ASIF to confirm current availability
+            and learning arrangements.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>Does ASIF offer online Qur'an classes?</summary>
+
+          <p>
+            Online Qur'an learning is included among the
+            foundation's educational pathways. Contact ASIF
+            to confirm whether online classes are currently
+            available and how they are organised.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>How can I obtain the current timetable?</summary>
+
+          <p>
+            Contact the foundation directly to request the
+            latest confirmed timetable for your chosen programme.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>How can I find out about fees?</summary>
+
+          <p>
+            The two boarding packages are listed above.
+            Contact admissions to confirm current fees,
+            payment arrangements and any additional charges.
+          </p>
+
+        </details>
+
+      </div>
+
+    </section>
+
+    <!-- FINAL ADMISSIONS CTA -->
+    <section class="section admissions-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">TAKE THE NEXT STEP</p>
+
+          <h2>Begin Your Enquiry with ASIF</h2>
+
+          <p>
+            Whether you are interested in boarding education,
+            Qur'an memorization, children's learning or another
+            Qur'an pathway, our foundation welcomes your enquiry.
+          </p>
+
+          <a href="contact.html" class="btn btn-primary">
+            Enquire About Admission
+          </a>
+
+        </div>
+
+      </div>
+
     </section>
 
     <!-- LOCATION -->
     <section class="location-section section">
+
       <div class="container">
 
         <h2>Contact the Foundation</h2>
-        <p>Mimboman Carrefour Onambele, Yaoundé, Cameroon.</p>
 
         <p>
-          <a href="https://wa.me/237694889703">+237 694 88 97 03</a>
+          Mimboman Carrefour Onambele, Yaoundé, Cameroon.
         </p>
 
         <p>
-          <a href="https://wa.me/237677635452">+237 677 63 54 52</a>
+          <a
+            href="https://wa.me/237694889703"
+            target="_blank"
+            rel="noopener"
+          >
+            +237 694 88 97 03
+          </a>
+        </p>
+
+        <p>
+          <a
+            href="https://wa.me/237677635452"
+            target="_blank"
+            rel="noopener"
+          >
+            +237 677 63 54 52
+          </a>
         </p>
 
       </div>
+
     </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="container">
 
       <h3>Aboubakar Swideek Islamic Foundation</h3>
@@ -293,20 +1046,27 @@
 
       <p>Faith • Knowledge • Excellence</p>
 
-      <p>Mimboman Carrefour Onambele, Yaoundé, Cameroon.</p>
+      <p>
+        Mimboman Carrefour Onambele, Yaoundé, Cameroon.
+      </p>
 
       <div class="footer-links">
+
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="programs.html">Programs</a>
         <a href="media.html">Posts &amp; Media</a>
         <a href="contact.html">Contact</a>
         <a href="programs-fr.html" lang="fr">Français</a>
+
       </div>
 
-      <p>&copy; <span id="year"></span> ASIF. All rights reserved.</p>
+      <p>
+        &copy; <span id="year"></span> ASIF. All rights reserved.
+      </p>
 
     </div>
+
   </footer>
 
   <!-- FLOATING WHATSAPP -->
