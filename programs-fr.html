@@ -6,10 +6,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Programmes et tarifs | ASIF – École islamique à Yaoundé</title>
+  <title>Programmes éducatifs et tarifs | ASIF – Yaoundé, Cameroun</title>
 
-  <meta name="description" content="Découvrez les programmes de mémorisation du Coran et d'internat de la Fondation Islamique Aboubakar Swideek à Mimboman, Yaoundé, Cameroun. Consultez les tarifs annuels.">
-
+  <meta name="description" content="Découvrez les programmes de mémorisation du Coran, Qaïda, Tajwid, Hifz, cours en ligne et internat de la Fondation Islamique Aboubakar Swideek à Mimboman, Yaoundé.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071f3e">
 
@@ -22,13 +21,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fondation Islamique Aboubakar Swideek">
-  <meta property="og:title" content="Programmes et tarifs | ASIF">
+  <meta property="og:title" content="Programmes éducatifs et tarifs | ASIF">
   <meta property="og:description" content="Découvrez les programmes éducatifs et de mémorisation du Coran d'ASIF à Yaoundé.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/programs-fr.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Programmes et tarifs | ASIF">
+  <meta name="twitter:title" content="Programmes éducatifs et tarifs | ASIF">
   <meta name="twitter:description" content="Découvrez les programmes éducatifs d'ASIF à Yaoundé, Cameroun.">
   <meta name="twitter:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
@@ -38,13 +37,14 @@
     "@type": "CollectionPage",
     "name": "Programmes éducatifs et tarifs | ASIF",
     "url": "https://asif-foundation.pages.dev/programs-fr.html",
-    "description": "Programmes de mémorisation du Coran et d'internat de la Fondation Islamique Aboubakar Swideek à Yaoundé, Cameroun.",
+    "description": "Programmes de mémorisation du Coran, d'apprentissage islamique et d'internat de la Fondation Islamique Aboubakar Swideek à Yaoundé, Cameroun.",
     "inLanguage": "fr",
     "about": {
       "@type": "School",
       "name": "Aboubakar Swideek Islamic Foundation",
       "alternateName": [
         "ASIF",
+        "Fondation Islamique Aboubakar Swideek",
         "مؤسسة أبو بكر الصديق الإسلامية"
       ],
       "url": "https://asif-foundation.pages.dev/"
@@ -52,15 +52,188 @@
   }
   </script>
 
+  <style>
+    .site-header .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-shrink: 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 0;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .site-header .header-logo {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: 65px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .site-header .logo:hover {
+      background: transparent;
+      opacity: 0.9;
+    }
+
+    .program-intro {
+      max-width: 850px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+
+    .programme-note {
+      background: #fff8e5;
+      border-left: 4px solid #f4b400;
+      padding: 16px 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+      line-height: 1.7;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .program-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .program-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .program-card ul {
+      padding-left: 22px;
+      margin-bottom: 20px;
+    }
+
+    .program-card .btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .special-program-card {
+      padding: 25px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      border-top: 4px solid #00a896;
+    }
+
+    .special-program-card h3 {
+      color: #0a2e5c;
+      margin-top: 0;
+    }
+
+    .learning-stage {
+      padding: 22px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+    }
+
+    .learning-stage h3 {
+      color: #0a2e5c;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-top: 20px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      border: 1px solid #ddd;
+      padding: 13px;
+      text-align: left;
+    }
+
+    .schedule-table th {
+      background: #0a2e5c;
+      color: #fff;
+    }
+
+    .faq-item {
+      background: #fff;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .faq-item h3 {
+      margin-top: 0;
+      color: #0a2e5c;
+    }
+
+    .program-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #0a2e5c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .program-link:hover {
+      text-decoration: underline;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto 35px;
+    }
+
+    @media (max-width: 600px) {
+      .site-header .header-logo {
+        width: 155px;
+        height: 55px;
+      }
+
+      .schedule-table th,
+      .schedule-table td {
+        padding: 9px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
 
   <header class="site-header">
     <div class="container header-container">
-      <a href="fr.html" class="logo">ASIF</a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu de navigation">☰</button>
+      <a href="fr.html" class="logo" aria-label="Accueil Fondation Islamique Aboubakar Swideek">
+        <img src="ASIF Islamic Foundation Logo.png"
+             alt="Fondation Islamique Aboubakar Swideek"
+             class="header-logo"
+             width="190"
+             height="65">
+      </a>
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              aria-label="Ouvrir le menu de navigation"
+              aria-expanded="false"
+              aria-controls="mainNav">
+        ☰
+      </button>
 
       <nav class="main-nav" id="mainNav">
         <a href="fr.html">Accueil</a>
@@ -70,38 +243,79 @@
         <a href="contact-fr.html">Contact</a>
         <a href="index.html" lang="en">English</a>
       </nav>
+
     </div>
   </header>
 
   <main>
 
+    <!-- PAGE INTRODUCTION -->
     <section class="page-banner">
-      <p class="eyebrow">APPRENDRE ET PROGRESSER AVEC ASIF</p>
+      <p class="eyebrow">APPRENDRE, MÉMORISER ET PROGRESSER</p>
+
       <h1>Nos programmes éducatifs</h1>
+
       <p>
-        La mémorisation du Coran accompagnée d'un apprentissage
-        scolaire et d'un encadrement des élèves.
+        La Fondation Islamique Aboubakar Swideek propose
+        un environnement d'apprentissage consacré au Coran,
+        à l'éducation islamique et à l'accompagnement des élèves.
+      </p>
+
+      <p lang="ar" dir="rtl" style="font-size:1.4rem;font-weight:bold;">
+        مؤسسة أبو بكر الصديق الإسلامية
       </p>
     </section>
 
+
+    <!-- PRESENTATION -->
     <section class="content-section">
       <div class="container">
 
-        <div class="section-heading">
-          <p class="eyebrow">ANNÉE ACADÉMIQUE 2026–2027</p>
+        <div class="program-intro">
 
-          <h2>Choisissez un programme de mémorisation du Coran</h2>
+          <p class="eyebrow">APPRENTISSAGE ET ACCOMPAGNEMENT</p>
+
+          <h2>Des parcours adaptés aux objectifs des apprenants</h2>
 
           <p>
-            Nos programmes sont destinés aux élèves âgés de
-            9 ans et plus. Les deux formules associent la
-            mémorisation du Coran à l'internat et à
-            l'encadrement éducatif.
+            Que vous souhaitiez commencer l'apprentissage de la lecture
+            coranique, améliorer votre récitation, mémoriser le Coran
+            ou poursuivre la révision de vos acquis, nous vous invitons
+            à découvrir les différents parcours proposés.
           </p>
 
-          <p lang="ar" dir="rtl" style="font-size: 1.3rem; font-weight: bold;">
-            مؤسسة أبو بكر الصديق الإسلامية
+          <p>
+            Les modalités, les disponibilités, les conditions
+            d'admission et les horaires doivent être confirmés
+            directement auprès de la fondation.
           </p>
+
+        </div>
+
+
+        <!-- PROGRAMMES D'INTERNAT -->
+        <div class="section-heading">
+
+          <p class="eyebrow">PROGRAMMES AVEC INTERNAT</p>
+
+          <h2>Programmes de mémorisation du Coran avec scolarisation</h2>
+
+          <p>
+            Les formules d'internat présentées ci-dessous sont les
+            deux offres précédemment publiées par ASIF. Les tarifs
+            et les services inclus doivent être confirmés auprès
+            de l'administration avant toute inscription.
+          </p>
+
+        </div>
+
+        <div class="programme-note">
+          <strong>Information importante sur les tarifs :</strong>
+          les montants affichés sont les tarifs précédemment publiés
+          pour l'année académique 2026–2027. Ils ne constituent pas
+          une confirmation des tarifs actuellement applicables.
+          Veuillez contacter ASIF pour obtenir les frais actualisés,
+          les places disponibles et la liste exacte des prestations incluses.
         </div>
 
         <div class="programs-grid">
@@ -109,115 +323,560 @@
           <article class="program-card">
 
             <img src="IMG-20261122-WA0037.jpg"
-                 alt="Programme classique de mémorisation du Coran à ASIF">
+                 alt="Activités éducatives et mémorisation du Coran à ASIF"
+                 loading="lazy">
 
             <h3>
               Programme classique de mémorisation du Coran avec scolarisation
             </h3>
 
             <p>
-              Un programme structuré destiné aux élèves qui
-              souhaitent mémoriser le Coran tout en poursuivant
-              leur scolarité et en bénéficiant d'un internat
-              avec encadrement.
+              Une formule destinée aux élèves qui souhaitent
+              mémoriser le Coran tout en poursuivant leur
+              scolarité et en bénéficiant d'un encadrement
+              dans un environnement d'internat.
             </p>
 
-            <h2 style="color: var(--navy); margin: 18px 0;">
+            <h2 style="color:var(--navy);margin:18px 0;">
               650 000 F / an
             </h2>
 
-            <ul style="padding-left: 20px; margin-bottom: 20px;">
-              <li>Âge minimum : 9 ans</li>
-              <li>Durée : 3 à 5 ans</li>
-              <li>Quatre uniformes inclus</li>
-              <li>Frais scolaires inclus</li>
-              <li>Hébergement en internat inclus</li>
-              <li>Repas et nutrition inclus</li>
-              <li>Encadrement des élèves inclus</li>
+            <ul>
+              <li>Âge minimum précédemment indiqué : 9 ans</li>
+              <li>Durée précédemment indiquée : 3 à 5 ans</li>
+              <li>Quatre uniformes : à confirmer</li>
+              <li>Frais scolaires : à confirmer</li>
+              <li>Hébergement : à confirmer</li>
+              <li>Repas et nutrition : à confirmer</li>
+              <li>Encadrement des élèves : à confirmer</li>
             </ul>
 
             <a class="btn btn-primary"
-               href="contact-fr.html?program=Classic%20Schooled%20Qur%27an%20Memorization%20Program">
+               href="contact-fr.html?program=Programme%20classique%20de%20memorisation">
               Se renseigner sur ce programme
             </a>
 
           </article>
 
+
           <article class="program-card">
 
             <img src="IMG-20261122-WA0037.jpg"
-                 alt="Programme spécial de mémorisation du Coran à ASIF">
+                 alt="Programme spécial de mémorisation du Coran à ASIF"
+                 loading="lazy">
 
             <h3>
               Programme spécial de mémorisation du Coran avec scolarisation
             </h3>
 
             <p>
-              Une autre formule proposant la mémorisation du
-              Coran, la scolarisation et un hébergement en
-              internat avec encadrement.
+              Une seconde formule associant la mémorisation
+              du Coran, la scolarisation et un accompagnement
+              éducatif en internat.
             </p>
 
-            <h2 style="color: var(--navy); margin: 18px 0;">
+            <h2 style="color:var(--navy);margin:18px 0;">
               950 000 F / an
             </h2>
 
-            <ul style="padding-left: 20px; margin-bottom: 20px;">
-              <li>Âge minimum : 9 ans</li>
-              <li>Durée : 3 à 5 ans</li>
-              <li>Quatre uniformes inclus</li>
-              <li>Frais scolaires inclus</li>
-              <li>Hébergement en internat inclus</li>
-              <li>Repas et nutrition inclus</li>
-              <li>Encadrement des élèves inclus</li>
+            <ul>
+              <li>Âge minimum précédemment indiqué : 9 ans</li>
+              <li>Durée précédemment indiquée : 3 à 5 ans</li>
+              <li>Quatre uniformes : à confirmer</li>
+              <li>Frais scolaires : à confirmer</li>
+              <li>Hébergement : à confirmer</li>
+              <li>Repas et nutrition : à confirmer</li>
+              <li>Encadrement des élèves : à confirmer</li>
             </ul>
 
             <a class="btn btn-primary"
-               href="contact-fr.html?program=Special%20Schooled%20Qur%27an%20Memorization%20Program">
+               href="contact-fr.html?program=Programme%20special%20de%20memorisation">
               Se renseigner sur ce programme
             </a>
 
           </article>
 
         </div>
+
       </div>
     </section>
 
+
+    <!-- AUTRES PARCOURS -->
     <section class="section admissions-section">
       <div class="container">
 
         <div class="section-heading">
-          <p class="eyebrow">ADMISSIONS ET INSCRIPTIONS</p>
 
-          <h2>Souhaitez-vous inscrire votre enfant ?</h2>
+          <p class="eyebrow">AUTRES PARCOURS D'APPRENTISSAGE</p>
+
+          <h2>Découvrez nos domaines d'apprentissage du Coran</h2>
 
           <p>
-            Contactez ASIF pour obtenir des renseignements sur
-            les places disponibles, les conditions d'inscription,
-            les frais et la procédure d'admission.
+            Les parcours suivants présentent les domaines
+            d'apprentissage que les familles et les apprenants
+            peuvent demander auprès de la fondation.
+            Leur disponibilité, leur format et leurs conditions
+            sont à confirmer directement avec ASIF.
           </p>
 
+        </div>
+
+        <div class="programs-grid">
+
+          <article class="special-program-card">
+            <h3>1. Qaïda et Tajwid</h3>
+
+            <p>
+              Apprentissage des bases de la lecture arabe,
+              reconnaissance des lettres, prononciation
+              et introduction aux règles de récitation du Coran.
+            </p>
+
+            <a class="program-link"
+               href="contact-fr.html?program=Qaida%20et%20Tajwid">
+              Demander des renseignements
+            </a>
+          </article>
+
+
+          <article class="special-program-card">
+            <h3>2. Mémorisation complète du Coran (Hifz)</h3>
+
+            <p>
+              Un parcours consacré à la mémorisation progressive
+              du Coran, avec un travail régulier de récitation
+              et de révision.
+            </p>
+
+            <a class="program-link"
+               href="contact-fr.html?program=Hifz%20complet">
+              Demander des renseignements
+            </a>
+          </article>
+
+
+          <article class="special-program-card">
+            <h3>3. Hifz pour enfants</h3>
+
+            <p>
+              Un parcours d'apprentissage destiné aux enfants,
+              avec une progression adaptée à leur niveau,
+              leur âge et leurs capacités.
+            </p>
+
+            <a class="program-link"
+               href="contact-fr.html?program=Hifz%20pour%20enfants">
+              Demander des renseignements
+            </a>
+          </article>
+
+
+          <article class="special-program-card">
+            <h3>4. Cercle de mémorisation pour femmes</h3>
+
+            <p>
+              Un parcours d'apprentissage et de révision
+              du Coran destiné aux femmes souhaitant
+              approfondir leur récitation et leur mémorisation.
+            </p>
+
+            <a class="program-link"
+               href="contact-fr.html?program=Cercle%20Hifz%20femmes">
+              Demander des renseignements
+            </a>
+          </article>
+
+
+          <article class="special-program-card">
+            <h3>5. Cours de Coran en ligne</h3>
+
+            <p>
+              Une possibilité d'apprentissage à distance
+              pour les personnes qui souhaitent étudier
+              le Coran sans se déplacer.
+            </p>
+
+            <a class="program-link"
+               href="contact-fr.html?program=Cours%20de%20Coran%20en%20ligne">
+              Demander des renseignements
+            </a>
+          </article>
+
+
+          <article class="special-program-card">
+            <h3>6. Révision et Ijaza</h3>
+
+            <p>
+              Un parcours orienté vers la consolidation
+              de la mémorisation, l'amélioration de la récitation
+              et les informations relatives au parcours d'Ijaza.
+            </p>
+
+            <a class="program-link"
+               href="contact-fr.html?program=Revision%20et%20Ijaza">
+              Demander des renseignements
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ETAPES D'APPRENTISSAGE -->
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">PROGRESSION ÉDUCATIVE</p>
+
+          <h2>Les grandes étapes de l'apprentissage</h2>
+
+          <p>
+            La progression dépend du niveau initial,
+            de la régularité de l'apprenant et du parcours choisi.
+          </p>
+
+        </div>
+
+        <div class="programs-grid">
+
+          <article class="learning-stage">
+            <h3>Étape 1 : Fondements</h3>
+
+            <p>
+              Découverte des lettres arabes, lecture,
+              prononciation et bases nécessaires
+              à une récitation correcte.
+            </p>
+          </article>
+
+
+          <article class="learning-stage">
+            <h3>Étape 2 : Mémorisation</h3>
+
+            <p>
+              Apprentissage progressif des passages du Coran,
+              récitation régulière et consolidation
+              des nouvelles mémorisations.
+            </p>
+          </article>
+
+
+          <article class="learning-stage">
+            <h3>Étape 3 : Révision</h3>
+
+            <p>
+              Révision des passages déjà mémorisés,
+              amélioration de la fluidité et travail
+              sur la régularité de la récitation.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- EMPLOI DU TEMPS -->
+    <section class="section admissions-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">ORGANISATION DES COURS</p>
+
+          <h2>Exemple de structure hebdomadaire</h2>
+
+          <p>
+            Le tableau ci-dessous présente les domaines
+            d'apprentissage possibles. Il ne constitue pas
+            un emploi du temps officiel. Les jours et horaires
+            exacts doivent être confirmés auprès d'ASIF.
+          </p>
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+          <table class="schedule-table">
+
+            <thead>
+              <tr>
+                <th>Activité</th>
+                <th>Objectif</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Lecture coranique</td>
+                <td>Améliorer la lecture et la prononciation</td>
+                <td>À confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Mémorisation</td>
+                <td>Apprendre de nouveaux passages</td>
+                <td>À confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Tajwid</td>
+                <td>Étudier les règles de récitation</td>
+                <td>À confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Révision</td>
+                <td>Consolider les passages mémorisés</td>
+                <td>À confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Accompagnement scolaire</td>
+                <td>Soutenir la progression académique</td>
+                <td>À confirmer</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p style="margin-top:15px;">
+          Pour obtenir les jours, horaires et modalités
+          actuellement applicables, veuillez contacter
+          l'administration de la fondation.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ADMISSION -->
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">PROCÉDURE D'ADMISSION</p>
+
+          <h2>Comment demander une inscription ?</h2>
+
+          <p>
+            Les familles intéressées peuvent contacter
+            la fondation pour connaître les conditions
+            d'admission et les prochaines étapes.
+          </p>
+
+        </div>
+
+        <div class="programs-grid">
+
+          <article class="learning-stage">
+            <h3>1. Prendre contact</h3>
+            <p>
+              Contactez ASIF par téléphone, WhatsApp
+              ou via la page de contact.
+            </p>
+          </article>
+
+          <article class="learning-stage">
+            <h3>2. Présenter votre demande</h3>
+            <p>
+              Indiquez le nom et l'âge de l'apprenant,
+              son niveau et le programme souhaité.
+            </p>
+          </article>
+
+          <article class="learning-stage">
+            <h3>3. Confirmer les modalités</h3>
+            <p>
+              Demandez les disponibilités, les documents
+              nécessaires, les frais et les conditions
+              d'inscription.
+            </p>
+          </article>
+
+        </div>
+
+        <div style="text-align:center;margin-top:30px;">
           <a href="contact-fr.html" class="btn btn-primary">
-            Contacter les admissions
+            Contacter le service des admissions
           </a>
         </div>
 
       </div>
     </section>
 
+
+    <!-- FAQ -->
+    <section class="section admissions-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">QUESTIONS FRÉQUENTES</p>
+
+          <h2>Informations utiles aux familles</h2>
+
+        </div>
+
+        <div class="faq-item">
+          <h3>Quel est l'âge minimum pour les programmes d'internat ?</h3>
+          <p>
+            L'âge minimum précédemment indiqué pour les deux
+            formules d'internat était de 9 ans.
+            Veuillez confirmer les critères d'admission actuels
+            auprès de l'administration.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Les frais comprennent-ils l'hébergement et les repas ?</h3>
+          <p>
+            Les anciennes descriptions des formules mentionnaient
+            l'hébergement et les repas parmi les prestations.
+            Leur inclusion dans les tarifs actuels doit être
+            confirmée avant l'inscription.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Les cours de Coran sont-ils accessibles aux débutants ?</h3>
+          <p>
+            Les personnes intéressées par l'apprentissage
+            des bases de la lecture coranique peuvent contacter
+            ASIF pour connaître les parcours adaptés
+            à leur niveau.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Comment connaître les horaires des cours ?</h3>
+          <p>
+            Les horaires et jours de cours doivent être
+            demandés directement auprès de la fondation,
+            car aucun emploi du temps officiel n'est publié ici.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Comment obtenir les tarifs actualisés ?</h3>
+          <p>
+            Contactez l'administration d'ASIF pour recevoir
+            les informations les plus récentes sur les frais,
+            les conditions et les disponibilités.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Comment demander une inscription ?</h3>
+          <p>
+            Rendez-vous sur notre page Contact ou utilisez
+            les numéros WhatsApp indiqués ci-dessous pour
+            transmettre votre demande.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- MEDIA CTA -->
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">DÉCOUVRIR LA VIE DE LA FONDATION</p>
+
+          <h2>Découvrez les activités d'ASIF</h2>
+
+          <p>
+            Consultez notre espace Actualités et médias
+            pour découvrir les photographies, les activités
+            et les publications de la fondation.
+          </p>
+
+          <a href="media-fr.html" class="btn btn-primary">
+            Voir les actualités et les médias
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ADMISSIONS CTA -->
+    <section class="section admissions-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">ADMISSIONS ET RENSEIGNEMENTS</p>
+
+          <h2>Vous souhaitez inscrire votre enfant ?</h2>
+
+          <p>
+            Contactez la Fondation Islamique Aboubakar Swideek
+            pour obtenir des renseignements sur les programmes,
+            les places disponibles, les conditions d'inscription
+            et les frais applicables.
+          </p>
+
+          <a href="contact-fr.html" class="btn btn-primary">
+            Contacter les admissions
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- LOCALISATION -->
     <section class="location-section section">
       <div class="container">
 
-        <h2>Contacter la fondation</h2>
-
-        <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
+        <h2>Visitez ou contactez la fondation</h2>
 
         <p>
-          <a href="https://wa.me/237694889703">+237 694 88 97 03</a>
+          Mimboman Carrefour Onambele,
+          Yaoundé, Cameroun.
         </p>
 
         <p>
-          <a href="https://wa.me/237677635452">+237 677 63 54 52</a>
+          <a href="https://wa.me/237694889703"
+             target="_blank"
+             rel="noopener">
+            +237 694 88 97 03
+          </a>
+        </p>
+
+        <p>
+          <a href="https://wa.me/237677635452"
+             target="_blank"
+             rel="noopener">
+            +237 677 63 54 52
+          </a>
+        </p>
+
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Mimboman+Carrefour+Onambele+Yaounde+Cameroon"
+             target="_blank"
+             rel="noopener">
+            Voir l'emplacement sur Google Maps
+          </a>
         </p>
 
       </div>
@@ -225,33 +884,45 @@
 
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
 
       <h3>Fondation Islamique Aboubakar Swideek</h3>
 
-      <p lang="ar" dir="rtl">مؤسسة أبو بكر الصديق الإسلامية</p>
+      <p lang="ar" dir="rtl">
+        مؤسسة أبو بكر الصديق الإسلامية
+      </p>
 
       <p>Foi • Savoir • Excellence</p>
 
-      <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
+      <p>
+        Mimboman Carrefour Onambele,
+        Yaoundé, Cameroun.
+      </p>
 
       <div class="footer-links">
+
         <a href="fr.html">Accueil</a>
         <a href="about-fr.html">À propos</a>
         <a href="programs-fr.html">Programmes</a>
         <a href="media-fr.html">Actualités et médias</a>
         <a href="contact-fr.html">Contact</a>
         <a href="index.html" lang="en">English</a>
+
       </div>
 
       <p>
-        &copy; <span id="year"></span> ASIF. Tous droits réservés.
+        &copy; <span id="year"></span> ASIF.
+        Tous droits réservés.
       </p>
 
     </div>
   </footer>
 
+
+  <!-- WHATSAPP -->
   <a class="whatsapp-float"
      href="https://wa.me/237694889703"
      target="_blank"
@@ -260,7 +931,16 @@
     WhatsApp
   </a>
 
+
   <script src="script.js"></script>
+
+  <script>
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
 
 </body>
 </html>
