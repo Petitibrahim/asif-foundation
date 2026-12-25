@@ -439,6 +439,73 @@
 </section>
 
 
+<!-- ASIF FINANCIAL TRANSACTION LEDGER -->
+<section class="panel" id="transactionLedger">
+  <h2>Financial Tracker — Transaction Ledger</h2>
+  <p class="muted">
+    Read-only record of payments received and recorded for ASIF.
+  </p>
+
+  <div class="upload-grid" style="margin:18px 0;">
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Confirmed Payments</p>
+      <h2 id="ledgerConfirmedTotal">0 XAF</h2>
+    </div>
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Pending Payments</p>
+      <h2 id="ledgerPendingTotal">0 XAF</h2>
+    </div>
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Total Transactions</p>
+      <h2 id="ledgerTransactionCount">0</h2>
+    </div>
+  </div>
+
+  <div class="upload-grid">
+    <div>
+      <label for="ledgerSearch">Search transactions</label>
+      <input id="ledgerSearch"
+        placeholder="Receipt, reference, student or invoice">
+    </div>
+
+    <div>
+      <label for="ledgerStatus">Payment Status</label>
+      <select id="ledgerStatus"
+        style="width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;">
+        <option value="">All statuses</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="pending">Pending</option>
+        <option value="failed">Failed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="ledgerMethod">Payment Method</label>
+      <select id="ledgerMethod"
+        style="width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;">
+        <option value="">All methods</option>
+        <option value="mtn_momo">MTN Mobile Money</option>
+        <option value="orange_money">Orange Money</option>
+        <option value="cash">Cash</option>
+        <option value="bank_transfer">Bank Transfer</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="button" class="primary"
+    id="refreshLedgerButton">
+    Refresh Transaction Ledger
+  </button>
+
+  <div id="ledgerMessage" class="message" role="status"></div>
+
+  <div id="ledgerTransactions" style="margin-top:20px;">
+    Loading transactions...
+  </div>
+</section>
+
+
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
   <h2>Homepage Information</h2>
@@ -747,6 +814,8 @@ await loadPosts();
 await loadStudents();
 await loadAcademicYears();
 await loadInvoices();
+await loadTransactionLedger();
+
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
@@ -2105,6 +2174,280 @@ document.getElementById("refreshInvoicesButton").addEventListener(
   loadInvoices
 );
 
+
+/* =================================
+   ASIF FINANCIAL TRANSACTION LEDGER
+================================= */
+
+let asifLedgerPayments = [];
+
+function formatXAF(value) {
+  return Number(value || 0).toLocaleString("fr-FR") + " XAF";
+}
+
+function paymentMethodLabel(method) {
+  const labels = {
+    mtn_momo: "MTN Mobile Money",
+    orange_money: "Orange Money",
+    cash: "Cash",
+    bank_transfer: "Bank Transfer"
+  };
+
+  return labels[method] || method || "Unknown";
+}
+
+function paymentStatusLabel(status) {
+  return String(status || "unknown").toUpperCase();
+}
+
+function renderTransactionLedger() {
+  const container = document.getElementById("ledgerTransactions");
+  const search = document.getElementById("ledgerSearch").value
+    .trim().toLowerCase();
+  const statusFilter = document.getElementById("ledgerStatus").value;
+  const methodFilter = document.getElementById("ledgerMethod").value;
+
+  const filtered = asifLedgerPayments.filter(function(payment) {
+    const student = payment.student || {};
+    const invoice = payment.invoice || {};
+
+    const searchable = [
+      payment.transaction_reference,
+      payment.receipt_number,
+      payment.provider_transaction_id,
+      payment.payer_phone,
+      payment.bank_name,
+      invoice.invoice_number,
+      student.full_name,
+      student.student_number,
+      student.parent_name,
+      student.parent_phone
+    ].join(" ").toLowerCase();
+
+    return (!search || searchable.includes(search)) &&
+      (!statusFilter || payment.payment_status === statusFilter) &&
+      (!methodFilter || payment.payment_method === methodFilter);
+  });
+
+  container.replaceChildren();
+
+  if (!filtered.length) {
+    container.textContent = "No matching transactions found.";
+    return;
+  }
+
+  filtered.forEach(function(payment) {
+    const student = payment.student || {};
+    const invoice = payment.invoice || {};
+
+    const card = makeElement("div", "panel");
+    card.style.marginBottom = "14px";
+    card.style.border = "1px solid #e0e6ed";
+    card.style.boxShadow = "none";
+
+    const heading = makeElement(
+      "h3",
+      "",
+      payment.receipt_number || "Payment without receipt"
+    );
+
+    const status = makeElement(
+      "p",
+      "",
+      "Status: " + paymentStatusLabel(payment.payment_status)
+    );
+
+    status.style.fontWeight = "bold";
+    status.style.color =
+      payment.payment_status === "confirmed" ? "#176b36" :
+      payment.payment_status === "failed" ? "#a51d1d" : "#0a2e5c";
+
+    const amount = makeElement(
+      "h2",
+      "",
+      formatXAF(payment.amount)
+    );
+
+    const details = [
+      "Student: " + (student.full_name || "Unknown"),
+      "Student Number: " + (student.student_number || "N/A"),
+      "Parent / Guardian: " + (student.parent_name || "N/A"),
+      "Parent Phone: " + (student.parent_phone || "N/A"),
+      "Invoice: " + (invoice.invoice_number || "N/A"),
+      "Transaction Reference: " + (payment.transaction_reference || "N/A"),
+      "Provider Transaction ID: " + (payment.provider_transaction_id || "N/A"),
+      "Payment Method: " + paymentMethodLabel(payment.payment_method),
+      "Payer Phone: " + (payment.payer_phone || "N/A"),
+      "Bank: " + (payment.bank_name || "N/A"),
+      "Payment Date: " + (
+        payment.payment_date
+          ? new Date(payment.payment_date).toLocaleString()
+          : "Not recorded"
+      ),
+      "Recorded At: " + (
+        payment.created_at
+          ? new Date(payment.created_at).toLocaleString()
+          : "N/A"
+      ),
+      "Notes: " + (payment.notes || "None")
+    ];
+
+    card.append(heading, status, amount);
+
+    details.forEach(function(detail) {
+      card.appendChild(makeElement("p", "muted", detail));
+    });
+
+    container.appendChild(card);
+  });
+}
+
+
+async function loadTransactionLedger() {
+  const container = document.getElementById("ledgerTransactions");
+  const message = document.getElementById("ledgerMessage");
+
+  container.textContent = "Loading transactions...";
+
+  try {
+    const { data: payments, error } = await client
+      .from("asif_fee_payments")
+      .select(`
+        id,
+        invoice_id,
+        amount,
+        currency,
+        payment_method,
+        payment_status,
+        transaction_reference,
+        provider_transaction_id,
+        payer_phone,
+        bank_name,
+        receipt_number,
+        payment_date,
+        notes,
+        created_at
+      `)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const invoiceIds = [
+      ...new Set((payments || []).map(x => x.invoice_id))
+    ];
+
+    let invoices = [];
+    let students = [];
+
+    if (invoiceIds.length) {
+      const invoiceResult = await client
+        .from("asif_fee_invoices")
+        .select("id, student_id, invoice_number")
+        .in("id", invoiceIds);
+
+      if (invoiceResult.error) throw invoiceResult.error;
+
+      invoices = invoiceResult.data || [];
+
+      const studentIds = [
+        ...new Set(invoices.map(x => x.student_id))
+      ];
+
+      if (studentIds.length) {
+        const studentResult = await client
+          .from("asif_students")
+          .select(`
+            id,
+            full_name,
+            student_number,
+            parent_name,
+            parent_phone
+          `)
+          .in("id", studentIds);
+
+        if (studentResult.error) throw studentResult.error;
+
+        students = studentResult.data || [];
+      }
+    }
+
+    const invoiceMap = new Map(
+      invoices.map(x => [x.id, x])
+    );
+
+    const studentMap = new Map(
+      students.map(x => [x.id, x])
+    );
+
+    asifLedgerPayments = (payments || []).map(function(payment) {
+      const invoice = invoiceMap.get(payment.invoice_id) || {};
+      const student = studentMap.get(invoice.student_id) || {};
+
+      return {
+        ...payment,
+        invoice,
+        student
+      };
+    });
+
+    const confirmedTotal = asifLedgerPayments
+      .filter(x => x.payment_status === "confirmed")
+      .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+    const pendingTotal = asifLedgerPayments
+      .filter(x => x.payment_status === "pending")
+      .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+    document.getElementById("ledgerConfirmedTotal").textContent =
+      formatXAF(confirmedTotal);
+
+    document.getElementById("ledgerPendingTotal").textContent =
+      formatXAF(pendingTotal);
+
+    document.getElementById("ledgerTransactionCount").textContent =
+      String(asifLedgerPayments.length);
+
+    renderTransactionLedger();
+
+    showMessage(
+      message,
+      asifLedgerPayments.length + " transaction(s) loaded.",
+      "success"
+    );
+
+  } catch (error) {
+    container.textContent = "Could not load transaction records.";
+
+    showMessage(
+      message,
+      "Ledger loading failed: " + error.message,
+      "error"
+    );
+  }
+}
+
+
+/* LEDGER FILTERS AND REFRESH */
+
+document.getElementById("ledgerSearch").addEventListener(
+  "input",
+  renderTransactionLedger
+);
+
+document.getElementById("ledgerStatus").addEventListener(
+  "change",
+  renderTransactionLedger
+);
+
+document.getElementById("ledgerMethod").addEventListener(
+  "change",
+  renderTransactionLedger
+);
+
+document.getElementById("refreshLedgerButton").addEventListener(
+  "click",
+  loadTransactionLedger
+);
 
 /* REFRESH AND SIGN OUT */
 
