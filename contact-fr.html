@@ -7,7 +7,7 @@
 
   <title>Contact | Fondation Islamique Aboubakar Swideek (ASIF)</title>
 
-  <meta name="description" content="Contactez la Fondation Islamique Aboubakar Swideek à Mimboman Carrefour Onambele, Yaoundé, Cameroun, pour toute demande concernant la mémorisation du Coran et l'internat.">
+  <meta name="description" content="Contactez la Fondation Islamique Aboubakar Swideek à Mimboman Carrefour Onambele, Yaoundé, Cameroun, pour toute demande concernant les admissions, la mémorisation du Coran et l'internat.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071f3e">
 
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fondation Islamique Aboubakar Swideek">
   <meta property="og:title" content="Contact | Fondation ASIF">
-  <meta property="og:description" content="Contactez la Fondation ASIF à Yaoundé, Cameroun.">
+  <meta property="og:description" content="Contactez la Fondation ASIF à Mimboman, Yaoundé, Cameroun, pour vos demandes d'admission et d'information.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/contact-fr.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
@@ -43,6 +43,7 @@
       "name": "Aboubakar Swideek Islamic Foundation",
       "alternateName": [
         "ASIF",
+        "Fondation Islamique Aboubakar Swideek",
         "مؤسسة أبو بكر الصديق الإسلامية"
       ],
       "telephone": [
@@ -59,6 +60,308 @@
     }
   }
   </script>
+
+  <style>
+    :root {
+      --asif-navy: #0a2e5c;
+      --asif-dark: #071f3e;
+      --asif-gold: #f4b400;
+      --asif-teal: #00a896;
+      --asif-light: #f4f7fb;
+      --asif-text: #253247;
+    }
+
+    body {
+      color: var(--asif-text);
+    }
+
+    .site-header .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-shrink: 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 0;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .site-header .header-logo {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: 65px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .site-header .logo:hover {
+      background: transparent;
+      opacity: 0.9;
+    }
+
+    .contact-hero {
+      position: relative;
+      padding: 85px 20px;
+      color: #fff;
+      text-align: center;
+      background:
+        linear-gradient(rgba(7,31,62,.88), rgba(7,31,62,.88)),
+        url("ASIF Foundation Islamic Center Banner.png") center/cover no-repeat;
+    }
+
+    .contact-hero h1 {
+      color: #fff;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 15px;
+    }
+
+    .contact-hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #f1f5f9;
+      line-height: 1.8;
+    }
+
+    .contact-intro {
+      max-width: 800px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+
+    .contact-intro h2 {
+      color: var(--asif-navy);
+      margin-bottom: 12px;
+    }
+
+    .contact-intro p {
+      line-height: 1.8;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(7,31,62,.09);
+      border: 1px solid #e8edf4;
+    }
+
+    .contact-info h3,
+    .contact-form-container h3 {
+      color: var(--asif-navy);
+      margin: 0 0 16px;
+    }
+
+    .contact-info h3:not(:first-child) {
+      margin-top: 28px;
+    }
+
+    .contact-info p {
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .contact-info a:not(.btn) {
+      color: var(--asif-navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-info a:not(.btn):hover {
+      color: var(--asif-teal);
+      text-decoration: underline;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 18px 0;
+    }
+
+    .contact-detail-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #eaf5f4;
+      color: var(--asif-teal);
+      font-size: 20px;
+    }
+
+    .contact-detail-content {
+      min-width: 0;
+    }
+
+    .contact-detail-content strong {
+      display: block;
+      color: var(--asif-dark);
+      margin-bottom: 4px;
+    }
+
+    .contact-detail-content p {
+      margin: 0;
+    }
+
+    .contact-action {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 20px;
+      border-radius: 7px;
+      background: var(--asif-navy);
+      color: #fff !important;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.5;
+      transition: background .2s ease;
+    }
+
+    .contact-action:hover {
+      background: var(--asif-teal);
+      color: #fff !important;
+      text-decoration: none !important;
+    }
+
+    .contact-form-container .form-intro {
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    #contactForm .form-group {
+      margin-bottom: 18px;
+    }
+
+    #contactForm label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--asif-dark);
+      font-weight: 700;
+    }
+
+    #contactForm input,
+    #contactForm textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #ccd5e0;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--asif-text);
+      font: inherit;
+      box-sizing: border-box;
+    }
+
+    #contactForm input:focus,
+    #contactForm textarea:focus {
+      outline: 2px solid rgba(0,168,150,.2);
+      border-color: var(--asif-teal);
+    }
+
+    #contactForm textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    #contactForm button {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .contact-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--asif-light);
+      border-left: 4px solid var(--asif-teal);
+      border-radius: 5px;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+
+    .contact-map {
+      margin-top: 35px;
+      padding: 28px;
+      text-align: center;
+      background: var(--asif-light);
+      border-radius: 12px;
+    }
+
+    .contact-map h3 {
+      color: var(--asif-navy);
+      margin-bottom: 10px;
+    }
+
+    .contact-map p {
+      line-height: 1.7;
+    }
+
+    .contact-map a {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--asif-navy);
+      font-weight: 700;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      padding: 13px 19px;
+      border-radius: 30px;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,.2);
+    }
+
+    .whatsapp-float:hover {
+      background: #1da851;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-hero {
+        padding: 65px 18px;
+      }
+
+      .contact-info,
+      .contact-form-container {
+        padding: 23px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header .header-logo {
+        width: 155px;
+        height: 55px;
+      }
+
+      .whatsapp-float {
+        right: 12px;
+        bottom: 12px;
+        padding: 11px 15px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -66,7 +369,14 @@
 <header class="site-header">
   <div class="container">
 
-    <a href="fr.html" class="logo">ASIF</a>
+    <a href="fr.html" class="logo"
+       aria-label="Accueil Fondation Islamique Aboubakar Swideek">
+      <img src="ASIF Islamic Foundation Logo.png"
+           alt="Fondation Islamique Aboubakar Swideek"
+           class="header-logo"
+           width="190"
+           height="65">
+    </a>
 
     <button
       id="menuToggle"
@@ -82,7 +392,7 @@
       <a href="about-fr.html">À propos</a>
       <a href="programs-fr.html">Programmes</a>
       <a href="media-fr.html">Actualités et médias</a>
-      <a href="contact-fr.html" class="active">Contact</a>
+      <a href="contact-fr.html" class="active" aria-current="page">Contact</a>
       <a href="contact.html" lang="en">English</a>
     </nav>
 
@@ -91,12 +401,13 @@
 
 <main>
 
-  <section class="page-hero">
+  <section class="contact-hero">
     <div class="container">
       <h1>Contactez-nous</h1>
       <p>
-        Nous accueillons vos questions, vos demandes d'informations
-        et votre intérêt pour nos programmes.
+        Nous sommes à votre écoute. Contactez la Fondation Islamique
+        Aboubakar Swideek pour toute question concernant nos programmes,
+        les admissions, l'apprentissage du Coran et la vie à l'internat.
       </p>
     </div>
   </section>
@@ -104,11 +415,12 @@
   <section class="section">
     <div class="container">
 
-      <div class="section-heading">
+      <div class="contact-intro">
         <h2>Restons en contact</h2>
         <p>
-          Contactez la fondation pour obtenir des informations sur
-          les admissions, la mémorisation du Coran et les programmes scolaires.
+          Notre équipe peut vous renseigner sur les programmes éducatifs,
+          les conditions d'admission, les frais de scolarité et les
+          possibilités d'inscription.
         </p>
       </div>
 
@@ -116,35 +428,64 @@
 
         <div class="contact-info">
 
-          <h3>Notre adresse</h3>
-          <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
+          <h3>Nos coordonnées</h3>
 
-          <h3>Téléphone et WhatsApp</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">📍</div>
+            <div class="contact-detail-content">
+              <strong>Notre adresse</strong>
+              <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
+            </div>
+          </div>
 
-          <p>
-            <a href="https://wa.me/237694889703"
-               target="_blank" rel="noopener">
-              +237 694 88 97 03
-            </a>
-          </p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">📞</div>
+            <div class="contact-detail-content">
+              <strong>Téléphone et WhatsApp</strong>
+              <p>
+                <a href="tel:+237694889703">+237 694 88 97 03</a>
+              </p>
+              <p>
+                <a href="tel:+237677635452">+237 677 63 54 52</a>
+              </p>
+            </div>
+          </div>
 
-          <p>
-            <a href="https://wa.me/237677635452"
-               target="_blank" rel="noopener">
-              +237 677 63 54 52
-            </a>
-          </p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">💬</div>
+            <div class="contact-detail-content">
+              <strong>Nous écrire sur WhatsApp</strong>
+              <p>
+                Vous pouvez nous envoyer directement vos questions
+                par WhatsApp.
+              </p>
+              <p>
+                <a href="https://wa.me/237694889703"
+                   target="_blank" rel="noopener">
+                  Ouvrir WhatsApp
+                </a>
+              </p>
+            </div>
+          </div>
 
           <h3>Admissions et inscriptions</h3>
+
           <p>
-            Contactez-nous directement pour vous renseigner sur
-            les places disponibles, les conditions d'admission,
-            les frais et les procédures d'inscription.
+            Vous souhaitez inscrire un enfant ou obtenir des informations
+            sur nos programmes de mémorisation du Coran, de Qaïda et de
+            Tajwid, ou sur les possibilités d'internat ?
           </p>
 
-          <a class="btn btn-primary"
+          <p>
+            Contactez-nous pour connaître les places disponibles,
+            les conditions d'admission, les frais applicables et
+            les procédures d'inscription.
+          </p>
+
+          <a class="contact-action"
              href="https://wa.me/237694889703?text=Bonjour%20ASIF%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20les%20admissions%20et%20les%20inscriptions."
-             target="_blank" rel="noopener">
+             target="_blank"
+             rel="noopener">
             Demander des informations sur l'admission
           </a>
 
@@ -153,6 +494,11 @@
         <div class="contact-form-container">
 
           <h3>Envoyez-nous un message</h3>
+
+          <p class="form-intro">
+            Remplissez les champs ci-dessous. Votre message sera préparé
+            dans WhatsApp afin que vous puissiez l'envoyer à notre équipe.
+          </p>
 
           <form id="contactForm">
 
@@ -163,6 +509,7 @@
                 id="name"
                 name="name"
                 placeholder="Saisissez votre nom complet"
+                autocomplete="name"
                 required>
             </div>
 
@@ -173,6 +520,7 @@
                 id="phone"
                 name="phone"
                 placeholder="Saisissez votre numéro de téléphone"
+                autocomplete="tel"
                 required>
             </div>
 
@@ -191,9 +539,30 @@
             </button>
 
           </form>
+
+          <p class="contact-note">
+            Remarque : en cliquant sur le bouton, WhatsApp s'ouvrira avec
+            votre message prérempli. Vous devrez confirmer son envoi dans
+            WhatsApp.
+          </p>
+
         </div>
 
       </div>
+
+      <div class="contact-map">
+        <h3>Nous trouver à Yaoundé</h3>
+        <p>
+          La Fondation Islamique Aboubakar Swideek est située à
+          Mimboman Carrefour Onambele, Yaoundé, Cameroun.
+        </p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mimboman+Carrefour+Onambele+Yaounde+Cameroon"
+           target="_blank"
+           rel="noopener">
+          Voir l'itinéraire sur Google Maps
+        </a>
+      </div>
+
     </div>
   </section>
 
@@ -204,9 +573,18 @@
 
     <h3>Fondation Islamique Aboubakar Swideek</h3>
 
+    <p>مؤسسة أبو بكر الصديق الإسلامية</p>
+
     <p>Construire la foi, le savoir et l'excellence.</p>
 
     <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
+
+    <p>
+      Téléphone :
+      <a href="tel:+237694889703">+237 694 88 97 03</a>
+      |
+      <a href="tel:+237677635452">+237 677 63 54 52</a>
+    </p>
 
     <p>
       &copy; <span id="year"></span> ASIF.
@@ -215,6 +593,8 @@
 
     <p>
       <a href="fr.html">Accueil</a> |
+      <a href="about-fr.html">À propos</a> |
+      <a href="programs-fr.html">Programmes</a> |
       <a href="media-fr.html">Actualités et médias</a> |
       <a href="contact.html" lang="en">English</a>
     </p>
@@ -231,6 +611,46 @@
 </a>
 
 <script src="script.js"></script>
+
+<script>
+  // Afficher automatiquement l'année actuelle.
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+  // Préparer le message et ouvrir WhatsApp.
+  const contactForm = document.getElementById("contactForm");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !phone || !message) {
+        alert("Veuillez remplir tous les champs avant de continuer.");
+        return;
+      }
+
+      const whatsappMessage =
+        "Bonjour ASIF,\n\n" +
+        "Je souhaite vous contacter depuis le site officiel.\n\n" +
+        "Nom : " + name + "\n" +
+        "Téléphone : " + phone + "\n\n" +
+        "Message :\n" + message;
+
+      const whatsappURL =
+        "https://wa.me/237694889703?text=" +
+        encodeURIComponent(whatsappMessage);
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  }
+</script>
 
 </body>
 </html>
