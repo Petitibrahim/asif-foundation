@@ -1765,7 +1765,7 @@ async function loadManualPaymentInvoices() {
 
 select.add(new Option(label, invoice.id));
    
-
+});
   } catch (error) {
     select.replaceChildren(
       new Option("Could not load invoices", "")
