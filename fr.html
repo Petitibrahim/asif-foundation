@@ -8,7 +8,7 @@
 
   <title>Fondation Islamique Aboubakar Swideek (ASIF) | École islamique à Yaoundé, Cameroun</title>
 
-  <meta name="description" content="Site officiel de la Fondation Islamique Aboubakar Swideek (ASIF), établissement islamique avec internat à Mimboman, Yaoundé, Cameroun. Mémorisation du Coran, éducation islamique et accompagnement scolaire pour garçons et filles.">
+  <meta name="description" content="Site officiel de la Fondation Islamique Aboubakar Swideek (ASIF), établissement islamique avec internat à Mimboman, Yaoundé, Cameroun. Mémorisation du Coran, Tajwid, éducation islamique et accompagnement scolaire pour garçons et filles.">
 
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="googlebot" content="index, follow">
@@ -31,7 +31,7 @@
   <meta property="og:site_name" content="Aboubakar Swideek Islamic Foundation">
   <meta property="og:locale" content="fr_CM">
   <meta property="og:title" content="Fondation Islamique Aboubakar Swideek (ASIF) | Yaoundé">
-  <meta property="og:description" content="Découvrez la Fondation Islamique Aboubakar Swideek, établissement islamique avec internat à Mimboman, Yaoundé. Mémorisation du Coran, éducation islamique et accompagnement scolaire.">
+  <meta property="og:description" content="Découvrez la Fondation Islamique Aboubakar Swideek à Mimboman, Yaoundé. Mémorisation du Coran, éducation islamique et accompagnement scolaire.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/fr.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
   <meta property="og:image:alt" content="Fondation Islamique Aboubakar Swideek">
@@ -59,7 +59,7 @@
         "url": "https://asif-foundation.pages.dev/",
         "logo": "https://asif-foundation.pages.dev/ASIF%20Islamic%20Foundation%20Logo.png",
         "image": "https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png",
-        "description": "Établissement islamique avec internat à Mimboman, Yaoundé, Cameroun, proposant la mémorisation du Coran, l'éducation islamique, l'accompagnement scolaire et l'encadrement des élèves pour garçons et filles.",
+        "description": "Établissement islamique avec internat à Mimboman, Yaoundé, Cameroun, proposant des programmes de mémorisation du Coran, d'éducation islamique et d'accompagnement scolaire.",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Mimboman Carrefour Onambele",
@@ -109,6 +109,23 @@
   </script>
 
   <style>
+    :root {
+      --asif-navy: #0a2e5c;
+      --asif-dark: #071f3e;
+      --asif-gold: #f4b400;
+      --asif-teal: #00a896;
+      --asif-light: #f5f8fc;
+      --asif-text: #263548;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--asif-text);
+    }
+
     .site-header .logo {
       display: inline-flex;
       align-items: center;
@@ -135,10 +152,269 @@
       opacity: 0.9;
     }
 
+    .hero {
+      background-color: var(--asif-dark);
+      background-image:
+        linear-gradient(90deg, rgba(7, 31, 62, 0.94), rgba(7, 31, 62, 0.72)),
+        url("ASIF Foundation Islamic Center Banner.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      padding-top: 45px;
+      padding-bottom: 45px;
+    }
+
+    .hero-foundation-name {
+      line-height: 1.2;
+    }
+
+    .hero-arabic,
+    .section-arabic {
+      font-size: 1.8rem;
+      line-height: 1.8;
+      margin: 15px 0;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      line-height: 1.8;
+    }
+
+    .section {
+      padding-top: 65px;
+      padding-bottom: 65px;
+    }
+
+    .section-heading {
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-heading p {
+      line-height: 1.8;
+    }
+
+    .eyebrow {
+      color: var(--asif-teal);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .image-grid img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .info-card {
+      height: 100%;
+      border-radius: 12px;
+    }
+
+    .info-card h3 {
+      color: var(--asif-navy);
+    }
+
+    .programs-overview {
+      background: var(--asif-light);
+    }
+
+    .program-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      height: 100%;
+      border-top: 4px solid var(--asif-gold);
+      box-shadow: 0 5px 20px rgba(7, 31, 62, 0.07);
+    }
+
+    .program-card h3 {
+      color: var(--asif-navy);
+      margin-top: 0;
+    }
+
+    .program-card p {
+      line-height: 1.75;
+    }
+
+    .program-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--asif-navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .program-link:hover {
+      color: var(--asif-teal);
+      text-decoration: underline;
+    }
+
+    .learning-stages {
+      background: #fff;
+    }
+
+    .stage-card {
+      padding: 22px;
+      border-radius: 12px;
+      background: var(--asif-light);
+      height: 100%;
+    }
+
+    .stage-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--asif-navy);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .schedule-section {
+      background: var(--asif-light);
+    }
+
+    .schedule-note {
+      max-width: 850px;
+      margin: 20px auto 0;
+      padding: 18px;
+      border-left: 4px solid var(--asif-gold);
+      background: #fff;
+      border-radius: 8px;
+      line-height: 1.7;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .schedule-table th {
+      background: var(--asif-navy);
+      color: #fff;
+    }
+
+    .admissions-section {
+      background: #fff;
+    }
+
+    .admission-steps {
+      text-align: left;
+      max-width: 760px;
+      margin: 25px auto;
+      line-height: 2;
+    }
+
+    .location-section {
+      background: var(--asif-dark);
+      color: #fff;
+      text-align: center;
+    }
+
+    .location-section h2 {
+      color: #fff;
+    }
+
+    .location-section a {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .location-section a:hover {
+      color: var(--asif-gold);
+    }
+
+    .home-contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .home-contact-actions a {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .home-contact-actions .contact-primary {
+      background: var(--asif-gold);
+      color: var(--asif-dark);
+    }
+
+    .home-contact-actions .contact-secondary {
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 20px;
+    }
+
+    .site-footer .footer-links a {
+      text-decoration: none;
+    }
+
+    .site-footer .footer-links a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 600px) {
       .site-header .header-logo {
         width: 155px;
         height: 55px;
+      }
+
+      .hero-content {
+        padding-top: 30px;
+        padding-bottom: 30px;
+      }
+
+      .hero-foundation-name {
+        font-size: 1.8rem;
+      }
+
+      .hero-tagline {
+        font-size: 1.35rem;
+      }
+
+      .section {
+        padding-top: 45px;
+        padding-bottom: 45px;
+      }
+
+      .schedule-table th,
+      .schedule-table td {
+        padding: 9px;
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -207,8 +483,9 @@
           </p>
 
           <p class="hero-description">
-            Plus de 10 ans d'expérience dans la mémorisation du Coran,
-            l'éducation islamique et le développement scolaire.
+            Une éducation qui associe la mémorisation du Saint Coran,
+            l'apprentissage islamique, l'accompagnement scolaire
+            et le développement du caractère.
           </p>
 
           <div class="hero-buttons">
@@ -234,17 +511,28 @@
 
         <div class="section-heading">
 
-          <p class="eyebrow">BIENVENUE À L'ASIF</p>
+          <p class="eyebrow">QUI SOMMES-NOUS ?</p>
 
           <h2>
             Une éducation fondée sur la foi et l'excellence
           </h2>
 
           <p>
-            La Fondation Islamique Aboubakar Swideek est un établissement
-            islamique avec internat pour garçons et filles. Elle associe
-            la mémorisation du Coran, l'apprentissage scolaire et
-            le développement du caractère.
+            La Fondation Islamique Aboubakar Swideek (ASIF) est
+            un établissement islamique avec internat situé à
+            Mimboman, Yaoundé, au Cameroun.
+          </p>
+
+          <p>
+            La fondation met l'accent sur la mémorisation du Coran,
+            l'éducation islamique, l'accompagnement scolaire et
+            l'encadrement des élèves, garçons et filles.
+          </p>
+
+          <p>
+            Notre objectif est de contribuer à la formation
+            d'élèves attachés à leur foi, engagés dans l'apprentissage
+            et soucieux de leur comportement.
           </p>
 
           <p lang="ar" dir="rtl" class="section-arabic">
@@ -257,14 +545,20 @@
 
           <img
             src="ASIF Foundation Islamic Center Banner.png"
-            alt="Bannière de la Fondation Islamique Aboubakar Swideek"
+            alt="Centre de la Fondation Islamique Aboubakar Swideek"
             loading="lazy">
 
           <img
             src="IMG-20261122-WA0036.jpg"
-            alt="Élèves et activités de l'ASIF"
+            alt="Activités éducatives de l'ASIF"
             loading="lazy">
 
+        </div>
+
+        <div class="section-heading" style="margin-top:35px;">
+          <a href="about-fr.html" class="btn btn-primary">
+            En savoir plus sur l'ASIF
+          </a>
         </div>
 
       </div>
@@ -279,8 +573,13 @@
           <p class="eyebrow">POURQUOI CHOISIR L'ASIF ?</p>
 
           <h2>
-            Un environnement favorable à chaque élève
+            Un environnement favorable à l'apprentissage
           </h2>
+
+          <p>
+            La formation des élèves repose sur plusieurs dimensions
+            complémentaires de leur éducation et de leur développement.
+          </p>
 
         </div>
 
@@ -291,18 +590,14 @@
             <h3>Centre de mémorisation du Coran</h3>
 
             <p>
-              Un parcours structuré de mémorisation du Coran visant
-              à développer la récitation, la mémorisation et
-              la compréhension des élèves.
+              Un parcours consacré à la mémorisation du Saint Coran,
+              à l'amélioration de la récitation et à la révision
+              régulière des passages appris.
             </p>
 
-            <p>
-              <strong>Durée du programme :</strong> 3 à 5 ans
-            </p>
-
-            <p>
-              <strong>Âge minimum :</strong> 9 ans
-            </p>
+            <a href="programs-fr.html" class="program-link">
+              Découvrir les programmes →
+            </a>
 
           </article>
 
@@ -311,24 +606,301 @@
             <h3>Accompagnement scolaire</h3>
 
             <p>
-              Les élèves bénéficient d'un accompagnement scolaire
-              en complément de leur éducation islamique afin de
-              favoriser leur développement et leur réussite.
+              Un accompagnement scolaire en complément de
+              l'éducation islamique afin de favoriser le
+              développement intellectuel et éducatif des élèves.
             </p>
 
           </article>
 
           <article class="info-card">
 
-            <h3>Internat et nutrition</h3>
+            <h3>Internat et encadrement</h3>
 
             <p>
-              Un cadre d'internat encadré comprenant l'hébergement,
-              les repas et le suivi des élèves pour soutenir
-              leur apprentissage quotidien.
+              Un cadre d'internat comprenant l'hébergement,
+              les repas et le suivi des élèves dans leur
+              vie quotidienne et leur apprentissage.
             </p>
 
           </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- APERÇU DES PROGRAMMES -->
+    <section class="section programs-overview">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">NOS PROGRAMMES</p>
+
+          <h2>
+            Des parcours pour apprendre et progresser dans le Coran
+          </h2>
+
+          <p>
+            L'apprentissage peut commencer par les bases de la lecture
+            et de la récitation, puis se poursuivre par la mémorisation
+            et la révision. Renseignez-vous auprès de l'ASIF pour
+            connaître les programmes actuellement disponibles.
+          </p>
+
+        </div>
+
+        <div class="cards-grid">
+
+          <article class="program-card">
+
+            <h3>Qaïda et Tajwid</h3>
+
+            <p>
+              Apprentissage des bases de la lecture arabe,
+              reconnaissance des lettres, prononciation et
+              règles de récitation du Saint Coran.
+            </p>
+
+            <a href="programs-fr.html" class="program-link">
+              En savoir plus →
+            </a>
+
+          </article>
+
+          <article class="program-card">
+
+            <h3>Mémorisation complète du Coran (Hifz)</h3>
+
+            <p>
+              Un parcours de mémorisation progressive du Coran,
+              accompagné de séances de répétition et de révision
+              pour consolider les passages appris.
+            </p>
+
+            <a href="programs-fr.html" class="program-link">
+              En savoir plus →
+            </a>
+
+          </article>
+
+          <article class="program-card">
+
+            <h3>Hifz pour enfants</h3>
+
+            <p>
+              Un parcours d'apprentissage adapté aux enfants,
+              avec une progression organisée et une attention
+              particulière portée à la régularité.
+            </p>
+
+            <a href="programs-fr.html" class="program-link">
+              En savoir plus →
+            </a>
+
+          </article>
+
+          <article class="program-card">
+
+            <h3>Cercle de mémorisation pour femmes</h3>
+
+            <p>
+              Un parcours destiné aux femmes souhaitant apprendre,
+              mémoriser et réviser le Saint Coran dans un cadre
+              d'apprentissage approprié.
+            </p>
+
+            <a href="programs-fr.html" class="program-link">
+              Se renseigner →
+            </a>
+
+          </article>
+
+          <article class="program-card">
+
+            <h3>Cours de Coran en ligne</h3>
+
+            <p>
+              Une formule d'apprentissage à distance dont les
+              modalités, les horaires et la disponibilité
+              sont à confirmer auprès de la fondation.
+            </p>
+
+            <a href="programs-fr.html" class="program-link">
+              Se renseigner →
+            </a>
+
+          </article>
+
+          <article class="program-card">
+
+            <h3>Révision et Ijaza</h3>
+
+            <p>
+              Des parcours de révision et de consolidation
+              de la mémorisation. Les conditions d'accès
+              et la disponibilité de l'Ijaza sont à confirmer.
+            </p>
+
+            <a href="programs-fr.html" class="program-link">
+              En savoir plus →
+            </a>
+
+          </article>
+
+        </div>
+
+        <div class="section-heading" style="margin-top:35px;">
+
+          <a href="programs-fr.html" class="btn btn-primary">
+            Voir tous les programmes
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ÉTAPES D'APPRENTISSAGE -->
+    <section class="section learning-stages">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">NOTRE APPROCHE PÉDAGOGIQUE</p>
+
+          <h2>
+            Apprendre, mémoriser et réviser
+          </h2>
+
+          <p>
+            La progression dans l'apprentissage du Coran demande
+            de la patience, de la régularité et une révision constante.
+          </p>
+
+        </div>
+
+        <div class="cards-grid">
+
+          <article class="stage-card">
+
+            <span class="stage-number">1</span>
+
+            <h3>Les fondements</h3>
+
+            <p>
+              Développer les bases de la lecture arabe,
+              la prononciation des lettres et les règles
+              essentielles de récitation.
+            </p>
+
+          </article>
+
+          <article class="stage-card">
+
+            <span class="stage-number">2</span>
+
+            <h3>La mémorisation</h3>
+
+            <p>
+              Avancer progressivement dans la mémorisation
+              des passages du Coran, avec répétition
+              et accompagnement pédagogique.
+            </p>
+
+          </article>
+
+          <article class="stage-card">
+
+            <span class="stage-number">3</span>
+
+            <h3>La révision</h3>
+
+            <p>
+              Renforcer les passages mémorisés grâce à
+              des révisions régulières et à un travail
+              continu de consolidation.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIE ÉDUCATIVE ET EMPLOI DU TEMPS -->
+    <section class="section schedule-section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">VIE ÉDUCATIVE</p>
+
+          <h2>
+            Une organisation qui encourage la régularité
+          </h2>
+
+          <p>
+            L'apprentissage associe les activités coraniques,
+            la révision, l'éducation islamique et
+            l'accompagnement scolaire.
+          </p>
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+          <table class="schedule-table">
+
+            <thead>
+              <tr>
+                <th>Activité</th>
+                <th>Objectif</th>
+                <th>Organisation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Lecture du Coran</td>
+                <td>Améliorer la lecture et la récitation</td>
+                <td>Horaires à confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Mémorisation</td>
+                <td>Apprendre de nouveaux passages</td>
+                <td>Horaires à confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Révision</td>
+                <td>Consolider les passages mémorisés</td>
+                <td>Horaires à confirmer</td>
+              </tr>
+
+              <tr>
+                <td>Accompagnement scolaire</td>
+                <td>Soutenir les apprentissages scolaires</td>
+                <td>Horaires à confirmer</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="schedule-note">
+
+          <strong>Information importante :</strong>
+          ce tableau présente les principales catégories d'activités.
+          Il ne constitue pas un emploi du temps officiel.
+          Veuillez contacter l'ASIF pour connaître les horaires
+          et l'organisation actuellement en vigueur.
 
         </div>
 
@@ -344,17 +916,76 @@
           <p class="eyebrow">ADMISSIONS</p>
 
           <h2>
-            Offrez à votre enfant une occasion de s'épanouir
+            Envisagez l'inscription de votre enfant à l'ASIF
           </h2>
 
           <p>
-            Vous souhaitez inscrire votre enfant ?
-            Contactez notre fondation pour obtenir des informations
-            sur les admissions et les modalités d'inscription.
+            Vous souhaitez obtenir des renseignements sur
+            les admissions, les programmes ou les conditions
+            d'inscription ? Notre équipe peut vous orienter.
           </p>
+
+        </div>
+
+        <div class="admission-steps">
+
+          <ol>
+
+            <li>
+              Contactez la fondation par téléphone,
+              WhatsApp ou à travers notre formulaire.
+            </li>
+
+            <li>
+              Présentez votre demande et précisez
+              le programme qui vous intéresse.
+            </li>
+
+            <li>
+              Demandez les informations sur les conditions
+              d'admission, les documents requis et les frais.
+            </li>
+
+            <li>
+              Suivez les indications communiquées
+              par l'administration de la fondation.
+            </li>
+
+          </ol>
+
+        </div>
+
+        <div class="section-heading">
 
           <a href="contact-fr.html" class="btn btn-primary">
             Demander des informations sur l'admission
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACTUALITÉS ET ACTIVITÉS -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">ACTUALITÉS ET MÉDIAS</p>
+
+          <h2>
+            Découvrez les activités de la fondation
+          </h2>
+
+          <p>
+            Retrouvez les publications, les photographies,
+            les annonces et les moments de la vie éducative
+            de l'ASIF dans notre espace médias.
+          </p>
+
+          <a href="media-fr.html" class="btn btn-primary">
+            Consulter les actualités et les médias
           </a>
 
         </div>
@@ -366,10 +997,15 @@
     <section class="section location-section">
       <div class="container">
 
-        <h2>Visitez l'ASIF</h2>
+        <p class="eyebrow">NOUS RENDRE VISITE</p>
+
+        <h2>
+          Retrouvez la Fondation Islamique Aboubakar Swideek
+        </h2>
 
         <p>
-          Mimboman Carrefour Onambele, Yaoundé, Cameroun.
+          Mimboman Carrefour Onambele,
+          Yaoundé, Cameroun.
         </p>
 
         <p>
@@ -390,9 +1026,23 @@
           </a>
         </p>
 
-        <p>
-          <a href="contact-fr.html">Consultez notre page de contact</a>
-        </p>
+        <div class="home-contact-actions">
+
+          <a
+            class="contact-primary"
+            href="contact-fr.html">
+            Page de contact
+          </a>
+
+          <a
+            class="contact-secondary"
+            href="https://www.google.com/maps/search/?api=1&query=Mimboman+Carrefour+Onambele+Yaounde+Cameroon"
+            target="_blank"
+            rel="noopener">
+            Voir la localisation
+          </a>
+
+        </div>
 
       </div>
     </section>
@@ -412,7 +1062,8 @@
       <p>Foi • Savoir • Excellence</p>
 
       <p>
-        Mimboman Carrefour Onambele, Yaoundé, Cameroun.
+        Mimboman Carrefour Onambele,
+        Yaoundé, Cameroun.
       </p>
 
       <div class="footer-links">
@@ -423,12 +1074,12 @@
         <a href="media-fr.html">Actualités et médias</a>
         <a href="contact-fr.html">Contact</a>
         <a href="index.html" lang="en">English</a>
-        <a href="admin.html">Connexion propriétaire</a>
 
       </div>
 
       <p>
-        &copy; <span id="year"></span> ASIF. Tous droits réservés.
+        &copy; <span id="year"></span> ASIF.
+        Tous droits réservés.
       </p>
 
     </div>
