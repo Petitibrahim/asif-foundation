@@ -558,6 +558,56 @@
   </div>
 </section>
 
+<!-- ASIF SCHOOL MOBILE MONEY SETTINGS -->
+<section class="panel" id="paymentSettingsManager">
+  <h2>School Mobile Money Accounts</h2>
+  <p class="muted">
+    Manage the official MTN and Orange Money numbers parents use to pay school fees.
+    Changes are saved and displayed from the database.
+  </p>
+
+  <form id="paymentSettingsForm">
+    <div class="upload-grid">
+      <div>
+        <label for="schoolMtnNumber">School MTN Mobile Money Number</label>
+        <input
+          id="schoolMtnNumber"
+          type="tel"
+          maxlength="30"
+          placeholder="+237 6XX XXX XXX"
+        >
+      </div>
+
+      <div>
+        <label for="schoolOrangeNumber">School Orange Money Number</label>
+        <input
+          id="schoolOrangeNumber"
+          type="tel"
+          maxlength="30"
+          placeholder="+237 6XX XXX XXX"
+        >
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="primary"
+      id="savePaymentSettingsButton"
+    >
+      Save Mobile Money Numbers
+    </button>
+  </form>
+
+  <div
+    id="paymentSettingsMessage"
+    class="message"
+    role="status"
+  ></div>
+
+  <p class="muted" id="paymentSettingsStatus">
+    Loading school payment numbers...
+  </p>
+</section>
 
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
@@ -861,20 +911,128 @@ async function verifyOwnerAccess() {
     loading.style.display = "none";
     content.style.display = "block";
 
-        await loadHomepageContent();
-await loadMedia();
-await loadPosts();
-await loadStudents();
-await loadAcademicYears();
-await loadInvoices();
-await loadManualPaymentInvoices();
-await loadTransactionLedger();
-
+                await loadHomepageContent();
+        await loadPaymentSettings();
+        await loadMedia();
+        await loadPosts();
+        await loadStudents();
+        await loadAcademicYears();
+        await loadInvoices();
+        await loadManualPaymentInvoices();
+        await loadTransactionLedger();
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
   }
 }
+
+/* =================================
+   ASIF MOBILE MONEY SETTINGS
+================================= */
+
+async function loadPaymentSettings() {
+  const status = document.getElementById("paymentSettingsStatus");
+
+  try {
+    const { data, error } = await client
+      .from("asif_payment_settings")
+      .select("mtn_number, orange_number, updated_at")
+      .eq("id", 1)
+      .single();
+
+    if (error) throw error;
+
+    document.getElementById("schoolMtnNumber").value =
+      data.mtn_number || "";
+
+    document.getElementById("schoolOrangeNumber").value =
+      data.orange_number || "";
+
+    status.textContent = data.updated_at
+      ? "Last updated: " + new Date(data.updated_at).toLocaleString()
+      : "Payment settings loaded.";
+
+  } catch (error) {
+    status.textContent =
+      "Could not load payment settings: " + error.message;
+  }
+}
+
+
+document.getElementById("paymentSettingsForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("savePaymentSettingsButton");
+    const message = document.getElementById("paymentSettingsMessage");
+    const status = document.getElementById("paymentSettingsStatus");
+
+    const mtnNumber =
+      document.getElementById("schoolMtnNumber").value.trim();
+
+    const orangeNumber =
+      document.getElementById("schoolOrangeNumber").value.trim();
+
+    if (!mtnNumber && !orangeNumber) {
+      showMessage(
+        message,
+        "Enter at least one official school payment number.",
+        "error"
+      );
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+      const { data: userData, error: userError } =
+        await client.auth.getUser();
+
+      if (userError) throw userError;
+      if (!userData.user) {
+        throw new Error("Owner session not found.");
+      }
+
+      const { data, error } = await client
+        .from("asif_payment_settings")
+        .update({
+          mtn_number: mtnNumber,
+          orange_number: orangeNumber,
+          updated_at: new Date().toISOString(),
+          updated_by: userData.user.id
+        })
+        .eq("id", 1)
+        .select("id")
+        .single();
+
+      if (error) throw error;
+      if (!data) {
+        throw new Error("Payment settings were not updated.");
+      }
+
+      showMessage(
+        message,
+        "School Mobile Money numbers saved successfully.",
+        "success"
+      );
+
+      status.textContent =
+        "Last updated: " + new Date().toLocaleString();
+
+    } catch (error) {
+      showMessage(
+        message,
+        "Saving failed: " + error.message,
+        "error"
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Save Mobile Money Numbers";
+    }
+  }
+);
 
 /* ================================
    HOMEPAGE INFORMATION MANAGER
