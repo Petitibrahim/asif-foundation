@@ -8,7 +8,7 @@
 
   <title>Actualités, Photos et Vidéos | Fondation ASIF Yaoundé</title>
 
-  <meta name="description" content="Découvrez les actualités, annonces, photographies et vidéos de la Fondation Islamique Aboubakar Swideek (ASIF) à Yaoundé, Cameroun.">
+  <meta name="description" content="Découvrez les actualités, annonces, photographies et activités de la Fondation Islamique Aboubakar Swideek (ASIF) à Mimboman, Yaoundé, Cameroun.">
 
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071f3e">
@@ -23,13 +23,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fondation Islamique Aboubakar Swideek">
   <meta property="og:title" content="Actualités, Photos et Vidéos | Fondation ASIF">
-  <meta property="og:description" content="Découvrez les actualités, annonces, photographies et vidéos de la Fondation ASIF.">
+  <meta property="og:description" content="Découvrez les actualités, annonces, photographies et activités de la Fondation ASIF à Yaoundé.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/media-fr.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Actualités, Photos et Vidéos | ASIF">
-  <meta name="twitter:description" content="Découvrez les actualités, photographies et vidéos de la Fondation ASIF à Yaoundé, Cameroun.">
+  <meta name="twitter:description" content="Découvrez les actualités et photographies de la Fondation ASIF à Yaoundé, Cameroun.">
   <meta name="twitter:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
   <script type="application/ld+json">
@@ -38,13 +38,14 @@
     "@type": "CollectionPage",
     "name": "Actualités, Photos et Vidéos de la Fondation ASIF",
     "url": "https://asif-foundation.pages.dev/media-fr.html",
-    "description": "Découvrez les actualités, annonces, photographies et vidéos de la Fondation Islamique Aboubakar Swideek à Yaoundé, Cameroun.",
+    "description": "Actualités, annonces et photographies de la Fondation Islamique Aboubakar Swideek à Yaoundé, Cameroun.",
     "inLanguage": "fr",
     "about": {
       "@type": "School",
       "name": "Aboubakar Swideek Islamic Foundation",
       "alternateName": [
         "ASIF",
+        "Fondation Islamique Aboubakar Swideek",
         "مؤسسة أبو بكر الصديق الإسلامية"
       ],
       "url": "https://asif-foundation.pages.dev/"
@@ -52,62 +53,388 @@
   }
   </script>
 
+  <style>
+    .site-header .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-shrink: 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 0;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .site-header .header-logo {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: 65px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .site-header .logo:hover {
+      background: transparent;
+      opacity: 0.9;
+    }
+
+    .media-intro {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .media-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .media-category {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+      border-top: 4px solid #00a896;
+    }
+
+    .media-category h3 {
+      color: #0a2e5c;
+      margin-top: 0;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .post-card {
+      background: #fff;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+      overflow-wrap: anywhere;
+    }
+
+    .post-card h3 {
+      color: #0a2e5c;
+      margin-top: 0;
+    }
+
+    .post-date {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .post-content {
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .media-item {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    }
+
+    .media-item img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .media-item img:hover {
+      transform: scale(1.03);
+    }
+
+    .media-item p {
+      padding: 12px 15px;
+      margin: 0;
+      font-weight: 600;
+      color: #0a2e5c;
+    }
+
+    .dynamic-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .dynamic-media-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    }
+
+    .dynamic-media-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .dynamic-media-info {
+      padding: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .dynamic-media-info h3 {
+      margin-top: 0;
+      color: #0a2e5c;
+    }
+
+    .media-open-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #0a2e5c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .media-open-link:hover {
+      text-decoration: underline;
+    }
+
+    .media-status {
+      padding: 14px;
+      margin: 15px 0;
+      border-radius: 8px;
+      background: #f1f5f9;
+      line-height: 1.6;
+    }
+
+    .media-status.error {
+      background: #fff0f0;
+      color: #a32121;
+    }
+
+    .video-notice {
+      max-width: 850px;
+      margin: 20px auto;
+      padding: 22px;
+      border-radius: 10px;
+      background: #fff8e5;
+      border-left: 4px solid #f4b400;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .image-viewer {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(0,0,0,0.92);
+    }
+
+    .image-viewer img {
+      display: block;
+      max-width: 92%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+
+    .image-viewer button {
+      position: absolute;
+      top: 15px;
+      right: 22px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 42px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .image-viewer button:focus-visible,
+    .media-item img:focus-visible,
+    .dynamic-media-card img:focus-visible {
+      outline: 3px solid #f4b400;
+      outline-offset: 4px;
+    }
+
+    .section-heading {
+      max-width: 850px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .site-header .header-logo {
+        width: 155px;
+        height: 55px;
+      }
+
+      .image-viewer {
+        padding: 12px;
+      }
+
+      .image-viewer img {
+        max-width: 100%;
+        max-height: 80vh;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
 
   <header class="site-header">
     <div class="container header-container">
-      <a href="fr.html" class="logo">ASIF</a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Ouvrir le menu de navigation">☰</button>
+      <a href="fr.html" class="logo"
+         aria-label="Accueil Fondation Islamique Aboubakar Swideek">
+        <img
+          src="ASIF Islamic Foundation Logo.png"
+          alt="Fondation Islamique Aboubakar Swideek"
+          class="header-logo"
+          width="190"
+          height="65">
+      </a>
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              aria-label="Ouvrir le menu de navigation"
+              aria-expanded="false"
+              aria-controls="mainNav">
+        ☰
+      </button>
 
       <nav class="main-nav" id="mainNav">
         <a href="fr.html">Accueil</a>
         <a href="about-fr.html">À propos</a>
         <a href="programs-fr.html">Programmes</a>
-        <a href="media-fr.html" class="active">Actualités et médias</a>
+        <a href="media-fr.html" class="active" aria-current="page">
+          Actualités et médias
+        </a>
         <a href="contact-fr.html">Contact</a>
         <a href="media.html" lang="en">English</a>
       </nav>
+
     </div>
   </header>
 
+
   <main>
+
+    <!-- INTRODUCTION -->
 
     <section class="page-banner">
       <p class="eyebrow">DÉCOUVREZ LA VIE À ASIF</p>
+
       <h1>Centre d'actualités et de médias</h1>
-      <p>Actualités, annonces, photographies et moments de notre fondation.</p>
+
+      <p>
+        Actualités, annonces, photographies et moments
+        de la Fondation Islamique Aboubakar Swideek.
+      </p>
+
+      <p lang="ar" dir="rtl"
+         style="font-size:1.3rem;font-weight:bold;">
+        مؤسسة أبو بكر الصديق الإسلامية
+      </p>
     </section>
+
+
+    <!-- PRESENTATION -->
 
     <section class="content-section">
       <div class="container">
-        <div class="section-heading">
+
+        <div class="media-intro">
+
           <p class="eyebrow">NOTRE COMMUNAUTÉ</p>
+
           <h2>Bienvenue au centre des médias d'ASIF</h2>
+
           <p>
-            Découvrez les activités, les moments éducatifs et les
-            nouvelles de la Fondation Islamique Aboubakar Swideek.
+            Découvrez les activités, les moments éducatifs,
+            les annonces et les nouvelles de la Fondation
+            Islamique Aboubakar Swideek.
           </p>
-          <p lang="ar" dir="rtl" style="font-size: 1.3rem; font-weight: bold;">
-            مؤسسة أبو بكر الصديق الإسلامية
+
+          <p>
+            Cet espace rassemble les publications et les
+            photographies rendues publiques par la fondation.
           </p>
+
         </div>
+
+        <div class="media-categories">
+
+          <article class="media-category">
+            <h3>Actualités de la fondation</h3>
+            <p>
+              Consultez les annonces et les publications
+              officielles d'ASIF.
+            </p>
+          </article>
+
+          <article class="media-category">
+            <h3>Activités éducatives</h3>
+            <p>
+              Découvrez les moments liés à l'apprentissage
+              et à la vie éducative.
+            </p>
+          </article>
+
+          <article class="media-category">
+            <h3>Galerie photos</h3>
+            <p>
+              Parcourez les photographies de la fondation
+              et de son environnement.
+            </p>
+          </article>
+
+          <article class="media-category">
+            <h3>Vidéos et moments forts</h3>
+            <p>
+              Retrouvez ici les informations relatives
+              aux futures publications vidéo.
+            </p>
+          </article>
+
+        </div>
+
       </div>
     </section>
 
-    <!-- ACTUALITÉS DE LA FONDATION -->
+
+    <!-- ACTUALITÉS -->
 
     <section class="section strengths-section">
       <div class="container">
 
         <div class="section-heading">
           <p class="eyebrow">DERNIÈRES NOUVELLES</p>
+
           <h2>Actualités et annonces de la fondation</h2>
+
           <p>
-            Consultez les nouvelles et les annonces importantes d'ASIF.
+            Consultez les nouvelles et les annonces
+            publiées par l'administration d'ASIF.
           </p>
         </div>
 
@@ -118,49 +445,77 @@
       </div>
     </section>
 
-    <!-- PHOTOGRAPHIES DE LA FONDATION -->
+
+    <!-- GALERIE PHOTOS STATIQUE -->
 
     <section class="content-section">
       <div class="container">
 
         <div class="section-heading">
           <p class="eyebrow">GALERIE PHOTOS</p>
+
           <h2>La vie à ASIF</h2>
+
           <p>
-            Découvrez notre environnement éducatif, nos installations
-            d'internat et les activités des élèves.
+            Découvrez notre environnement éducatif,
+            les activités et les espaces de la fondation.
+            Sélectionnez une photographie pour l'agrandir.
           </p>
         </div>
 
         <div class="gallery-grid">
 
           <div class="media-item">
-            <img src="IMG-20261122-WA0033.jpg" alt="Élèves et activités éducatives d'ASIF">
+            <img
+              src="IMG-20261122-WA0033.jpg"
+              alt="Élèves et activités éducatives d'ASIF"
+              loading="lazy"
+              tabindex="0">
             <p>Notre environnement éducatif</p>
           </div>
 
           <div class="media-item">
-            <img src="IMG-20261122-WA0034.jpg" alt="Activités d'apprentissage à ASIF">
+            <img
+              src="IMG-20261122-WA0034.jpg"
+              alt="Activités d'apprentissage à ASIF"
+              loading="lazy"
+              tabindex="0">
             <p>Apprentissage et développement</p>
           </div>
 
           <div class="media-item">
-            <img src="IMG-20261122-WA0041.jpg" alt="Repas et nutrition à ASIF">
+            <img
+              src="IMG-20261122-WA0041.jpg"
+              alt="Repas et nutrition à ASIF"
+              loading="lazy"
+              tabindex="0">
             <p>Repas et nutrition</p>
           </div>
 
           <div class="media-item">
-            <img src="IMG-20261122-WA0037.jpg" alt="Informations sur les programmes d'ASIF">
-            <p>Notre espace d'apprentissage</p>
+            <img
+              src="IMG-20261122-WA0037.jpg"
+              alt="Informations sur les programmes d'ASIF"
+              loading="lazy"
+              tabindex="0">
+            <p>Nos programmes éducatifs</p>
           </div>
 
           <div class="media-item">
-            <img src="IMG-20261122-WA0038.jpg" alt="Établissement et élèves d'ASIF">
+            <img
+              src="IMG-20261122-WA0038.jpg"
+              alt="Établissement et activités d'ASIF"
+              loading="lazy"
+              tabindex="0">
             <p>La vie au sein de notre fondation</p>
           </div>
 
           <div class="media-item">
-            <img src="IMG-20261122-WA0036.jpg" alt="Hébergement des élèves à ASIF">
+            <img
+              src="IMG-20261122-WA0036.jpg"
+              alt="Hébergement des élèves à ASIF"
+              loading="lazy"
+              tabindex="0">
             <p>Hébergement des élèves</p>
           </div>
 
@@ -169,6 +524,7 @@
       </div>
     </section>
 
+
     <!-- GALERIE AUTOMATIQUE SUPABASE -->
 
     <section class="section strengths-section">
@@ -176,21 +532,31 @@
 
         <div class="section-heading">
           <p class="eyebrow">NOUVELLES PHOTOGRAPHIES</p>
+
           <h2>Dernières publications d'ASIF</h2>
+
           <p>
-            Découvrez les photographies publiées par l'administration
-            de la fondation.
+            Découvrez les photographies publiées
+            par l'administration de la fondation.
           </p>
         </div>
 
-        <div id="publishedMediaStatus" class="media-status">
+        <div
+          id="publishedMediaStatus"
+          class="media-status"
+          role="status"
+          aria-live="polite">
           Chargement des photographies publiées...
         </div>
 
-        <div id="publishedMediaGrid" class="dynamic-media-grid"></div>
+        <div
+          id="publishedMediaGrid"
+          class="dynamic-media-grid">
+        </div>
 
       </div>
     </section>
+
 
     <!-- VIDÉOS -->
 
@@ -199,60 +565,97 @@
 
         <div class="section-heading">
           <p class="eyebrow">DÉCOUVREZ ASIF EN VIDÉO</p>
+
           <h2>Vidéos et moments forts</h2>
+
           <p>
-            Regardez les vidéos et les moments forts de notre fondation.
+            Cet espace est prévu pour les vidéos et les
+            moments forts de notre fondation.
           </p>
         </div>
 
         <div class="video-notice">
-          Les vidéos apparaîtront ici lorsque le téléversement et
-          la publication des vidéos seront intégrés au système
-          d'administration réservé au propriétaire.
+          <strong>Information :</strong>
+          la publication de vidéos depuis le système
+          d'administration réservé au propriétaire
+          n'est pas encore intégrée. Les vidéos pourront
+          être affichées ici lorsque cette fonctionnalité
+          sera disponible et testée.
         </div>
 
       </div>
     </section>
+
 
     <!-- CONTACT -->
 
     <section class="section admissions-section">
       <div class="container">
+
         <div class="section-heading">
           <p class="eyebrow">RESTONS EN CONTACT</p>
+
           <h2>Contactez ASIF</h2>
+
           <p>
-            Pour toute demande de renseignements, information
-            complémentaire ou annonce officielle, contactez
-            directement la fondation.
+            Pour toute demande de renseignements,
+            information complémentaire ou annonce
+            officielle, contactez directement la fondation.
           </p>
+
           <a href="contact-fr.html" class="btn btn-primary">
             Contacter la fondation
           </a>
         </div>
+
       </div>
     </section>
 
   </main>
 
+
   <!-- VISIONNEUSE D'IMAGES -->
 
-  <div class="image-viewer" id="imageViewer" role="dialog"
-    aria-modal="true" aria-label="Visionneuse de photographies">
+  <div
+    class="image-viewer"
+    id="imageViewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visionneuse de photographies"
+    aria-hidden="true">
 
-    <button type="button" id="closeImageViewer"
-      aria-label="Fermer la visionneuse">×</button>
+    <button
+      type="button"
+      id="closeImageViewer"
+      aria-label="Fermer la visionneuse">
+      ×
+    </button>
 
-    <img id="viewerImage" src="" alt="Photographie agrandie d'ASIF">
+    <img
+      id="viewerImage"
+      src=""
+      alt="Photographie agrandie d'ASIF">
 
   </div>
 
+
+  <!-- FOOTER -->
+
   <footer class="site-footer">
     <div class="container">
+
       <h3>Fondation Islamique Aboubakar Swideek</h3>
-      <p lang="ar" dir="rtl">مؤسسة أبو بكر الصديق الإسلامية</p>
+
+      <p lang="ar" dir="rtl">
+        مؤسسة أبو بكر الصديق الإسلامية
+      </p>
+
       <p>Foi • Savoir • Excellence</p>
-      <p>Mimboman Carrefour Onambele, Yaoundé, Cameroun.</p>
+
+      <p>
+        Mimboman Carrefour Onambele,
+        Yaoundé, Cameroun.
+      </p>
 
       <div class="footer-links">
         <a href="fr.html">Accueil</a>
@@ -263,11 +666,19 @@
         <a href="media.html" lang="en">English</a>
       </div>
 
-      <p>&copy; <span id="year"></span> ASIF. Tous droits réservés.</p>
+      <p>
+        &copy; <span id="year"></span> ASIF.
+        Tous droits réservés.
+      </p>
+
     </div>
   </footer>
 
-  <a class="whatsapp-float"
+
+  <!-- WHATSAPP -->
+
+  <a
+    class="whatsapp-float"
     href="https://wa.me/237694889703"
     target="_blank"
     rel="noopener"
@@ -275,26 +686,41 @@
     WhatsApp
   </a>
 
+
   <script src="script.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+
   <script>
   "use strict";
 
-  const ASIF_SUPABASE_URL = "https://rndnkdnhqyderknmqaev.supabase.co";
-  const ASIF_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+  // CONFIGURATION SUPABASE EXISTANTE
+
+  const ASIF_SUPABASE_URL =
+    "https://rndnkdnhqyderknmqaev.supabase.co";
+
+  const ASIF_SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+
+
+  // ELEMENTS DE LA PAGE
 
   const postsFeed = document.getElementById("postsFeed");
   const mediaGrid = document.getElementById("publishedMediaGrid");
   const mediaStatus = document.getElementById("publishedMediaStatus");
 
   let asifClient = null;
+  let lastFocusedElement = null;
+
+
+  // OUTILS D'AFFICHAGE
 
   function showMediaError(element, message) {
     element.textContent = message;
     element.className = "media-status error";
   }
+
 
   function createElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -310,41 +736,91 @@
     return element;
   }
 
+
+  // ANNEE AUTOMATIQUE
+
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+
   // VISIONNEUSE D'IMAGES
 
-  function openImageViewer(url, alt) {
-    document.getElementById("viewerImage").src = url;
-    document.getElementById("viewerImage").alt =
-      alt || "Photographie d'ASIF";
+  const imageViewer = document.getElementById("imageViewer");
+  const viewerImage = document.getElementById("viewerImage");
+  const closeViewerButton = document.getElementById("closeImageViewer");
 
-    document.getElementById("imageViewer").style.display = "flex";
+
+  function openImageViewer(url, alt) {
+    lastFocusedElement = document.activeElement;
+
+    viewerImage.src = url;
+    viewerImage.alt = alt || "Photographie d'ASIF";
+
+    imageViewer.style.display = "flex";
+    imageViewer.setAttribute("aria-hidden", "false");
+
+    closeViewerButton.focus();
+    document.body.style.overflow = "hidden";
   }
+
 
   function closeImageViewer() {
-    document.getElementById("imageViewer").style.display = "none";
-    document.getElementById("viewerImage").src = "";
+    imageViewer.style.display = "none";
+    imageViewer.setAttribute("aria-hidden", "true");
+
+    viewerImage.src = "";
+    document.body.style.overflow = "";
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
   }
 
-  document.getElementById("closeImageViewer")
-    .addEventListener("click", closeImageViewer);
 
-  document.getElementById("imageViewer")
-    .addEventListener("click", function(event) {
-      if (event.target === this) {
-        closeImageViewer();
-      }
-    });
+  closeViewerButton.addEventListener("click", closeImageViewer);
 
-  document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
+
+  imageViewer.addEventListener("click", function(event) {
+    if (event.target === imageViewer) {
       closeImageViewer();
     }
   });
 
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" &&
+        imageViewer.style.display === "flex") {
+      closeImageViewer();
+    }
+  });
+
+
+  // OUVRIR LES PHOTOS STATIQUES
+
+  document.querySelectorAll(".media-item img").forEach(image => {
+
+    image.addEventListener("click", function() {
+      openImageViewer(image.src, image.alt);
+    });
+
+    image.addEventListener("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openImageViewer(image.src, image.alt);
+      }
+    });
+
+  });
+
+
   // CHARGER LES PUBLICATIONS
 
   async function loadPublishedPosts() {
-    postsFeed.textContent = "Chargement des annonces de la fondation...";
+    postsFeed.textContent =
+      "Chargement des annonces de la fondation...";
 
     try {
       const { data, error } = await asifClient
@@ -359,58 +835,85 @@
 
       if (!data || data.length === 0) {
         postsFeed.appendChild(
-          createElement("p", "", "Aucune publication n'a encore été publiée.")
+          createElement(
+            "p",
+            "",
+            "Aucune publication n'a encore été publiée."
+          )
         );
         return;
       }
 
       data.forEach(post => {
+
         const article = createElement("article", "post-card");
 
         article.appendChild(
-          createElement("h3", "", post.title || "Annonce d'ASIF")
+          createElement(
+            "h3",
+            "",
+            post.title || "Annonce d'ASIF"
+          )
         );
 
         if (post.published_at) {
           const date = new Date(post.published_at);
 
-          article.appendChild(
-            createElement(
-              "p",
-              "post-date",
-              "Publié le : " + date.toLocaleDateString("fr-FR")
-            )
-          );
+          if (!Number.isNaN(date.getTime())) {
+            article.appendChild(
+              createElement(
+                "p",
+                "post-date",
+                "Publié le : " +
+                date.toLocaleDateString("fr-FR")
+              )
+            );
+          }
         }
 
         article.appendChild(
-          createElement("p", "post-content", post.body || "")
+          createElement(
+            "p",
+            "post-content",
+            post.body || ""
+          )
         );
 
         postsFeed.appendChild(article);
+
       });
 
     } catch (error) {
+
       postsFeed.replaceChildren(
         createElement(
           "p",
           "media-status error",
-          "Impossible de charger les annonces : " + error.message
+          "Impossible de charger les annonces : " +
+          error.message
         )
       );
+
     }
   }
+
 
   // CHARGER LES PHOTOGRAPHIES PUBLIÉES
 
   async function loadPublishedMedia() {
-    mediaStatus.textContent = "Chargement des photographies publiées...";
+
+    mediaStatus.textContent =
+      "Chargement des photographies publiées...";
+
     mediaStatus.className = "media-status";
 
     try {
+
       const { data, error } = await asifClient
         .from("media_assets")
-        .select("id, storage_path, file_name, caption, alt_text, mime_type, visibility, is_published, created_at")
+        .select(
+          "id, storage_path, file_name, caption, alt_text, mime_type, visibility, is_published, created_at"
+        )
         .eq("visibility", "public")
         .eq("is_published", true)
         .order("created_at", { ascending: false });
@@ -425,11 +928,15 @@
         return;
       }
 
-      mediaStatus.textContent =
-        data.length + " photographie(s) publiée(s) disponible(s).";
+      let displayedCount = 0;
 
       data.forEach(item => {
-        if (!item.mime_type || !item.mime_type.startsWith("image/")) {
+
+        if (
+          !item.mime_type ||
+          !item.mime_type.startsWith("image/") ||
+          !item.storage_path
+        ) {
           return;
         }
 
@@ -439,28 +946,58 @@
 
         const imageUrl = publicData.publicUrl;
 
-        const card = createElement("article", "dynamic-media-card");
+        if (!imageUrl) {
+          return;
+        }
+
+        const card = createElement(
+          "article",
+          "dynamic-media-card"
+        );
 
         const image = document.createElement("img");
+
         image.src = imageUrl;
-        image.alt = item.alt_text || item.caption || item.file_name;
+        image.alt =
+          item.alt_text ||
+          item.caption ||
+          item.file_name ||
+          "Photographie d'ASIF";
+
         image.loading = "lazy";
+        image.tabIndex = 0;
 
         image.addEventListener("click", function() {
           openImageViewer(imageUrl, image.alt);
         });
 
-        const details = createElement("div", "dynamic-media-info");
+        image.addEventListener("keydown", function(event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openImageViewer(imageUrl, image.alt);
+          }
+        });
+
+        const details = createElement(
+          "div",
+          "dynamic-media-info"
+        );
 
         details.appendChild(
           createElement(
             "h3",
             "",
-            item.caption || item.file_name || "Photographie d'ASIF"
+            item.caption ||
+            item.file_name ||
+            "Photographie d'ASIF"
           )
         );
 
-        if (item.caption && item.caption !== item.file_name) {
+        if (
+          item.caption &&
+          item.file_name &&
+          item.caption !== item.file_name
+        ) {
           details.appendChild(
             createElement("p", "", item.file_name)
           );
@@ -480,27 +1017,47 @@
 
         card.append(image, details);
         mediaGrid.appendChild(card);
+
+        displayedCount++;
+
       });
 
-      if (mediaGrid.children.length === 0) {
+
+      if (displayedCount === 0) {
+
         mediaStatus.textContent =
           "Aucune photographie publiée n'est actuellement disponible.";
+
+      } else {
+
+        mediaStatus.textContent =
+          displayedCount +
+          " photographie(s) publiée(s) disponible(s).";
+
       }
 
     } catch (error) {
+
       showMediaError(
         mediaStatus,
-        "Impossible de charger les photographies publiées : " + error.message
+        "Impossible de charger les photographies publiées : " +
+        error.message
       );
+
     }
   }
+
 
   // INITIALISER LE CENTRE DES MÉDIAS
 
   async function initializeMediaCentre() {
+
     try {
+
       if (!window.supabase) {
-        throw new Error("La bibliothèque Supabase n'a pas pu être chargée.");
+        throw new Error(
+          "La bibliothèque Supabase n'a pas pu être chargée."
+        );
       }
 
       asifClient = window.supabase.createClient(
@@ -514,12 +1071,15 @@
       ]);
 
     } catch (error) {
+
       showMediaError(mediaStatus, error.message);
 
       postsFeed.textContent =
         "Les annonces de la fondation sont temporairement indisponibles.";
+
     }
   }
+
 
   initializeMediaCentre();
 
