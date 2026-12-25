@@ -149,15 +149,17 @@
     }
 
     .schedule-table {
+      display: table;
       width: 100%;
       border-collapse: collapse;
       background: #fff;
       margin-top: 20px;
+      color: #253247;
     }
 
     .schedule-table th,
     .schedule-table td {
-      border: 1px solid #ddd;
+      border: 1px solid #d5deea;
       padding: 13px;
       text-align: left;
     }
@@ -165,6 +167,83 @@
     .schedule-table th {
       background: #0a2e5c;
       color: #fff;
+    }
+
+    .schedule-table td {
+      background: #fff;
+      color: #253247;
+    }
+
+    .schedule-table tbody tr:nth-child(even) td {
+      background: #f1f5f9;
+    }
+
+    /* Independent timetable styling: prevents shared backgrounds
+       and overlays from hiding the schedule. */
+    .timetable-section {
+      display: block;
+      position: relative;
+      isolation: isolate;
+      background: #f4f7fb !important;
+      background-image: none !important;
+      color: #253247 !important;
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    .timetable-section::before,
+    .timetable-section::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+
+    .timetable-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .timetable-section .section-heading h2,
+    .timetable-section .section-heading p,
+    .timetable-section .section-heading .eyebrow,
+    .timetable-section > .container > p {
+      color: #253247 !important;
+    }
+
+    .timetable-section .schedule-table {
+      display: table !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100%;
+      background: #fff !important;
+    }
+
+    .timetable-section .schedule-table thead {
+      display: table-header-group !important;
+    }
+
+    .timetable-section .schedule-table tbody {
+      display: table-row-group !important;
+    }
+
+    .timetable-section .schedule-table tr {
+      display: table-row !important;
+      visibility: visible !important;
+    }
+
+    .timetable-section .schedule-table th {
+      background: #0a2e5c !important;
+      color: #fff !important;
+    }
+
+    .timetable-section .schedule-table td {
+      background: #fff !important;
+      color: #253247 !important;
+      border: 1px solid #d5deea !important;
+    }
+
+    .timetable-section .schedule-table tbody tr:nth-child(even) td {
+      background: #f1f5f9 !important;
     }
 
     .faq-item {
@@ -210,59 +289,6 @@
         font-size: 0.9rem;
       }
     }
-
-/* Dedicated visible background for the weekly timetable */
-.timetable-section {
-  background: #f4f7fb !important;
-  background-image: none !important;
-  color: #253247 !important;
-  position: relative;
-  isolation: isolate;
-}
-
-.timetable-section::before,
-.timetable-section::after {
-  content: none !important;
-  display: none !important;
-}
-
-.timetable-section .container {
-  position: relative;
-  z-index: 1;
-}
-
-.timetable-section .section-heading h2,
-.timetable-section .section-heading p {
-  color: #253247 !important;
-}
-
-.timetable-section .schedule-table {
-  display: table;
-  width: 100%;
-  background: #ffffff !important;
-  color: #253247 !important;
-  border-collapse: collapse;
-}
-
-.timetable-section .schedule-table th {
-  background: #0a2e5c !important;
-  color: #ffffff !important;
-}
-
-.timetable-section .schedule-table td {
-  background: #ffffff !important;
-  color: #253247 !important;
-  border: 1px solid #d5deea;
-}
-
-.timetable-section .schedule-table tbody tr:nth-child(even) td {
-  background: #f1f5f9 !important;
-}
-
-.timetable-section > .container > p {
-  color: #253247 !important;
-}
-
   </style>
 
 </head>
@@ -319,7 +345,6 @@
       </p>
     </section>
 
-
     <!-- PRESENTATION -->
     <section class="content-section">
       <div class="container">
@@ -344,7 +369,6 @@
           </p>
 
         </div>
-
 
         <!-- PROGRAMMES D'INTERNAT -->
         <div class="section-heading">
@@ -411,7 +435,6 @@
 
           </article>
 
-
           <article class="program-card">
 
             <img src="IMG-20261122-WA0037.jpg"
@@ -454,9 +477,8 @@
       </div>
     </section>
 
-
     <!-- AUTRES PARCOURS -->
-    <section class="section admissions-section timetable-section">
+    <section class="section admissions-section">
       <div class="container">
 
         <div class="section-heading">
@@ -492,7 +514,6 @@
             </a>
           </article>
 
-
           <article class="special-program-card">
             <h3>2. Mémorisation complète du Coran (Hifz)</h3>
 
@@ -507,7 +528,6 @@
               Demander des renseignements
             </a>
           </article>
-
 
           <article class="special-program-card">
             <h3>3. Hifz pour enfants</h3>
@@ -524,7 +544,6 @@
             </a>
           </article>
 
-
           <article class="special-program-card">
             <h3>4. Cercle de mémorisation pour femmes</h3>
 
@@ -540,7 +559,6 @@
             </a>
           </article>
 
-
           <article class="special-program-card">
             <h3>5. Cours de Coran en ligne</h3>
 
@@ -555,7 +573,6 @@
               Demander des renseignements
             </a>
           </article>
-
 
           <article class="special-program-card">
             <h3>6. Révision et Ijaza</h3>
@@ -576,7 +593,6 @@
 
       </div>
     </section>
-
 
     <!-- ETAPES D'APPRENTISSAGE -->
     <section class="content-section">
@@ -607,7 +623,6 @@
             </p>
           </article>
 
-
           <article class="learning-stage">
             <h3>Étape 2 : Mémorisation</h3>
 
@@ -617,7 +632,6 @@
               des nouvelles mémorisations.
             </p>
           </article>
-
 
           <article class="learning-stage">
             <h3>Étape 3 : Révision</h3>
@@ -634,9 +648,8 @@
       </div>
     </section>
 
-
     <!-- EMPLOI DU TEMPS -->
-    <section class="section admissions-section">
+    <section class="section admissions-section timetable-section" id="emploi-du-temps">
       <div class="container">
 
         <div class="section-heading">
@@ -713,7 +726,6 @@
       </div>
     </section>
 
-
     <!-- ADMISSION -->
     <section class="content-section">
       <div class="container">
@@ -769,7 +781,6 @@
 
       </div>
     </section>
-
 
     <!-- FAQ -->
     <section class="section admissions-section">
@@ -843,7 +854,6 @@
       </div>
     </section>
 
-
     <!-- MEDIA CTA -->
     <section class="content-section">
       <div class="container">
@@ -868,7 +878,6 @@
 
       </div>
     </section>
-
 
     <!-- ADMISSIONS CTA -->
     <section class="section admissions-section">
@@ -895,7 +904,6 @@
 
       </div>
     </section>
-
 
     <!-- LOCALISATION -->
     <section class="location-section section">
@@ -937,7 +945,6 @@
 
   </main>
 
-
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
@@ -974,7 +981,6 @@
     </div>
   </footer>
 
-
   <!-- WHATSAPP -->
   <a class="whatsapp-float"
      href="https://wa.me/237694889703"
@@ -983,7 +989,6 @@
      aria-label="Contacter ASIF sur WhatsApp">
     WhatsApp
   </a>
-
 
   <script src="script.js"></script>
 
