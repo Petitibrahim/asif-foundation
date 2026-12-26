@@ -53,6 +53,8 @@
   </script>
 
   <style>
+    /* HEADER LOGO */
+
     .site-header .logo {
       display: inline-flex;
       align-items: center;
@@ -60,7 +62,6 @@
       flex-shrink: 0;
       background: transparent;
       border: 0;
-      border-bottom: 0;
       padding: 0;
       text-decoration: none;
     }
@@ -79,6 +80,8 @@
       opacity: 0.9;
     }
 
+    /* PROGRAMME INTRODUCTION */
+
     .program-intro {
       max-width: 850px;
       margin: 0 auto 35px;
@@ -94,6 +97,8 @@
       line-height: 1.7;
     }
 
+    /* PROGRAMME CARDS */
+
     .programs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -105,6 +110,11 @@
       height: 100%;
       display: flex;
       flex-direction: column;
+      padding: 22px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      border-top: 4px solid #f4b400;
     }
 
     .program-card img {
@@ -117,11 +127,17 @@
     .program-card ul {
       padding-left: 22px;
       margin-bottom: 20px;
+      line-height: 1.8;
     }
 
     .program-card .btn {
       margin-top: auto;
       align-self: flex-start;
+    }
+
+    .program-card h3 {
+      color: #0a2e5c;
+      line-height: 1.5;
     }
 
     .special-program-card {
@@ -148,59 +164,53 @@
       color: #0a2e5c;
     }
 
-    .schedule-table {
-      display: table;
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      margin-top: 20px;
-      color: #253247;
+    /* SECTION HEADINGS */
+
+    .section-heading {
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto 35px;
     }
 
-    .schedule-table th,
-    .schedule-table td {
-      border: 1px solid #d5deea;
-      padding: 13px;
-      text-align: left;
-    }
+    /* =========================================
+       TIMETABLE — VISIBILITY AND RESPONSIVENESS
+       ========================================= */
 
-    .schedule-table th {
-      background: #0a2e5c;
-      color: #fff;
-    }
-
-    .schedule-table td {
-      background: #fff;
-      color: #253247;
-    }
-
-    .schedule-table tbody tr:nth-child(even) td {
-      background: #f1f5f9;
-    }
-
-    /* Independent timetable styling: prevents shared backgrounds
-       and overlays from hiding the schedule. */
     .timetable-section {
-      display: block;
+      display: block !important;
       position: relative;
       isolation: isolate;
+      width: 100%;
+      min-height: 300px;
+      overflow: visible !important;
+      visibility: visible !important;
+      opacity: 1 !important;
       background: #f4f7fb !important;
       background-image: none !important;
       color: #253247 !important;
-      padding-top: 60px;
-      padding-bottom: 60px;
+      padding: 60px 0;
     }
 
     .timetable-section::before,
     .timetable-section::after {
       content: none !important;
       display: none !important;
-      background: none !important;
     }
 
     .timetable-section .container {
+      display: block !important;
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      width: 100%;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    .timetable-section .section-heading {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      color: #253247 !important;
     }
 
     .timetable-section .section-heading h2,
@@ -208,14 +218,31 @@
     .timetable-section .section-heading .eyebrow,
     .timetable-section > .container > p {
       color: #253247 !important;
+      visibility: visible !important;
+    }
+
+    .timetable-section .table-wrapper {
+      display: block !important;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 25px;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
 
     .timetable-section .schedule-table {
       display: table !important;
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin: 0;
+      background: #fff !important;
+      color: #253247 !important;
       visibility: visible !important;
       opacity: 1 !important;
-      width: 100%;
-      background: #fff !important;
     }
 
     .timetable-section .schedule-table thead {
@@ -231,6 +258,15 @@
       visibility: visible !important;
     }
 
+    .timetable-section .schedule-table th,
+    .timetable-section .schedule-table td {
+      display: table-cell !important;
+      padding: 14px;
+      border: 1px solid #d5deea !important;
+      text-align: left;
+      visibility: visible !important;
+    }
+
     .timetable-section .schedule-table th {
       background: #0a2e5c !important;
       color: #fff !important;
@@ -239,12 +275,13 @@
     .timetable-section .schedule-table td {
       background: #fff !important;
       color: #253247 !important;
-      border: 1px solid #d5deea !important;
     }
 
     .timetable-section .schedule-table tbody tr:nth-child(even) td {
       background: #f1f5f9 !important;
     }
+
+    /* FAQ */
 
     .faq-item {
       background: #fff;
@@ -259,6 +296,8 @@
       color: #0a2e5c;
     }
 
+    /* PROGRAMME LINKS */
+
     .program-link {
       display: inline-block;
       margin-top: 10px;
@@ -271,22 +310,37 @@
       text-decoration: underline;
     }
 
-    .section-heading {
-      text-align: center;
-      max-width: 850px;
-      margin: 0 auto 35px;
-    }
+    /* MOBILE RESPONSIVENESS */
 
     @media (max-width: 600px) {
+
       .site-header .header-logo {
         width: 155px;
         height: 55px;
       }
 
-      .schedule-table th,
-      .schedule-table td {
-        padding: 9px;
-        font-size: 0.9rem;
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-card,
+      .special-program-card,
+      .learning-stage {
+        width: 100%;
+      }
+
+      .program-card img {
+        height: 200px;
+      }
+
+      .timetable-section {
+        padding: 40px 0;
+      }
+
+      .timetable-section .schedule-table th,
+      .timetable-section .schedule-table td {
+        padding: 10px;
+        font-size: 14px;
       }
     }
   </style>
@@ -294,6 +348,8 @@
 </head>
 
 <body>
+
+  <!-- HEADER -->
 
   <header class="site-header">
     <div class="container header-container">
@@ -320,7 +376,7 @@
         <a href="programs-fr.html" class="active">Programmes</a>
         <a href="media-fr.html">Actualités et médias</a>
         <a href="contact-fr.html">Contact</a>
-        <a href="index.html" lang="en">English</a>
+        <a href="programs.html" lang="en">English</a>
       </nav>
 
     </div>
@@ -329,6 +385,7 @@
   <main>
 
     <!-- PAGE INTRODUCTION -->
+
     <section class="page-banner">
       <p class="eyebrow">APPRENDRE, MÉMORISER ET PROGRESSER</p>
 
@@ -346,6 +403,7 @@
     </section>
 
     <!-- PRESENTATION -->
+
     <section class="content-section">
       <div class="container">
 
@@ -371,6 +429,7 @@
         </div>
 
         <!-- PROGRAMMES D'INTERNAT -->
+
         <div class="section-heading">
 
           <p class="eyebrow">PROGRAMMES AVEC INTERNAT</p>
@@ -478,6 +537,7 @@
     </section>
 
     <!-- AUTRES PARCOURS -->
+
     <section class="section admissions-section">
       <div class="container">
 
@@ -595,6 +655,7 @@
     </section>
 
     <!-- ETAPES D'APPRENTISSAGE -->
+
     <section class="content-section">
       <div class="container">
 
@@ -649,6 +710,7 @@
     </section>
 
     <!-- EMPLOI DU TEMPS -->
+
     <section class="section admissions-section timetable-section" id="emploi-du-temps">
       <div class="container">
 
@@ -667,7 +729,7 @@
 
         </div>
 
-        <div style="overflow-x:auto;">
+        <div class="table-wrapper">
 
           <table class="schedule-table">
 
@@ -727,6 +789,7 @@
     </section>
 
     <!-- ADMISSION -->
+
     <section class="content-section">
       <div class="container">
 
@@ -783,6 +846,7 @@
     </section>
 
     <!-- FAQ -->
+
     <section class="section admissions-section">
       <div class="container">
 
@@ -855,6 +919,7 @@
     </section>
 
     <!-- MEDIA CTA -->
+
     <section class="content-section">
       <div class="container">
 
@@ -880,6 +945,7 @@
     </section>
 
     <!-- ADMISSIONS CTA -->
+
     <section class="section admissions-section">
       <div class="container">
 
@@ -906,6 +972,7 @@
     </section>
 
     <!-- LOCALISATION -->
+
     <section class="location-section section">
       <div class="container">
 
@@ -946,6 +1013,7 @@
   </main>
 
   <!-- FOOTER -->
+
   <footer class="site-footer">
     <div class="container">
 
@@ -969,7 +1037,7 @@
         <a href="programs-fr.html">Programmes</a>
         <a href="media-fr.html">Actualités et médias</a>
         <a href="contact-fr.html">Contact</a>
-        <a href="index.html" lang="en">English</a>
+        <a href="programs.html" lang="en">English</a>
 
       </div>
 
@@ -982,6 +1050,7 @@
   </footer>
 
   <!-- WHATSAPP -->
+
   <a class="whatsapp-float"
      href="https://wa.me/237694889703"
      target="_blank"
@@ -989,6 +1058,8 @@
      aria-label="Contacter ASIF sur WhatsApp">
     WhatsApp
   </a>
+
+  <!-- SCRIPTS -->
 
   <script src="script.js"></script>
 
