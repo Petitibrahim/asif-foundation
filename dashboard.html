@@ -219,6 +219,37 @@
     </section>
 
 
+<!-- ASIF FINANCIAL OVERVIEW -->
+<section class="panel" id="financialOverview">
+  <h2>Financial Overview</h2>
+  <p class="muted">Live totals calculated from ASIF invoices and recorded payments.</p>
+
+  <div class="upload-grid">
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Total Invoiced</p>
+      <h2 id="overviewInvoiced">Loading...</h2>
+    </div>
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Total Collected</p>
+      <h2 id="overviewCollected">Loading...</h2>
+    </div>
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Outstanding Balance</p>
+      <h2 id="overviewOutstanding">Loading...</h2>
+    </div>
+    <div class="panel" style="margin:0;background:#f2f7fb;">
+      <p class="muted">Number of Invoices</p>
+      <h2 id="overviewInvoiceCount">Loading...</h2>
+    </div>
+  </div>
+
+  <button type="button" class="primary" id="refreshFinancialOverview">
+    Refresh Financial Overview
+  </button>
+  <div id="financialOverviewMessage" class="message" role="status"></div>
+</section>
+
+
 <!-- ASIF MANUAL PAYMENT RECORDING -->
 <section class="panel" id="manualPaymentManager">
   <h2>School Fees — Record Manual Payment</h2>
@@ -490,6 +521,55 @@
     Loading invoices...
   </div>
 </section>
+
+
+<!-- ASIF BULK INVOICE GENERATOR -->
+<section class="panel" id="bulkInvoiceManager">
+  <h2>Bulk Invoice Generator</h2>
+  <p class="muted">
+    Generate invoices for all actively enrolled students in an academic year.
+    Existing invoices with the same student, year and description are skipped.
+  </p>
+
+  <form id="bulkInvoiceForm">
+    <div class="upload-grid">
+      <div>
+        <label for="bulkInvoiceYear">Academic Year *</label>
+        <select id="bulkInvoiceYear" required>
+          <option value="">Loading academic years...</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="bulkInvoiceDescription">Fee Description *</label>
+        <input id="bulkInvoiceDescription"
+          maxlength="180"
+          placeholder="e.g. Annual School Fees"
+          required>
+      </div>
+
+      <div>
+        <label for="bulkInvoiceAmount">Amount per Student (XAF) *</label>
+        <input id="bulkInvoiceAmount"
+          type="number" min="1" step="1"
+          placeholder="Enter approved fee"
+          required>
+      </div>
+
+      <div>
+        <label for="bulkInvoiceDueDate">Payment Due Date *</label>
+        <input id="bulkInvoiceDueDate" type="date" required>
+      </div>
+    </div>
+
+    <button type="submit" class="primary" id="generateBulkInvoicesButton">
+      Generate Invoices
+    </button>
+  </form>
+
+  <div id="bulkInvoiceMessage" class="message" role="status"></div>
+</section>
+
 
 
 <!-- ASIF FINANCIAL TRANSACTION LEDGER -->
@@ -943,6 +1023,8 @@ async function verifyOwnerAccess() {
         await loadInvoices();
         await loadManualPaymentInvoices();
         await loadTransactionLedger();
+await loadBulkInvoiceYears();
+await loadFinancialOverview();
 
   } catch (error) {
     loading.textContent = "Dashboard error: " + error.message;
@@ -2549,6 +2631,258 @@ document.getElementById("refreshInvoicesButton").addEventListener(
   "click",
   loadInvoices
 );
+
+
+/* =================================
+   ASIF FINANCIAL OVERVIEW
+================================= */
+
+async function loadFinancialOverview() {
+  const message = document.getElementById("financialOverviewMessage");
+
+  try {
+    const [invoiceResult, paymentResult] = await Promise.all([
+      client.from("asif_fee_invoices")
+        .select("id, amount_due"),
+
+      client.from("asif_fee_payments")
+        .select("amount, payment_status")
+    ]);
+
+    if (invoiceResult.error) throw invoiceResult.error;
+    if (paymentResult.error) throw paymentResult.error;
+
+    const invoices = invoiceResult.data || [];
+    const payments = paymentResult.data || [];
+
+    const invoiced = invoices.reduce(
+      (sum, item) => sum + Number(item.amount_due || 0), 0
+    );
+
+    const collected = payments
+      .filter(item => item.payment_status === "confirmed")
+      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+    const outstanding = Math.max(0, invoiced - collected);
+
+    document.getElementById("overviewInvoiced").textContent =
+      formatXAF(invoiced);
+
+    document.getElementById("overviewCollected").textContent =
+      formatXAF(collected);
+
+    document.getElementById("overviewOutstanding").textContent =
+      formatXAF(outstanding);
+
+    document.getElementById("overviewInvoiceCount").textContent =
+      String(invoices.length);
+
+    showMessage(message, "Financial overview updated successfully.", "success");
+
+  } catch (error) {
+    showMessage(
+      message,
+      "Could not load financial overview: " + error.message,
+      "error"
+    );
+  }
+}
+
+document.getElementById("refreshFinancialOverview")
+  .addEventListener("click", loadFinancialOverview);
+
+
+/* =================================
+   ASIF BULK INVOICE GENERATOR
+================================= */
+
+async function loadBulkInvoiceYears() {
+  const select = document.getElementById("bulkInvoiceYear");
+
+  const { data, error } = await client
+    .from("asif_academic_years")
+    .select("id, name")
+    .order("start_date", { ascending: false });
+
+  if (error) throw error;
+
+  select.replaceChildren(
+    new Option("Select an academic year", "")
+  );
+
+  (data || []).forEach(year => {
+    select.add(new Option(year.name, year.id));
+  });
+}
+
+async function getAllActiveStudents() {
+  const students = [];
+  const pageSize = 500;
+  let start = 0;
+
+  while (true) {
+    const { data, error } = await client
+      .from("asif_students")
+      .select("id, student_number, full_name")
+      .eq("enrollment_status", "active")
+      .order("full_name")
+      .range(start, start + pageSize - 1);
+
+    if (error) throw error;
+
+    students.push(...(data || []));
+
+    if (!data || data.length < pageSize) break;
+
+    start += pageSize;
+  }
+
+  return students;
+}
+
+document.getElementById("bulkInvoiceForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById(
+      "generateBulkInvoicesButton"
+    );
+
+    const message = document.getElementById("bulkInvoiceMessage");
+
+    const academicYearId =
+      document.getElementById("bulkInvoiceYear").value;
+
+    const description =
+      document.getElementById("bulkInvoiceDescription").value.trim();
+
+    const amount =
+      Number(document.getElementById("bulkInvoiceAmount").value);
+
+    const dueDate =
+      document.getElementById("bulkInvoiceDueDate").value;
+
+    if (!academicYearId || !description || !dueDate ||
+        !Number.isSafeInteger(amount) || amount <= 0) {
+      showMessage(
+        message,
+        "Complete all fields and enter a valid positive XAF amount.",
+        "error"
+      );
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Preparing invoices...";
+
+    try {
+      const { data: userData, error: userError } =
+        await client.auth.getUser();
+
+      if (userError) throw userError;
+      if (!userData.user) throw new Error("Owner session not found.");
+
+      const students = await getAllActiveStudents();
+
+      if (!students.length) {
+        throw new Error("No actively enrolled students were found.");
+      }
+
+      const existingResult = await client
+        .from("asif_fee_invoices")
+        .select("student_id, description")
+        .eq("academic_year_id", academicYearId);
+
+      if (existingResult.error) throw existingResult.error;
+
+      const normalize = value =>
+        String(value || "").trim().toLowerCase();
+
+      const existingKeys = new Set(
+        (existingResult.data || []).map(invoice =>
+          invoice.student_id + "|" + normalize(invoice.description)
+        )
+      );
+
+      const descriptionKey = normalize(description);
+
+      const eligibleStudents = students.filter(student =>
+        !existingKeys.has(student.id + "|" + descriptionKey)
+      );
+
+      const skipped = students.length - eligibleStudents.length;
+
+      if (!eligibleStudents.length) {
+        showMessage(
+          message,
+          "No invoices created. All " + skipped +
+          " active students already have this invoice.",
+          "success"
+        );
+        return;
+      }
+
+      const total = eligibleStudents.length * amount;
+
+      const confirmed = window.confirm(
+        "BULK INVOICE CONFIRMATION\n\n" +
+        "Active students: " + students.length + "\n" +
+        "New invoices: " + eligibleStudents.length + "\n" +
+        "Existing invoices skipped: " + skipped + "\n" +
+        "Amount per student: " + formatXAF(amount) + "\n" +
+        "Total to invoice: " + formatXAF(total) + "\n\n" +
+        "Continue?"
+      );
+
+      if (!confirmed) return;
+
+      button.textContent = "Creating invoices...";
+
+      const invoices = eligibleStudents.map((student, index) => ({
+        student_id: student.id,
+        academic_year_id: academicYearId,
+        invoice_number:
+          "ASIF-BULK-" + Date.now() + "-" + (index + 1) + "-" +
+          crypto.randomUUID().slice(0, 8).toUpperCase(),
+        description,
+        amount_due: amount,
+        due_date: dueDate,
+        created_by: userData.user.id
+      }));
+
+      const { data, error } = await client
+        .from("asif_fee_invoices")
+        .insert(invoices)
+        .select("id");
+
+      if (error) throw error;
+
+      const created = data ? data.length : invoices.length;
+
+      showMessage(
+        message,
+        created + " invoice(s) created successfully. " +
+        skipped + " existing invoice(s) skipped. " +
+        "Total invoiced: " + formatXAF(created * amount) + ".",
+        "success"
+      );
+
+      await loadInvoices();
+      await loadManualPaymentInvoices();
+      await loadFinancialOverview();
+
+    } catch (error) {
+      showMessage(
+        message,
+        "Bulk invoice generation failed: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Generate Invoices";
+    }
+  });
 
 
 /* =================================
