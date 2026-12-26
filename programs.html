@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Islamic School Programs & Fees | ASIF Foundation Yaoundé</title>
+  <title>Islamic School Programs &amp; Fees | ASIF Foundation Yaoundé</title>
 
   <meta name="description" content="Explore Qur'an memorization, Qaidah and Tajweed, children's Hifz, women's Hifz, online Qur'an classes and boarding education at ASIF Foundation in Yaoundé, Cameroon.">
 
@@ -25,14 +24,14 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aboubakar Swideek Islamic Foundation">
-  <meta property="og:title" content="Programs & Fees | ASIF Foundation">
+  <meta property="og:title" content="Programs &amp; Fees | ASIF Foundation">
   <meta property="og:description" content="Explore Qur'an memorization and boarding education programmes at ASIF Foundation, Yaoundé.">
   <meta property="og:url" content="https://asif-foundation.pages.dev/programs.html">
   <meta property="og:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
   <meta property="og:image:alt" content="Aboubakar Swideek Islamic Foundation">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Programs & Fees | ASIF Foundation">
+  <meta name="twitter:title" content="Programs &amp; Fees | ASIF Foundation">
   <meta name="twitter:description" content="Explore ASIF Foundation's educational programmes in Yaoundé, Cameroon.">
   <meta name="twitter:image" content="https://asif-foundation.pages.dev/ASIF%20Foundation%20Islamic%20Center%20Banner.png">
 
@@ -59,6 +58,9 @@
 
   <!-- PAGE STYLING -->
   <style>
+
+    /* HEADER LOGO */
+
     .site-header .logo {
       display: inline-flex;
       align-items: center;
@@ -85,6 +87,8 @@
       opacity: 0.9;
     }
 
+    /* SECTION SPACING */
+
     .program-intro,
     .special-programs,
     .timetable-section,
@@ -98,6 +102,8 @@
     .program-faq {
       background: #f5f8fc;
     }
+
+    /* PROGRAMME GRIDS */
 
     .special-program-grid,
     .admission-grid,
@@ -116,6 +122,7 @@
       border-radius: 12px;
       padding: 25px;
       box-shadow: 0 4px 18px rgba(7, 31, 62, 0.07);
+      min-width: 0;
     }
 
     .special-program-card h3,
@@ -143,45 +150,91 @@
       margin-top: 30px;
     }
 
+    /* PROGRAMME NOTICE */
+
     .program-notice {
+      display: block;
       background: #fff;
       border-left: 4px solid #00a896;
       padding: 22px;
       border-radius: 8px;
       margin-top: 25px;
       line-height: 1.8;
+      color: #071f3e;
     }
 
-    .program-table-wrap {
-      overflow-x: auto;
+    .program-notice strong {
+      color: #0a2e5c;
+    }
+
+    .program-notice p {
+      margin-bottom: 0;
+    }
+
+    /* WEEKLY TIMETABLE */
+
+    .program-table-wrap,
+    .table-wrapper {
+      display: block !important;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto !important;
+      overflow-y: visible;
       margin-top: 25px;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      border-radius: 8px;
     }
 
     .program-table {
+      display: table !important;
+      visibility: visible !important;
+      opacity: 1 !important;
       width: 100%;
+      min-width: 600px;
       border-collapse: collapse;
       background: #fff;
-      min-width: 550px;
+    }
+
+    .program-table thead,
+    .program-table tbody {
+      display: table-row-group !important;
+    }
+
+    .program-table tr {
+      display: table-row !important;
+      visibility: visible !important;
     }
 
     .program-table th,
     .program-table td {
+      display: table-cell !important;
+      visibility: visible !important;
       padding: 15px;
       text-align: left;
       border: 1px solid #dce4ed;
       line-height: 1.6;
+      color: #071f3e;
     }
 
     .program-table th {
-      background: #0a2e5c;
-      color: #fff;
+      background: #0a2e5c !important;
+      color: #fff !important;
     }
 
+    .program-table tbody tr:nth-child(even) {
+      background: #f5f8fc;
+    }
+
+    /* FAQ */
+
     .program-faq details {
+      display: block;
       background: #fff;
       padding: 18px 20px;
       margin-bottom: 12px;
       border-radius: 8px;
+      color: #071f3e;
     }
 
     .program-faq summary {
@@ -193,6 +246,13 @@
     .program-faq details p {
       line-height: 1.7;
       margin-bottom: 0;
+    }
+
+    /* BOARDING PROGRAMME CARDS */
+
+    .program-card {
+      min-width: 0;
+      height: 100%;
     }
 
     .program-card h3 {
@@ -214,17 +274,40 @@
     .program-price-note {
       font-size: 0.9rem;
       color: #555;
+      line-height: 1.6;
     }
 
+    /* ENSURE CONTENT REMAINS VISIBLE */
+
+    .special-programs,
+    .timetable-section,
+    .program-faq {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    .special-program-grid,
+    .admission-grid {
+      display: grid !important;
+    }
+
+    /* RESPONSIVE TABLET */
+
     @media (max-width: 800px) {
+
       .special-program-grid,
       .admission-grid,
       .schedule-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
     }
 
+    /* RESPONSIVE MOBILE */
+
     @media (max-width: 600px) {
+
       .site-header .header-logo {
         width: 155px;
         height: 55px;
@@ -243,7 +326,31 @@
       .program-faq {
         padding: 45px 0;
       }
+
+      .program-table {
+        min-width: 600px;
+      }
+
+      .program-table th,
+      .program-table td {
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      .program-table-wrap {
+        border-radius: 8px;
+      }
+
+      .program-card {
+        width: 100%;
+      }
+
+      .program-notice {
+        padding: 18px;
+      }
+
     }
+
   </style>
 
 </head>
@@ -724,7 +831,7 @@
 
         </div>
 
-        <div class="program-table-wrap">
+        <div class="table-wrapper program-table-wrap">
 
           <table class="program-table">
 
@@ -1082,6 +1189,15 @@
 
   <!-- EXISTING WEBSITE JAVASCRIPT -->
   <script src="script.js"></script>
+
+  <!-- AUTOMATIC COPYRIGHT YEAR -->
+  <script>
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
 
 </body>
 </html>
