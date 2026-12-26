@@ -1008,7 +1008,6 @@ li {
   }
 }
 
-
 /* =========================================
    23. ASIF ANIMATED VISUAL IDENTITY
    Inspired by the original ASIF school flyer
@@ -1331,7 +1330,6 @@ li {
   }
 }
 
-
 /* =========================================
    24. ORIGINAL ASIF LOGO — HOMEPAGE WATERMARK
    ========================================= */
@@ -1350,12 +1348,10 @@ li {
   position: absolute;
   inset: 0;
   z-index: -1;
-
   background-image: var(--asif-logo-watermark);
   background-repeat: no-repeat;
   background-position: center;
   background-size: min(48vw, 460px);
-
   opacity: 0.13;
   pointer-events: none;
 }
@@ -1441,7 +1437,6 @@ body.home-page::before {
   margin: 18px 0 24px;
 }
 
-
 /* =========================================
    ASIF HOMEPAGE — BANNER BACKGROUND
    ========================================= */
@@ -1450,11 +1445,9 @@ body.home-page::before {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-
   min-height: 580px;
   display: flex;
   align-items: center;
-
   background-image:
     linear-gradient(
       90deg,
@@ -1463,11 +1456,9 @@ body.home-page::before {
       rgba(3, 18, 38, 0.35)
     ),
     url("ASIF Foundation Islamic Center Banner.png");
-
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-
   padding: 85px 0;
 }
 
@@ -1587,7 +1578,6 @@ body.home-page::before {
   }
 }
 
-
 /* =========================================
    MOBILE BANNER IMAGE SIZE CORRECTION
    ========================================= */
@@ -1596,7 +1586,6 @@ body.home-page::before {
   .home-page .hero-banner {
     min-height: 0;
     padding: 45px 0;
-
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -1771,14 +1760,17 @@ body.home-page::before {
 }
 
 /* =========================================
-   ASIF — FIX ADMISSIONS / JOIN OUR COMMUNITY
+   26. FINAL JOIN OUR COMMUNITY READABILITY FIX
    ========================================= */
 
+/* Keep the admissions section clearly visible */
 main .admissions-section {
   display: block !important;
   position: relative !important;
+  isolation: isolate !important;
   visibility: visible !important;
   opacity: 1 !important;
+
   height: auto !important;
   min-height: 0 !important;
   overflow: visible !important;
@@ -1788,64 +1780,208 @@ main .admissions-section {
 
   padding: 75px 20px !important;
   margin: 0 !important;
+
   color: #ffffff !important;
+
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  animation: none !important;
+  transform: none !important;
+  text-shadow: none !important;
 }
 
+/* Keep the content container clear */
 main .admissions-section .container {
   display: block !important;
+  position: relative !important;
+  z-index: 1 !important;
+
+  width: min(1160px, 100%) !important;
   height: auto !important;
   min-height: 0 !important;
+
   overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  transform: none !important;
 }
 
+/* Center the admissions heading */
 main .admissions-section .section-heading {
   display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
   position: relative !important;
-  height: auto !important;
+
+  width: 100% !important;
   max-width: 850px !important;
+
+  height: auto !important;
   margin: 0 auto !important;
   padding: 0 !important;
-  background: transparent !important;
+
   text-align: center !important;
-}
 
-main .admissions-section .eyebrow,
-main .admissions-section h2,
-main .admissions-section p {
-  display: block !important;
-  visibility: visible !important;
+  background: transparent !important;
+
   opacity: 1 !important;
+  visibility: visible !important;
+
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  transform: none !important;
+}
+
+/* Make all admissions text sharp and readable */
+main .admissions-section .section-heading .eyebrow,
+main .admissions-section .section-heading h2,
+main .admissions-section .section-heading p {
+  display: block !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  transform: none !important;
+  text-shadow: none !important;
+
+  font-style: normal !important;
+}
+
+/* Gold JOIN OUR COMMUNITY label */
+main .admissions-section .section-heading .eyebrow {
+  color: #f4b400 !important;
+
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+
+  line-height: 1.6 !important;
+  margin: 0 auto 12px !important;
+}
+
+/* White admissions heading */
+main .admissions-section .section-heading h2 {
   color: #ffffff !important;
-}
 
-main .admissions-section h2 {
-  margin: 12px 0 18px !important;
-}
+  font-size: clamp(1.65rem, 3.5vw, 2.4rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
 
-main .admissions-section p {
-  line-height: 1.8 !important;
   margin: 12px auto 20px !important;
 }
 
-main .admissions-section a.btn {
-  display: inline-block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  position: relative !important;
-  margin: 10px 6px !important;
+/* White admissions paragraph */
+main .admissions-section .section-heading p {
+  color: #ffffff !important;
+
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1.9 !important;
+
+  max-width: 760px !important;
+  margin: 12px auto 20px !important;
 }
 
+/* Remove the general heading underline from this section */
+main .admissions-section .section-heading h2::after {
+  background: #f4b400 !important;
+}
+
+/* Keep admissions buttons clear and clickable */
+main .admissions-section a.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  position: relative !important;
+  z-index: 2 !important;
+
+  min-height: 46px !important;
+  padding: 12px 23px !important;
+  margin: 10px 6px !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  transform: none !important;
+  text-shadow: none !important;
+
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+/* Primary button */
+main .admissions-section a.btn-primary {
+  background: #f4b400 !important;
+  color: #071f3e !important;
+  border: 2px solid #f4b400 !important;
+}
+
+/* Secondary button */
+main .admissions-section a.btn-secondary {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Button hover states */
+main .admissions-section a.btn-primary:hover {
+  background: #ffd04a !important;
+  color: #071f3e !important;
+}
+
+main .admissions-section a.btn-secondary:hover {
+  background: #ffffff !important;
+  color: #0a2e5c !important;
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
   main .admissions-section {
     padding: 50px 18px !important;
   }
 
+  main .admissions-section .section-heading {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  main .admissions-section .section-heading h2 {
+    font-size: 1.65rem !important;
+  }
+
+  main .admissions-section .section-heading p {
+    font-size: 0.96rem !important;
+    line-height: 1.8 !important;
+  }
+
   main .admissions-section a.btn {
-    display: block !important;
+    display: flex !important;
+
     width: 100% !important;
     max-width: 280px !important;
+
     margin: 12px auto !important;
     text-align: center !important;
   }
