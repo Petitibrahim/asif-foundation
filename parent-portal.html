@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071f3e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ASIF Parent Portal</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f2f5f9;
+      color: #1c2b3a;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #071f3e;
+      color: white;
+      padding: 22px 5%;
+    }
+
+    header h1 { margin: 0; }
+    header p { color: #c8d8e9; }
+
+    main {
+      width: min(950px, 94%);
+      margin: 25px auto;
+    }
+
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 13px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
+    }
+
+    h2, h3 { color: #0a2e5c; }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 14px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5df;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 17px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 14px;
+    }
+
+    .primary {
+      background: #087f78;
+      color: white;
+    }
+
+    .secondary {
+      background: #eaf0f8;
+      color: #0a2e5c;
+    }
+
+    .logout {
+      background: #d94b4b;
+      color: white;
+    }
+
+    .message {
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    .success { display: block; background: #e8f5ed; color: #176b36; }
+    .error { display: block; background: #fff0f0; color: #a51d1d; }
+
+    .muted { color: #687789; font-size: 14px; }
+
+    .record {
+      border: 1px solid #e0e6ed;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    .balance {
+      font-size: 21px;
+      font-weight: bold;
+      color: #0a2e5c;
+    }
+
+    #portal { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #788697;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>ASIF Parent Portal</h1>
+  <p>Aboubakar Swideek Islamic Foundation</p>
+</header>
+
+<main>
+
+  <section class="panel" id="authPanel">
+    <h2>Parent Account</h2>
+    <p class="muted">
+      Sign in using the email address registered with ASIF.
+      Your account can only access records linked to that email.
+    </p>
+
+    <form id="loginForm">
+      <label for="loginEmail">Email Address</label>
+      <input id="loginEmail" type="email" required autocomplete="email">
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password"
+        required autocomplete="current-password">
+
+      <button class="primary" type="submit" id="loginButton">
+        Sign In
+      </button>
+    </form>
+
+    <div style="margin-top:22px;border-top:1px solid #e0e6ed;padding-top:15px;">
+      <h3>New Parent?</h3>
+      <p class="muted">
+        Create an account using the same email address ASIF has
+        registered for your family.
+      </p>
+
+      <form id="signupForm">
+        <label for="signupEmail">Registered Parent Email</label>
+        <input id="signupEmail" type="email" required autocomplete="email">
+
+        <label for="signupPassword">Create Password</label>
+        <input id="signupPassword" type="password"
+          minlength="8" required autocomplete="new-password">
+
+        <button class="secondary" type="submit" id="signupButton">
+          Create Parent Account
+        </button>
+      </form>
+    </div>
+
+    <button class="secondary" type="button" id="resetPasswordButton">
+      Forgot Password?
+    </button>
+
+    <div id="authMessage" class="message" role="status"></div>
+  </section>
+
+
+  <section id="portal">
+
+    <section class="panel">
+      <h2>Welcome, Parent</h2>
+      <p id="parentEmail" class="muted"></p>
+
+      <button class="secondary" id="refreshPortalButton" type="button">
+        Refresh My Records
+      </button>
+
+      <button class="logout" id="logoutButton" type="button">
+        Sign Out
+      </button>
+
+      <div id="portalMessage" class="message" role="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>My Children</h2>
+      <div id="childrenList">Loading your records...</div>
+    </section>
+
+    <section class="panel">
+      <h2>My Fee Invoices</h2>
+      <div id="invoiceList">Loading invoices...</div>
+    </section>
+
+    <section class="panel">
+      <h2>Payment History</h2>
+      <div id="paymentHistory">Loading payment history...</div>
+    </section>
+
+    <section class="panel">
+      <h2>Online Payments</h2>
+      <p>
+        MTN Mobile Money and Orange Money online payments
+        will become available after secure payment gateway
+        integration and verification.
+      </p>
+      <p class="muted">
+        For now, please contact ASIF to confirm available
+        payment arrangements. Do not treat a payment reference
+        entered by a parent as proof of payment.
+      </p>
+    </section>
+
+  </section>
+
+</main>
+
+<footer>
+  Aboubakar Swideek Islamic Foundation (ASIF)<br>
+  Parent and Guardian Portal
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+const SUPABASE_URL =
+  "https://rndnkdnhqyderknmqaev.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_9GlAmown5_ju9c6vO4wTSg_oFlAE6Zs";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const authPanel = document.getElementById("authPanel");
+const portal = document.getElementById("portal");
+
+function showMessage(element, message, type) {
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+function formatXAF(amount) {
+  return Number(amount || 0).toLocaleString("fr-FR") + " XAF";
+}
+
+function addText(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+
+  if (className) element.className = className;
+
+  parent.appendChild(element);
+  return element;
+}
+
+
+/* PARENT SIGN IN */
+
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("authMessage");
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    try {
+      const email = document.getElementById("loginEmail")
+        .value.trim();
+
+      const password = document.getElementById("loginPassword").value;
+
+      const { error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      await checkSession();
+
+    } catch (error) {
+      showMessage(message, error.message, "error");
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Sign In";
+    }
+  }
+);
+
+
+/* PARENT ACCOUNT REGISTRATION */
+
+document.getElementById("signupForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("signupButton");
+    const message = document.getElementById("authMessage");
+
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    try {
+      const email = document.getElementById("signupEmail")
+        .value.trim();
+
+      const password =
+        document.getElementById("signupPassword").value;
+
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin +
+            "/parent-portal.html"
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        await checkSession();
+      } else {
+        showMessage(
+          message,
+          "Registration submitted. Check your email and confirm your account before signing in.",
+          "success"
+        );
+      }
+
+    } catch (error) {
+      showMessage(message, error.message, "error");
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Create Parent Account";
+    }
+  }
+);
+
+
+/* PASSWORD RESET */
+
+document.getElementById("resetPasswordButton").addEventListener(
+  "click",
+  async function() {
+    const email = document.getElementById("loginEmail")
+      .value.trim();
+
+    const message = document.getElementById("authMessage");
+
+    if (!email) {
+      showMessage(
+        message,
+        "Enter your email address in the sign-in field first.",
+        "error"
+      );
+      return;
+    }
+
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(
+        email,
+        {
+          redirectTo: window.location.origin + "/parent-portal.html"
+        }
+      );
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "If the account exists, a password reset email will be sent.",
+        "success"
+      );
+
+    } catch (error) {
+      showMessage(message, error.message, "error");
+    }
+  }
+);
+
+
+/* LOAD AUTHENTICATED PARENT */
+
+async function checkSession() {
+  const { data, error } = await client.auth.getUser();
+
+  if (error) throw error;
+
+  if (!data.user) {
+    authPanel.style.display = "block";
+    portal.style.display = "none";
+    return;
+  }
+
+  authPanel.style.display = "none";
+  portal.style.display = "block";
+
+  document.getElementById("parentEmail").textContent =
+    "Signed in as: " + data.user.email;
+
+  await loadParentRecords();
+}
+
+
+/* LOAD ONLY RECORDS ALLOWED BY DATABASE POLICIES */
+
+async function loadParentRecords() {
+  const childrenList = document.getElementById("childrenList");
+  const invoiceList = document.getElementById("invoiceList");
+  const paymentHistory = document.getElementById("paymentHistory");
+  const message = document.getElementById("portalMessage");
+
+  childrenList.textContent = "Loading children...";
+  invoiceList.textContent = "Loading invoices...";
+  paymentHistory.textContent = "Loading payments...";
+
+  try {
+    const { data: children, error: childrenError } = await client
+      .from("asif_students")
+      .select("id, full_name, student_number, parent_name, parent_phone, enrollment_status")
+      .order("full_name");
+
+    if (childrenError) throw childrenError;
+
+    childrenList.replaceChildren();
+
+    if (!children || children.length === 0) {
+      childrenList.textContent =
+        "No student records are linked to this email address. Contact ASIF if you believe this is incorrect.";
+
+      invoiceList.textContent = "No linked invoices found.";
+      paymentHistory.textContent = "No payment records found.";
+      return;
+    }
+
+    const studentIds = children.map(student => student.id);
+
+    children.forEach(function(student) {
+      const card = document.createElement("div");
+      card.className = "record";
+
+      addText(card, "h3", student.full_name);
+      addText(card, "p", "Student Number: " + student.student_number);
+      addText(card, "p", "Enrollment: " + student.enrollment_status);
+      addText(card, "p", "Parent / Guardian: " + (student.parent_name || "Not listed"));
+      addText(card, "p", "Contact: " + (student.parent_phone || "Not listed"));
+
+      childrenList.appendChild(card);
+    });
+
+
+    /* FETCH LINKED INVOICES */
+
+    const { data: invoices, error: invoiceError } = await client
+      .from("asif_fee_invoices")
+      .select("id, student_id, academic_year_id, invoice_number, description, amount_due, due_date, created_at")
+      .in("student_id", studentIds)
+      .order("created_at", { ascending: false });
+
+    if (invoiceError) throw invoiceError;
+
+    invoiceList.replaceChildren();
+
+    if (!invoices || invoices.length === 0) {
+      invoiceList.textContent = "No invoices have been issued yet.";
+    }
+
+
+    /* FETCH ACADEMIC YEARS */
+
+    const yearIds = [
+      ...new Set((invoices || [])
+        .map(invoice => invoice.academic_year_id)
+        .filter(Boolean))
+    ];
+
+    let years = [];
+
+    if (yearIds.length) {
+      const { data, error } = await client
+        .from("asif_academic_years")
+        .select("id, name")
+        .in("id", yearIds);
+
+      if (error) throw error;
+      years = data || [];
+    }
+
+    const yearMap = new Map(
+      years.map(year => [year.id, year.name])
+    );
+
+
+    /* FETCH CONFIRMED AND OTHER PAYMENT RECORDS */
+
+    const invoiceIds = (invoices || []).map(invoice => invoice.id);
+
+    let payments = [];
+
+    if (invoiceIds.length) {
+      const { data, error } = await client
+        .from("asif_fee_payments")
+        .select("id, invoice_id, amount, payment_method, payment_status, receipt_number, payment_date, transaction_reference, created_at")
+        .in("invoice_id", invoiceIds)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+      payments = data || [];
+    }
+
+    const paidMap = new Map();
+
+    payments
+      .filter(payment => payment.payment_status === "confirmed")
+      .forEach(function(payment) {
+        paidMap.set(
+          payment.invoice_id,
+          (paidMap.get(payment.invoice_id) || 0) +
+            Number(payment.amount)
+        );
+      });
+
+
+    /* DISPLAY INVOICES */
+
+    (invoices || []).forEach(function(invoice) {
+      const student = children.find(
+        item => item.id === invoice.student_id
+      );
+
+      const paid = paidMap.get(invoice.id) || 0;
+      const total = Number(invoice.amount_due);
+      const balance = Math.max(0, total - paid);
+
+      const card = document.createElement("div");
+      card.className = "record";
+
+      addText(card, "h3", invoice.invoice_number);
+      addText(card, "p", "Student: " + (student?.full_name || "Student"));
+      addText(card, "p", "Academic Year: " +
+        (yearMap.get(invoice.academic_year_id) || "N/A"));
+      addText(card, "p", "Description: " + invoice.description);
+      addText(card, "p", "Invoice Amount: " + formatXAF(total));
+      addText(card, "p", "Confirmed Payments: " + formatXAF(paid));
+      addText(card, "p", "Due Date: " + invoice.due_date);
+      addText(card, "p", "Payment Status: " +
+        (balance === 0 ? "PAID" : paid > 0 ? "PARTIALLY PAID" : "UNPAID"));
+      addText(card, "p", "Outstanding Balance: " + formatXAF(balance), "balance");
+
+      invoiceList.appendChild(card);
+    });
+
+
+    /* DISPLAY PAYMENT HISTORY */
+
+    paymentHistory.replaceChildren();
+
+    if (!payments.length) {
+      paymentHistory.textContent = "No payments recorded yet.";
+    }
+
+    payments.forEach(function(payment) {
+      const invoice = (invoices || []).find(
+        item => item.id === payment.invoice_id
+      );
+
+      const card = document.createElement("div");
+      card.className = "record";
+
+      addText(card, "h3", formatXAF(payment.amount));
+      addText(card, "p", "Invoice: " +
+        (invoice?.invoice_number || "N/A"));
+      addText(card, "p", "Method: " + payment.payment_method);
+      addText(card, "p", "Status: " + payment.payment_status);
+      addText(card, "p", "Receipt: " +
+        (payment.receipt_number || "Not issued"));
+      addText(card, "p", "Transaction Reference: " +
+        (payment.transaction_reference || "N/A"));
+      addText(card, "p", "Payment Date: " +
+        (payment.payment_date || "Not confirmed"));
+
+      paymentHistory.appendChild(card);
+    });
+
+    showMessage(
+      message,
+      "Your records have been loaded.",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage(
+      message,
+      "Could not load your records: " + error.message,
+      "error"
+    );
+
+    childrenList.textContent = "Unable to load student records.";
+    invoiceList.textContent = "Unable to load invoices.";
+    paymentHistory.textContent = "Unable to load payment history.";
+  }
+}
+
+
+/* REFRESH */
+
+document.getElementById("refreshPortalButton").addEventListener(
+  "click",
+  loadParentRecords
+);
+
+
+/* SIGN OUT */
+
+document.getElementById("logoutButton").addEventListener(
+  "click",
+  async function() {
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      alert("Sign-out failed: " + error.message);
+      return;
+    }
+
+    window.location.reload();
+  }
+);
+
+
+/* AUTHENTICATION STATE */
+
+client.auth.onAuthStateChange(function(event) {
+  if (event === "SIGNED_OUT") {
+    authPanel.style.display = "block";
+    portal.style.display = "none";
+  }
+});
+
+
+/* INITIAL SESSION CHECK */
+
+checkSession().catch(function(error) {
+  showMessage(
+    document.getElementById("authMessage"),
+    error.message,
+    "error"
+  );
+});
+
+</script>
+
+</body>
+</html>
