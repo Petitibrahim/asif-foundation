@@ -1769,3 +1769,84 @@ body.home-page::before {
     animation: none !important;
   }
 }
+
+/* =========================================
+   ASIF — FIX ADMISSIONS / JOIN OUR COMMUNITY
+   ========================================= */
+
+main .admissions-section {
+  display: block !important;
+  position: relative !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+
+  background: #071f3e !important;
+  background-image: none !important;
+
+  padding: 75px 20px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+main .admissions-section .container {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+main .admissions-section .section-heading {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  height: auto !important;
+  max-width: 850px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-align: center !important;
+}
+
+main .admissions-section .eyebrow,
+main .admissions-section h2,
+main .admissions-section p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+
+main .admissions-section h2 {
+  margin: 12px 0 18px !important;
+}
+
+main .admissions-section p {
+  line-height: 1.8 !important;
+  margin: 12px auto 20px !important;
+}
+
+main .admissions-section a.btn {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  margin: 10px 6px !important;
+}
+
+@media (max-width: 600px) {
+  main .admissions-section {
+    padding: 50px 18px !important;
+  }
+
+  main .admissions-section a.btn {
+    display: block !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 12px auto !important;
+    text-align: center !important;
+  }
+}
