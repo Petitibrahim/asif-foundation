@@ -521,6 +521,35 @@ const client = window.supabase.createClient(
   }
 );
 
+async function testParentPaymentSecurity() {
+  const { data: { session } } = await client.auth.getSession();
+
+  if (!session) {
+    alert("No authenticated session found.");
+    return;
+  }
+
+  const { data, error } = await client.rpc(
+    "asif_record_manual_payment",
+    {
+      p_invoice_id: "00000000-0000-0000-0000-000000000000",
+      p_amount: 1,
+      p_payment_method: "cash",
+      p_transaction_reference: "PARENT-SECURITY-TEST",
+      p_bank_name: null,
+      p_notes: "Security test only"
+    }
+  );
+
+  if (error) {
+    alert("RPC rejected: " + error.message);
+    return;
+  }
+
+  alert("Unexpected RPC response: " + JSON.stringify(data));
+}
+
+
 /* =====================================
    TRANSLATIONS
 ===================================== */
@@ -1377,6 +1406,13 @@ client.auth.onAuthStateChange(function(event, session) {
 checkSession();
 
 </script>
+
+<button
+  type="button"
+  onclick="testParentPaymentSecurity()"
+  style="padding:12px;background:#b42318;color:white;border:0;border-radius:8px;">
+  Run Parent Security Test
+</button>
 
 </body>
 </html>
