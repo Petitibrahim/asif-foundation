@@ -3186,29 +3186,32 @@ document.getElementById("logoutButton").addEventListener(
 verifyOwnerAccess();
 
 
-
 async function verifyASIFOwnerAccess() {
-  const { data: { user }, error: userError } =
-    await supabase.auth.getUser();
+  try {
+    const { data: { user }, error: userError } =
+      await client.auth.getUser();
 
-  if (userError || !user) {
-    alert("Owner test failed: No authenticated user.");
-    return;
+    if (userError) throw userError;
+
+    if (!user) {
+      alert("No authenticated user found.");
+      return;
+    }
+
+    const { data, error } =
+      await client.rpc("is_asif_owner");
+
+    if (error) throw error;
+
+    alert(
+      "Signed in as: " + user.email +
+      "\nASIF owner access: " + data
+    );
+
+  } catch (error) {
+    alert("Owner verification error: " + error.message);
   }
-
-  const { data, error } = await supabase.rpc("is_asif_owner");
-
-  if (error) {
-    alert("Owner test error: " + error.message);
-    return;
-  }
-
-  alert(
-    "Signed in as: " + user.email +
-    "\nASIF owner access: " + data
-  );
 }
-
 
 document.addEventListener("DOMContentLoaded", function () {
   const testButton = document.createElement("button");
