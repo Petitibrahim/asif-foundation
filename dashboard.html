@@ -3186,45 +3186,6 @@ document.getElementById("logoutButton").addEventListener(
 verifyOwnerAccess();
 
 
-async function verifyASIFOwnerAccess() {
-  try {
-    const { data: { user }, error: userError } =
-      await client.auth.getUser();
-
-    if (userError) throw userError;
-
-    if (!user) {
-      alert("No authenticated user found.");
-      return;
-    }
-
-    const { data, error } =
-      await client.rpc("is_asif_owner");
-
-    if (error) throw error;
-
-    alert(
-      "Signed in as: " + user.email +
-      "\nASIF owner access: " + data
-    );
-
-  } catch (error) {
-    alert("Owner verification error: " + error.message);
-  }
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  const testButton = document.createElement("button");
-
-  testButton.textContent = "Verify ASIF Owner Access";
-  testButton.type = "button";
-  testButton.style.cssText =
-    "display:block;margin:20px auto;padding:14px;background:#0a2e5c;color:white;border:0;border-radius:8px;font-weight:bold;";
-
-  testButton.addEventListener("click", verifyASIFOwnerAccess);
-
-  document.body.appendChild(testButton);
-});
 
 </script>
 
