@@ -3209,6 +3209,20 @@ async function verifyASIFOwnerAccess() {
   );
 }
 
+
+document.addEventListener("DOMContentLoaded", function () {
+  const testButton = document.createElement("button");
+
+  testButton.textContent = "Verify ASIF Owner Access";
+  testButton.type = "button";
+  testButton.style.cssText =
+    "display:block;margin:20px auto;padding:14px;background:#0a2e5c;color:white;border:0;border-radius:8px;font-weight:bold;";
+
+  testButton.addEventListener("click", verifyASIFOwnerAccess);
+
+  document.body.appendChild(testButton);
+});
+
 </script>
 
 </body>
