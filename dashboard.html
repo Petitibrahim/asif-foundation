@@ -3185,6 +3185,30 @@ document.getElementById("logoutButton").addEventListener(
 
 verifyOwnerAccess();
 
+
+
+async function verifyASIFOwnerAccess() {
+  const { data: { user }, error: userError } =
+    await supabase.auth.getUser();
+
+  if (userError || !user) {
+    alert("Owner test failed: No authenticated user.");
+    return;
+  }
+
+  const { data, error } = await supabase.rpc("is_asif_owner");
+
+  if (error) {
+    alert("Owner test error: " + error.message);
+    return;
+  }
+
+  alert(
+    "Signed in as: " + user.email +
+    "\nASIF owner access: " + data
+  );
+}
+
 </script>
 
 </body>
