@@ -304,6 +304,67 @@
         width: 100%;
       }
     }
+
+
+/* =====================================
+   ONLINE PAYMENT INTERFACE
+===================================== */
+
+.payment-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #dbe5ee;
+  border-radius: 12px;
+  background: #f7fafc;
+}
+
+.payment-section label,
+.payment-section input,
+.payment-section p {
+  grid-column: 1 / -1;
+}
+
+.payment-phone {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.payment-section button {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #0a2e5c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.payment-section button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.payment-section p {
+  margin-bottom: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .payment-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+    
   </style>
 </head>
 
@@ -471,18 +532,20 @@
       <div id="paymentsList" class="muted">Loading...</div>
     </section>
 
-    <section class="panel">
-      <h2 data-i18n="onlinePayments">Online Payments</h2>
+    
+<section class="panel">
+  <h2 data-i18n="onlinePayments">Online Payments</h2>
 
-      <div class="notice">
-        <strong data-i18n="gatewayNoticeTitle">
-          Online payment integration is not yet available.
-        </strong>
-        <p data-i18n="gatewayNotice">
-          MTN Mobile Money and Orange Money payments will be enabled after secure payment-gateway integration and verification. Please contact ASIF for approved payment arrangements.
-        </p>
-      </div>
-    </section>
+  <div class="notice">
+    <strong data-i18n="gatewayNoticeTitle">
+      Pay School Fees Online
+    </strong>
+    <p data-i18n="gatewayNotice">
+      Pay using MTN Mobile Money or Orange Money. Enter your Cameroon phone number in the relevant invoice above and choose your payment method.
+    </p>
+  </div>
+</section>
+
 
   </section>
 
@@ -559,8 +622,22 @@ const translations = {
     myInvoices: "School Fee Invoices",
     paymentHistory: "Payment History",
     onlinePayments: "Online Payments",
-    gatewayNoticeTitle: "Online payment integration is not yet available.",
-    gatewayNotice: "MTN Mobile Money and Orange Money payments will be enabled after secure payment-gateway integration and verification. Please contact ASIF for approved payment arrangements.",
+    gatewayNoticeTitle: "Pay School Fees Online",
+gatewayNotice: "Pay securely using MTN Mobile Money or Orange Money. Enter your Cameroon phone number below.",
+phoneLabel: "Mobile Money Phone Number",
+phonePlaceholder: "Example: 677123456",
+payMTN: "Pay with MTN",
+payOrange: "Pay with Orange",
+startingPayment: "Starting payment...",
+checkingPayment: "Checking payment...",
+paymentStarted: "Payment request sent. Check your phone and approve it.",
+paymentPending: "Payment is still pending. Please approve the request on your phone.",
+paymentConfirmed: "Payment confirmed successfully.",
+paymentFailed: "Payment failed. Please contact ASIF if you need assistance.",
+paymentUncertain: "Payment result is uncertain. Do not retry. Contact ASIF for verification.",
+paymentError: "Could not start payment. Please try again later.",
+invalidPhone: "Enter a valid Cameroon mobile number.",
+noBalance: "This invoice has no outstanding balance.",
     footerText: "Secure Parent Portal · Yaoundé, Cameroon",
     mainWebsite: "Visit Main Website",
     loading: "Loading...",
@@ -640,8 +717,22 @@ const translations = {
     myInvoices: "Factures scolaires",
     paymentHistory: "Historique des paiements",
     onlinePayments: "Paiements en ligne",
-    gatewayNoticeTitle: "Le paiement en ligne n'est pas encore disponible.",
-    gatewayNotice: "Les paiements par MTN Mobile Money et Orange Money seront activés après l'intégration et la vérification d'une passerelle de paiement sécurisée. Veuillez contacter ASIF pour connaître les modalités de paiement autorisées.",
+    gatewayNoticeTitle: "Payer les frais scolaires en ligne",
+gatewayNotice: "Payez en toute sécurité avec MTN Mobile Money ou Orange Money. Entrez votre numéro de téléphone camerounais ci-dessous.",
+phoneLabel: "Numéro de téléphone Mobile Money",
+phonePlaceholder: "Exemple : 677123456",
+payMTN: "Payer avec MTN",
+payOrange: "Payer avec Orange",
+startingPayment: "Démarrage du paiement...",
+checkingPayment: "Vérification du paiement...",
+paymentStarted: "Demande envoyée. Vérifiez votre téléphone et approuvez le paiement.",
+paymentPending: "Paiement en attente. Veuillez approuver la demande sur votre téléphone.",
+paymentConfirmed: "Paiement confirmé avec succès.",
+paymentFailed: "Échec du paiement. Contactez l'ASIF si vous avez besoin d'aide.",
+paymentUncertain: "Le résultat du paiement est incertain. Ne réessayez pas. Contactez l'ASIF pour vérification.",
+paymentError: "Impossible de démarrer le paiement. Veuillez réessayer plus tard.",
+invalidPhone: "Entrez un numéro de téléphone camerounais valide.",
+noBalance: "Cette facture n'a aucun solde impayé.",
     footerText: "Portail sécurisé des parents · Yaoundé, Cameroun",
     mainWebsite: "Visiter le site principal",
     loading: "Chargement...",
@@ -1161,6 +1252,7 @@ function invoiceStatus(invoice) {
    RENDER INVOICES
 ===================================== */
 
+
 function renderInvoices() {
   const container = el("invoicesList");
   container.replaceChildren();
@@ -1209,9 +1301,175 @@ function renderInvoices() {
         formatDate(invoice.due_date))
     );
 
+    const balance = Number(invoiceBalance(invoice)) || 0;
+
+    if (balance > 0) {
+      const paymentSection = document.createElement("div");
+      paymentSection.className = "payment-section";
+
+      const phoneLabel = makeText(
+        "label",
+        t("phoneLabel")
+      );
+
+      const phoneInput = document.createElement("input");
+      phoneInput.type = "tel";
+      phoneInput.inputMode = "tel";
+      phoneInput.autocomplete = "tel";
+      phoneInput.placeholder = t("phonePlaceholder");
+      phoneInput.className = "payment-phone";
+
+      const mtnButton = document.createElement("button");
+      mtnButton.type = "button";
+      mtnButton.textContent = t("payMTN");
+
+      const orangeButton = document.createElement("button");
+      orangeButton.type = "button";
+      orangeButton.textContent = t("payOrange");
+
+      const message = document.createElement("p");
+      message.setAttribute("role", "status");
+
+      async function startPayment(method) {
+        const phone = phoneInput.value
+          .replace(/[\s+\-()]/g, "");
+
+        if (!/^(237)?6[0-9]{8}$/.test(phone)) {
+          message.textContent = t("invalidPhone");
+          return;
+        }
+
+        if (balance <= 0) {
+          message.textContent = t("noBalance");
+          return;
+        }
+
+        mtnButton.disabled = true;
+        orangeButton.disabled = true;
+        phoneInput.disabled = true;
+
+        message.textContent = t("startingPayment");
+
+        try {
+          const { data: sessionData, error: sessionError } =
+            await client.auth.getSession();
+
+          if (sessionError) throw sessionError;
+
+          const accessToken = sessionData.session?.access_token;
+
+          if (!accessToken) {
+            throw new Error("Authentication required.");
+          }
+
+          const response = await fetch("/api/campay/create", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + accessToken
+            },
+            body: JSON.stringify({
+              invoice_id: invoice.id,
+              payment_method: method,
+              phone: phone
+            })
+          });
+
+          const result = await response.json();
+
+          if (
+            result.manual_reconciliation_required ||
+            (result.pending && !result.payment_id)
+          ) {
+            message.textContent = t("paymentUncertain");
+            return;
+          }
+
+          if (!result.success || !result.payment_id) {
+            throw new Error(result.error || t("paymentError"));
+          }
+
+        
+
+          message.textContent = t("paymentStarted");
+
+          for (let attempt = 0; attempt < 18; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 5000));
+
+            message.textContent = t("checkingPayment");
+
+            const statusResponse = await fetch("/api/campay/status", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + accessToken
+              },
+              body: JSON.stringify({
+                payment_id: result.payment_id
+              })
+            });
+
+            if (!statusResponse.ok) {
+  message.textContent = t("paymentUncertain");
+  return;
+}
+
+const statusResult = await statusResponse.json();
+
+            if (
+              statusResult.confirmed === true &&
+              statusResult.status === "confirmed"
+            ) {
+              message.textContent = t("paymentConfirmed");
+              await loadParentRecords();
+              return;
+            }
+
+            if (
+              statusResult.status === "failed" ||
+              statusResult.status === "cancelled"
+            ) {
+              message.textContent = t("paymentFailed");
+              return;
+            }
+
+            if (statusResult.manual_reconciliation_required) {
+              message.textContent = t("paymentUncertain");
+              return;
+            }
+          }
+
+          message.textContent = t("paymentUncertain");
+
+        } catch (error) {
+          console.error("ASIF payment error:", error);
+          message.textContent = t("paymentUncertain");
+        }
+      }
+
+      mtnButton.addEventListener("click", function() {
+        startPayment("mtn_momo");
+      });
+
+      orangeButton.addEventListener("click", function() {
+        startPayment("orange_money");
+      });
+
+      paymentSection.append(
+        phoneLabel,
+        phoneInput,
+        mtnButton,
+        orangeButton,
+        message
+      );
+
+      card.appendChild(paymentSection);
+    }
+
     container.appendChild(card);
   });
 }
+
 
 /* =====================================
    RENDER PAYMENT HISTORY
