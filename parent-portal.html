@@ -1074,29 +1074,29 @@ async function loadParentRecords() {
   el("paymentsList").textContent = t("loading");
 
   try {
-    /*
-      RLS policies restrict the returned records
-      to the authenticated parent's email.
-    */
 
-    const studentResult = await client
-      .from("asif_students")
-      .select(`
-        id,
-        full_name,
-        student_number,
-        parent_name,
-        parent_phone,
-        enrollment_status
-      `)
-      .order("full_name");
+/*
+  RLS policies restrict the returned records
+  to the authenticated parent's linked students.
+*/
+const studentResult = await client
+  .from("asif_students")
+  .select(`
+    id,
+    full_name,
+    student_number,
+    parent_name,
+    parent_phone,
+    class_name,
+    enrollment_status
+  `)
+  .order("full_name");
 
-    if (studentResult.error) throw studentResult.error;
+if (studentResult.error) throw studentResult.error;
 
-    parentStudents = studentResult.data || [];
+parentStudents = studentResult.data || [];
 
-    const studentIds = parentStudents.map(student => student.id);
-
+const studentIds = parentStudents.map(student => student.id);
     parentInvoices = [];
     parentPayments = [];
     parentAcademicYears = [];
@@ -1409,12 +1409,12 @@ function renderInvoices() {
               })
             });
 
-            if (!statusResponse.ok) {
+            const statusResult = await statusResponse.json();
+
+if (!statusResponse.ok && statusResponse.status !== 202) {
   message.textContent = t("paymentUncertain");
   return;
 }
-
-const statusResult = await statusResponse.json();
 
             if (
               statusResult.confirmed === true &&
