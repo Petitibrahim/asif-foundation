@@ -1274,6 +1274,8 @@ function renderInvoices() {
     const card = document.createElement("div");
     card.className = "record-card";
 
+    const student = students.get(invoice.student_id);
+
     const status = invoiceStatus(invoice);
 
     const statusNode = makeText(
@@ -1285,18 +1287,31 @@ function renderInvoices() {
     card.append(
       makeText("h3", invoice.description || t("myInvoices")),
       statusNode,
+
+      makeText("p", "Child's Name: " +
+        (student?.full_name || t("unknown"))),
+
       makeText("p", t("studentNumber") + ": " +
-        (students.get(invoice.student_id)?.student_number || t("unknown"))),
+        (student?.student_number || t("unknown"))),
+
+      makeText("p", "Father / Guardian: " +
+        (student?.parent_name || t("unknown"))),
+
       makeText("p", t("academicYear") + ": " +
         (years.get(invoice.academic_year_id) || t("unknown"))),
+
       makeText("p", t("invoiceNumber") + ": " +
         (invoice.invoice_number || t("unknown"))),
+
       makeText("p", t("amountDue") + ": " +
         formatXAF(invoice.amount_due)),
+
       makeText("p", t("paid") + ": " +
         formatXAF(confirmedPaymentsForInvoice(invoice.id))),
+
       makeText("p", t("balance") + ": " +
         formatXAF(invoiceBalance(invoice))),
+
       makeText("p", t("dueDate") + ": " +
         formatDate(invoice.due_date))
     );
@@ -1306,6 +1321,16 @@ function renderInvoices() {
     if (balance > 0) {
       const paymentSection = document.createElement("div");
       paymentSection.className = "payment-section";
+
+      paymentSection.append(
+        makeText("h3", "ASIF Payment Information"),
+        makeText("p", "MTN Mobile Money: 671030358"),
+        makeText("p", "Orange Money: 640905801"),
+        makeText(
+          "p",
+          "Enter your own mobile money number below to authorize payment."
+        )
+      );
 
       const phoneLabel = makeText(
         "label",
@@ -1389,8 +1414,6 @@ function renderInvoices() {
             throw new Error(result.error || t("paymentError"));
           }
 
-        
-
           message.textContent = t("paymentStarted");
 
           for (let attempt = 0; attempt < 18; attempt++) {
@@ -1411,10 +1434,13 @@ function renderInvoices() {
 
             const statusResult = await statusResponse.json();
 
-if (!statusResponse.ok && statusResponse.status !== 202) {
-  message.textContent = t("paymentUncertain");
-  return;
-}
+            if (
+              !statusResponse.ok &&
+              statusResponse.status !== 202
+            ) {
+              message.textContent = t("paymentUncertain");
+              return;
+            }
 
             if (
               statusResult.confirmed === true &&
@@ -1469,6 +1495,7 @@ if (!statusResponse.ok && statusResponse.status !== 202) {
     container.appendChild(card);
   });
 }
+
 
 
 /* =====================================
