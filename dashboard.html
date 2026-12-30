@@ -2932,6 +2932,7 @@ function renderTransactionLedger() {
       student.student_number,
       student.parent_name,
       student.parent_phone
+student.parent_email
     ].join(" ").toLowerCase();
 
     return (!search || searchable.includes(search)) &&
@@ -2979,38 +2980,37 @@ function renderTransactionLedger() {
     );
 
     const details = [
-      "Student: " + (student.full_name || "Unknown"),
-      "Student Number: " + (student.student_number || "N/A"),
-      "Parent / Guardian: " + (student.parent_name || "N/A"),
-      "Parent Phone: " + (student.parent_phone || "N/A"),
-      "Invoice: " + (invoice.invoice_number || "N/A"),
-      "Transaction Reference: " + (payment.transaction_reference || "N/A"),
-      "Provider Transaction ID: " + (payment.provider_transaction_id || "N/A"),
-      "Payment Method: " + paymentMethodLabel(payment.payment_method),
-      "Payer Phone: " + (payment.payer_phone || "N/A"),
-      "Bank: " + (payment.bank_name || "N/A"),
-      "Payment Date: " + (
-        payment.payment_date
-          ? new Date(payment.payment_date).toLocaleString()
-          : "Not recorded"
-      ),
-      "Recorded At: " + (
-        payment.created_at
-          ? new Date(payment.created_at).toLocaleString()
-          : "N/A"
-      ),
-      "Notes: " + (payment.notes || "None")
-    ];
+  "Student: " + (student.full_name || "Unknown"),
+  "Student Number: " + (student.student_number || "N/A"),
+  "Father / Guardian: " + (student.parent_name || "N/A"),
+  "Parent Email: " + (student.parent_email || "N/A"),
+  "Parent Registered Phone: " + (student.parent_phone || "N/A"),
+  "Invoice: " + (invoice.invoice_number || "N/A"),
+  "Transaction Reference: " + (payment.transaction_reference || "N/A"),
+  "Provider Transaction ID: " + (payment.provider_transaction_id || "N/A"),
+  "Payment Method: " + paymentMethodLabel(payment.payment_method),
+  "Payer Phone: " + (payment.payer_phone || "N/A"),
+  "Bank: " + (payment.bank_name || "N/A"),
+  "Payment Date: " + (
+    payment.payment_date
+      ? new Date(payment.payment_date).toLocaleString()
+      : "Not recorded"
+  ),
+  "Recorded At: " + (
+    payment.created_at
+      ? new Date(payment.created_at).toLocaleString()
+      : "N/A"
+  ),
+  "Notes: " + (payment.notes || "None")
+];
 
-    card.append(heading, status, amount);
+card.append(heading, status, amount);
 
-    details.forEach(function(detail) {
-      card.appendChild(makeElement("p", "muted", detail));
-    });
+details.forEach(function(detail) {
+  card.appendChild(makeElement("p", "muted", detail));
+});
 
-    container.appendChild(card);
-  });
-}
+container.appendChild(card);
 
 
 async function loadTransactionLedger() {
@@ -3067,12 +3067,13 @@ async function loadTransactionLedger() {
         const studentResult = await client
           .from("asif_students")
           .select(`
-            id,
-            full_name,
-            student_number,
-            parent_name,
-            parent_phone
-          `)
+  id,
+  full_name,
+  student_number,
+  parent_name,
+  parent_phone,
+  parent_email
+`)
           .in("id", studentIds);
 
         if (studentResult.error) throw studentResult.error;
