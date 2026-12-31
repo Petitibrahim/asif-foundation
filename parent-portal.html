@@ -23,9 +23,7 @@
       --border: #e1e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -42,9 +40,7 @@
       border-bottom: 4px solid var(--gold);
     }
 
-    .header-inner,
-    main,
-    footer {
+    .header-inner, main, footer {
       width: 100%;
       max-width: 1050px;
       margin: auto;
@@ -58,15 +54,8 @@
       flex-wrap: wrap;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 25px;
-    }
-
-    header p {
-      margin: 5px 0 0;
-      color: #dbe7f4;
-    }
+    header h1 { margin: 0; font-size: 25px; }
+    header p { margin: 5px 0 0; color: #dbe7f4; }
 
     .language-switch {
       display: flex;
@@ -89,9 +78,7 @@
       border-color: var(--gold);
     }
 
-    main {
-      padding: 25px 15px 45px;
-    }
+    main { padding: 25px 15px 45px; }
 
     .panel {
       background: white;
@@ -102,19 +89,10 @@
       box-shadow: 0 4px 15px #071f3e08;
     }
 
-    h2 {
-      color: var(--navy);
-      margin-top: 0;
-    }
+    h2 { color: var(--navy); margin-top: 0; }
+    h3 { color: var(--navy); }
 
-    h3 {
-      color: var(--navy);
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .muted { color: var(--muted); font-size: 14px; }
 
     label {
       display: block;
@@ -137,8 +115,7 @@
       border-color: var(--teal);
     }
 
-    button,
-    .button-link {
+    button, .button-link {
       display: inline-block;
       border: 0;
       border-radius: 7px;
@@ -149,24 +126,15 @@
       text-decoration: none;
     }
 
-    .primary {
-      background: var(--navy);
-      color: white;
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
-    .primary:hover {
-      background: var(--dark);
-    }
-
-    .secondary {
-      background: var(--teal);
-      color: white;
-    }
-
-    .danger {
-      background: #a83232;
-      color: white;
-    }
+    .primary { background: var(--navy); color: white; }
+    .primary:hover { background: var(--dark); }
+    .secondary { background: var(--teal); color: white; }
+    .danger { background: #a83232; color: white; }
 
     .text-button {
       background: transparent;
@@ -188,17 +156,9 @@
       overflow-wrap: anywhere;
     }
 
-    .error {
-      color: #b42318;
-    }
-
-    .success {
-      color: #14733c;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .error { color: #b42318; }
+    .success { color: #14733c; }
+    .hidden { display: none !important; }
 
     .summary-grid {
       display: grid;
@@ -230,14 +190,8 @@
       background: #fff;
     }
 
-    .record-card h3 {
-      margin-top: 0;
-    }
-
-    .record-card p {
-      margin: 6px 0;
-      overflow-wrap: anywhere;
-    }
+    .record-card h3 { margin-top: 0; }
+    .record-card p { margin: 6px 0; overflow-wrap: anywhere; }
 
     .status {
       display: inline-block;
@@ -249,21 +203,17 @@
       color: #334155;
     }
 
-    .status.paid,
-    .status.confirmed {
+    .status.paid, .status.confirmed {
       background: #dcfce7;
       color: #166534;
     }
 
-    .status.partial,
-    .status.pending {
+    .status.partial, .status.pending {
       background: #fff4cc;
       color: #854d0e;
     }
 
-    .status.unpaid,
-    .status.failed,
-    .status.cancelled {
+    .status.unpaid, .status.failed, .status.cancelled {
       background: #fee2e2;
       color: #991b1b;
     }
@@ -291,80 +241,63 @@
       font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 21px;
-      }
-
-      .panel {
-        padding: 17px;
-      }
-
-      .form-actions button {
-        width: 100%;
-      }
+    .payment-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid #dbe5ee;
+      border-radius: 12px;
+      background: #f7fafc;
     }
 
+    .payment-section label,
+    .payment-section input,
+    .payment-section p {
+      grid-column: 1 / -1;
+    }
 
-/* =====================================
-   ONLINE PAYMENT INTERFACE
-===================================== */
+    .payment-phone {
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
 
-.payment-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 16px;
-  border: 1px solid #dbe5ee;
-  border-radius: 12px;
-  background: #f7fafc;
-}
+    .payment-section button {
+      min-width: 0;
+      padding: 12px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: #0a2e5c;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-.payment-section label,
-.payment-section input,
-.payment-section p {
-  grid-column: 1 / -1;
-}
+    .payment-section button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
-.payment-phone {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-}
+    .payment-section p {
+      margin-bottom: 0;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
 
-.payment-section button {
-  min-width: 0;
-  padding: 12px 8px;
-  border: 0;
-  border-radius: 8px;
-  background: #0a2e5c;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-}
+    @media (max-width: 600px) {
+      header h1 { font-size: 21px; }
+      .panel { padding: 17px; }
+      .form-actions button { width: 100%; }
+    }
 
-.payment-section button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.payment-section p {
-  margin-bottom: 0;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 480px) {
-  .payment-section {
-    grid-template-columns: 1fr;
-  }
-}
-
-    
+    @media (max-width: 480px) {
+      .payment-section { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 
@@ -386,7 +319,6 @@
 
 <main>
 
-  <!-- AUTHENTICATION -->
   <section id="authSection" class="panel">
     <h2 data-i18n="welcome">Welcome, Parent / Guardian</h2>
 
@@ -396,20 +328,11 @@
 
     <form id="loginForm">
       <label for="loginEmail" data-i18n="email">Email Address</label>
-      <input
-        id="loginEmail"
-        type="email"
-        autocomplete="email"
-        required
-      >
+      <input id="loginEmail" type="email" autocomplete="email" required>
 
       <label for="loginPassword" data-i18n="password">Password</label>
-      <input
-        id="loginPassword"
-        type="password"
-        autocomplete="current-password"
-        required
-      >
+      <input id="loginPassword" type="password"
+        autocomplete="current-password" required>
 
       <div class="form-actions">
         <button class="primary" id="loginButton" type="submit"
@@ -467,7 +390,6 @@
     <div id="authMessage" class="message" role="status" aria-live="polite"></div>
   </section>
 
-  <!-- PARENT DASHBOARD -->
   <section id="parentDashboard" class="hidden">
 
     <div class="panel">
@@ -532,20 +454,18 @@
       <div id="paymentsList" class="muted">Loading...</div>
     </section>
 
-    
-<section class="panel">
-  <h2 data-i18n="onlinePayments">Online Payments</h2>
+    <section class="panel">
+      <h2 data-i18n="onlinePayments">Online Payments</h2>
 
-  <div class="notice">
-    <strong data-i18n="gatewayNoticeTitle">
-      Pay School Fees Online
-    </strong>
-    <p data-i18n="gatewayNotice">
-      Pay using MTN Mobile Money or Orange Money. Enter your Cameroon phone number in the relevant invoice above and choose your payment method.
-    </p>
-  </div>
-</section>
-
+      <div class="notice">
+        <strong data-i18n="gatewayNoticeTitle">
+          Pay School Fees Online
+        </strong>
+        <p data-i18n="gatewayNotice">
+          Pay using MTN Mobile Money or Orange Money. Enter your Cameroon phone number in the relevant invoice above and choose your payment method.
+        </p>
+      </div>
+    </section>
 
   </section>
 
@@ -584,9 +504,6 @@ const client = window.supabase.createClient(
   }
 );
 
-
-
-
 /* =====================================
    TRANSLATIONS
 ===================================== */
@@ -623,21 +540,22 @@ const translations = {
     paymentHistory: "Payment History",
     onlinePayments: "Online Payments",
     gatewayNoticeTitle: "Pay School Fees Online",
-gatewayNotice: "Pay securely using MTN Mobile Money or Orange Money. Enter your Cameroon phone number below.",
-phoneLabel: "Mobile Money Phone Number",
-phonePlaceholder: "Example: 677123456",
-payMTN: "Pay with MTN",
-payOrange: "Pay with Orange",
-startingPayment: "Starting payment...",
-checkingPayment: "Checking payment...",
-paymentStarted: "Payment request sent. Check your phone and approve it.",
-paymentPending: "Payment is still pending. Please approve the request on your phone.",
-paymentConfirmed: "Payment confirmed successfully.",
-paymentFailed: "Payment failed. Please contact ASIF if you need assistance.",
-paymentUncertain: "Payment result is uncertain. Do not retry. Contact ASIF for verification.",
-paymentError: "Could not start payment. Please try again later.",
-invalidPhone: "Enter a valid Cameroon mobile number.",
-noBalance: "This invoice has no outstanding balance.",
+    gatewayNotice: "Pay securely using MTN Mobile Money or Orange Money. Enter your Cameroon phone number below.",
+    phoneLabel: "Mobile Money Phone Number",
+    phonePlaceholder: "Example: 677123456",
+    payMTN: "Pay with MTN",
+    payOrange: "Pay with Orange",
+    startingPayment: "Starting payment...",
+    checkingPayment: "Checking payment...",
+    checkingExistingPayments: "Checking existing pending payments...",
+    paymentStarted: "Payment request sent. Check your phone and approve it.",
+    paymentPending: "Payment is still pending. Please approve the request on your phone.",
+    paymentConfirmed: "Payment confirmed successfully.",
+    paymentFailed: "Payment failed. Please contact ASIF if you need assistance.",
+    paymentUncertain: "Payment result is uncertain. Do not retry. Contact ASIF for verification.",
+    paymentError: "Could not start payment. Please try again later.",
+    invalidPhone: "Enter a valid Cameroon mobile number.",
+    noBalance: "This invoice has no outstanding balance.",
     footerText: "Secure Parent Portal · Yaoundé, Cameroon",
     mainWebsite: "Visit Main Website",
     loading: "Loading...",
@@ -684,7 +602,10 @@ noBalance: "This invoice has no outstanding balance.",
     registering: "Registering...",
     sending: "Sending...",
     saving: "Saving...",
-    refreshSuccess: "Records refreshed."
+    refreshSuccess: "Records refreshed.",
+    reconciliationComplete: "Records refreshed. Checked {count} existing pending online payment(s).",
+    reconciliationNone: "Records refreshed. No pending online payments needed checking.",
+    reconciliationPartial: "Records refreshed. Checked {count} pending payment(s). Some results are still pending or could not be verified."
   },
 
   fr: {
@@ -718,21 +639,22 @@ noBalance: "This invoice has no outstanding balance.",
     paymentHistory: "Historique des paiements",
     onlinePayments: "Paiements en ligne",
     gatewayNoticeTitle: "Payer les frais scolaires en ligne",
-gatewayNotice: "Payez en toute sécurité avec MTN Mobile Money ou Orange Money. Entrez votre numéro de téléphone camerounais ci-dessous.",
-phoneLabel: "Numéro de téléphone Mobile Money",
-phonePlaceholder: "Exemple : 677123456",
-payMTN: "Payer avec MTN",
-payOrange: "Payer avec Orange",
-startingPayment: "Démarrage du paiement...",
-checkingPayment: "Vérification du paiement...",
-paymentStarted: "Demande envoyée. Vérifiez votre téléphone et approuvez le paiement.",
-paymentPending: "Paiement en attente. Veuillez approuver la demande sur votre téléphone.",
-paymentConfirmed: "Paiement confirmé avec succès.",
-paymentFailed: "Échec du paiement. Contactez l'ASIF si vous avez besoin d'aide.",
-paymentUncertain: "Le résultat du paiement est incertain. Ne réessayez pas. Contactez l'ASIF pour vérification.",
-paymentError: "Impossible de démarrer le paiement. Veuillez réessayer plus tard.",
-invalidPhone: "Entrez un numéro de téléphone camerounais valide.",
-noBalance: "Cette facture n'a aucun solde impayé.",
+    gatewayNotice: "Payez en toute sécurité avec MTN Mobile Money ou Orange Money. Entrez votre numéro de téléphone camerounais ci-dessous.",
+    phoneLabel: "Numéro de téléphone Mobile Money",
+    phonePlaceholder: "Exemple : 677123456",
+    payMTN: "Payer avec MTN",
+    payOrange: "Payer avec Orange",
+    startingPayment: "Démarrage du paiement...",
+    checkingPayment: "Vérification du paiement...",
+    checkingExistingPayments: "Vérification des paiements en attente...",
+    paymentStarted: "Demande envoyée. Vérifiez votre téléphone et approuvez le paiement.",
+    paymentPending: "Paiement en attente. Veuillez approuver la demande sur votre téléphone.",
+    paymentConfirmed: "Paiement confirmé avec succès.",
+    paymentFailed: "Échec du paiement. Contactez l'ASIF si vous avez besoin d'aide.",
+    paymentUncertain: "Le résultat du paiement est incertain. Ne réessayez pas. Contactez l'ASIF pour vérification.",
+    paymentError: "Impossible de démarrer le paiement. Veuillez réessayer plus tard.",
+    invalidPhone: "Entrez un numéro de téléphone camerounais valide.",
+    noBalance: "Cette facture n'a aucun solde impayé.",
     footerText: "Portail sécurisé des parents · Yaoundé, Cameroun",
     mainWebsite: "Visiter le site principal",
     loading: "Chargement...",
@@ -779,12 +701,16 @@ noBalance: "Cette facture n'a aucun solde impayé.",
     registering: "Inscription...",
     sending: "Envoi...",
     saving: "Enregistrement...",
-    refreshSuccess: "Données actualisées."
+    refreshSuccess: "Données actualisées.",
+    reconciliationComplete: "Données actualisées. {count} paiement(s) en attente vérifié(s).",
+    reconciliationNone: "Données actualisées. Aucun paiement en ligne en attente à vérifier.",
+    reconciliationPartial: "Données actualisées. {count} paiement(s) vérifié(s). Certains résultats sont toujours en attente ou n'ont pas pu être vérifiés."
   }
 };
 
 let currentLanguage = "en";
 let recoveryMode = false;
+let refreshInProgress = false;
 
 function t(key) {
   return translations[currentLanguage][key] ||
@@ -796,30 +722,20 @@ function setLanguage(language) {
   if (!translations[language]) return;
 
   currentLanguage = language;
-
   document.documentElement.lang = language;
 
   document.querySelectorAll("[data-i18n]").forEach(function(element) {
-    const key = element.dataset.i18n;
-    element.textContent = t(key);
+    element.textContent = t(element.dataset.i18n);
   });
 
-  document.getElementById("englishButton")
-    .classList.toggle("active", language === "en");
-
-  document.getElementById("frenchButton")
-    .classList.toggle("active", language === "fr");
+  el("englishButton").classList.toggle("active", language === "en");
+  el("frenchButton").classList.toggle("active", language === "fr");
 
   renderAllRecords();
 }
 
-document.getElementById("englishButton").addEventListener(
-  "click", () => setLanguage("en")
-);
-
-document.getElementById("frenchButton").addEventListener(
-  "click", () => setLanguage("fr")
-);
+el("englishButton").addEventListener("click", () => setLanguage("en"));
+el("frenchButton").addEventListener("click", () => setLanguage("fr"));
 
 /* =====================================
    SAFE DISPLAY HELPERS
@@ -899,23 +815,17 @@ function setAuthMessage(message, type) {
   showMessage(el("authMessage"), message, type);
 }
 
-document.getElementById("showSignupButton").addEventListener(
-  "click",
-  function() {
-    el("signupBox").classList.toggle("hidden");
-    el("resetBox").classList.add("hidden");
-    setAuthMessage("", "");
-  }
-);
+el("showSignupButton").addEventListener("click", function() {
+  el("signupBox").classList.toggle("hidden");
+  el("resetBox").classList.add("hidden");
+  setAuthMessage("", "");
+});
 
-document.getElementById("showResetButton").addEventListener(
-  "click",
-  function() {
-    el("resetBox").classList.toggle("hidden");
-    el("signupBox").classList.add("hidden");
-    setAuthMessage("", "");
-  }
-);
+el("showResetButton").addEventListener("click", function() {
+  el("resetBox").classList.toggle("hidden");
+  el("signupBox").classList.add("hidden");
+  setAuthMessage("", "");
+});
 
 /* SIGN IN */
 
@@ -1028,7 +938,6 @@ el("newPasswordForm").addEventListener("submit", async function(event) {
 
     recoveryMode = false;
     el("newPasswordBox").classList.add("hidden");
-
     setAuthMessage(t("passwordSuccess"), "success");
 
   } catch (error) {
@@ -1074,29 +983,25 @@ async function loadParentRecords() {
   el("paymentsList").textContent = t("loading");
 
   try {
+    const studentResult = await client
+      .from("asif_students")
+      .select(`
+        id,
+        full_name,
+        student_number,
+        parent_name,
+        parent_phone,
+        class_name,
+        enrollment_status
+      `)
+      .order("full_name");
 
-/*
-  RLS policies restrict the returned records
-  to the authenticated parent's linked students.
-*/
-const studentResult = await client
-  .from("asif_students")
-  .select(`
-    id,
-    full_name,
-    student_number,
-    parent_name,
-    parent_phone,
-    class_name,
-    enrollment_status
-  `)
-  .order("full_name");
+    if (studentResult.error) throw studentResult.error;
 
-if (studentResult.error) throw studentResult.error;
+    parentStudents = studentResult.data || [];
 
-parentStudents = studentResult.data || [];
+    const studentIds = parentStudents.map(student => student.id);
 
-const studentIds = parentStudents.map(student => student.id);
     parentInvoices = [];
     parentPayments = [];
     parentAcademicYears = [];
@@ -1146,8 +1051,11 @@ const studentIds = parentStudents.map(student => student.id);
       }
 
       const yearIds = [
-        ...new Set(parentInvoices.map(invoice => invoice.academic_year_id)
-          .filter(Boolean))
+        ...new Set(
+          parentInvoices
+            .map(invoice => invoice.academic_year_id)
+            .filter(Boolean)
+        )
       ];
 
       if (yearIds.length > 0) {
@@ -1172,7 +1080,11 @@ const studentIds = parentStudents.map(student => student.id);
       parentStudents.length === 0 ? "" : "success"
     );
 
+    return true;
+
   } catch (error) {
+    console.error("ASIF parent records loading error:", error);
+
     showMessage(
       el("dashboardMessage"),
       t("loadingError") + " " + error.message,
@@ -1182,7 +1094,122 @@ const studentIds = parentStudents.map(student => student.id);
     el("studentsList").textContent = t("loadingError");
     el("invoicesList").textContent = t("loadingError");
     el("paymentsList").textContent = t("loadingError");
+
+    return false;
   }
+}
+
+/* =====================================
+   SAFE PENDING PAYMENT RECONCILIATION
+===================================== */
+
+/*
+  This function ONLY checks existing payment IDs.
+
+  It does NOT call /api/campay/create.
+  It does NOT initiate a new collection.
+  It does NOT update payment statuses directly.
+
+  The secure status endpoint verifies the result
+  with CamPay and updates the database when valid.
+*/
+
+async function reconcileExistingPendingPayments() {
+  const pendingPayments = parentPayments.filter(function(payment) {
+    return (
+      payment.payment_status === "pending" &&
+      (
+        payment.payment_method === "mtn_momo" ||
+        payment.payment_method === "orange_money"
+      ) &&
+      payment.id
+    );
+  });
+
+  if (pendingPayments.length === 0) {
+    return {
+      checked: 0,
+      uncertain: false
+    };
+  }
+
+  const { data: sessionData, error: sessionError } =
+    await client.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  const accessToken = sessionData.session?.access_token;
+
+  if (!accessToken) {
+    throw new Error("Authentication required to check pending payments.");
+  }
+
+  let checked = 0;
+  let uncertain = false;
+
+  /*
+    Limit each refresh to 10 existing payments.
+    Remaining pending payments can be checked on
+    another refresh.
+  */
+  const paymentsToCheck = pendingPayments.slice(0, 10);
+
+  for (const payment of paymentsToCheck) {
+    try {
+      const response = await fetch("/api/campay/status", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + accessToken
+        },
+        body: JSON.stringify({
+          payment_id: payment.id
+        })
+      });
+
+      let result = {};
+
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+
+      /*
+        HTTP 202 may mean the payment is still pending.
+        Other non-success responses are treated as
+        uncertain; they are never manually changed.
+      */
+      if (!response.ok && response.status !== 202) {
+        uncertain = true;
+        continue;
+      }
+
+      checked++;
+
+      if (
+        result.manual_reconciliation_required ||
+        result.error
+      ) {
+        uncertain = true;
+      }
+
+    } catch (error) {
+      console.error(
+        "Pending payment status check failed:",
+        payment.id,
+        error
+      );
+
+      uncertain = true;
+    }
+  }
+
+  return {
+    checked,
+    uncertain,
+    moreRemaining: pendingPayments.length > paymentsToCheck.length
+  };
 }
 
 /* =====================================
@@ -1252,7 +1279,6 @@ function invoiceStatus(invoice) {
    RENDER INVOICES
 ===================================== */
 
-
 function renderInvoices() {
   const container = el("invoicesList");
   container.replaceChildren();
@@ -1275,7 +1301,6 @@ function renderInvoices() {
     card.className = "record-card";
 
     const student = students.get(invoice.student_id);
-
     const status = invoiceStatus(invoice);
 
     const statusNode = makeText(
@@ -1332,10 +1357,7 @@ function renderInvoices() {
         )
       );
 
-      const phoneLabel = makeText(
-        "label",
-        t("phoneLabel")
-      );
+      const phoneLabel = makeText("label", t("phoneLabel"));
 
       const phoneInput = document.createElement("input");
       phoneInput.type = "tel";
@@ -1400,7 +1422,13 @@ function renderInvoices() {
             })
           });
 
-          const result = await response.json();
+          let result = {};
+
+          try {
+            result = await response.json();
+          } catch {
+            result = {};
+          }
 
           if (
             result.manual_reconciliation_required ||
@@ -1410,7 +1438,7 @@ function renderInvoices() {
             return;
           }
 
-          if (!result.success || !result.payment_id) {
+          if (!response.ok || !result.success || !result.payment_id) {
             throw new Error(result.error || t("paymentError"));
           }
 
@@ -1432,7 +1460,13 @@ function renderInvoices() {
               })
             });
 
-            const statusResult = await statusResponse.json();
+            let statusResult = {};
+
+            try {
+              statusResult = await statusResponse.json();
+            } catch {
+              statusResult = {};
+            }
 
             if (
               !statusResponse.ok &&
@@ -1456,6 +1490,7 @@ function renderInvoices() {
               statusResult.status === "cancelled"
             ) {
               message.textContent = t("paymentFailed");
+              await loadParentRecords();
               return;
             }
 
@@ -1470,6 +1505,10 @@ function renderInvoices() {
         } catch (error) {
           console.error("ASIF payment error:", error);
           message.textContent = t("paymentUncertain");
+        } finally {
+          mtnButton.disabled = false;
+          orangeButton.disabled = false;
+          phoneInput.disabled = false;
         }
       }
 
@@ -1495,8 +1534,6 @@ function renderInvoices() {
     container.appendChild(card);
   });
 }
-
-
 
 /* =====================================
    RENDER PAYMENT HISTORY
@@ -1588,12 +1625,93 @@ function renderAllRecords() {
 }
 
 /* =====================================
-   REFRESH
+   REFRESH AND RECONCILE
 ===================================== */
+
+async function refreshAndReconcile() {
+  if (refreshInProgress) return;
+
+  refreshInProgress = true;
+
+  const button = el("refreshButton");
+  button.disabled = true;
+
+  try {
+    showMessage(
+      el("dashboardMessage"),
+      t("loading"),
+      ""
+    );
+
+    /*
+      First load the latest records so that only
+      currently pending online payments are checked.
+    */
+    const loaded = await loadParentRecords();
+
+    if (!loaded) return;
+
+    showMessage(
+      el("dashboardMessage"),
+      t("checkingExistingPayments"),
+      ""
+    );
+
+    const result = await reconcileExistingPendingPayments();
+
+    /*
+      Reload after status checks so confirmed or failed
+      results returned by the secure server endpoint
+      appear in the parent's records and totals.
+    */
+    if (result.checked > 0) {
+      const reloaded = await loadParentRecords();
+
+      if (!reloaded) return;
+    }
+
+    let message;
+
+    if (result.checked === 0) {
+      message = result.uncertain
+        ? t("paymentUncertain")
+        : t("reconciliationNone");
+    } else if (
+      result.uncertain ||
+      result.moreRemaining
+    ) {
+      message = t("reconciliationPartial")
+        .replace("{count}", String(result.checked));
+    } else {
+      message = t("reconciliationComplete")
+        .replace("{count}", String(result.checked));
+    }
+
+    showMessage(
+      el("dashboardMessage"),
+      message,
+      result.uncertain || result.moreRemaining ? "" : "success"
+    );
+
+  } catch (error) {
+    console.error("ASIF refresh/reconciliation error:", error);
+
+    showMessage(
+      el("dashboardMessage"),
+      t("paymentUncertain"),
+      "error"
+    );
+
+  } finally {
+    refreshInProgress = false;
+    button.disabled = false;
+    button.textContent = t("refresh");
+  }
+}
 
 el("refreshButton").addEventListener(
   "click",
-  loadParentRecords
+  refreshAndReconcile
 );
 
 /* =====================================
@@ -1665,8 +1783,6 @@ client.auth.onAuthStateChange(function(event, session) {
 checkSession();
 
 </script>
-
-
 
 </body>
 </html>
