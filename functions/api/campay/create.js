@@ -95,13 +95,39 @@ async function getCampayToken(env, baseUrl) {
     }
   });
 
-  const data = await response.json().catch(() => null);
+  const responseText = await response.text();
+  let data = null;
 
-  if (!response.ok || !data || !data.token) {
-    throw new Error("CAMPAY_AUTH_FAILED");
+  try {
+    data = JSON.parse(responseText);
+  } catch {
+    data = null;
   }
 
-  return data.token;
+  if (
+    !response.ok ||
+    !data ||
+    typeof data.token !== "string" ||
+    !data.token.trim()
+  ) {
+    // Record only safe diagnostic fields.
+    // Never store credentials, authorization headers,
+    // access tokens, or the raw response body.
+    const providerErrorCode =
+      typeof data?.code === "string"
+        ? data.code.slice(0, 80)
+        : typeof data?.error === "string"
+          ? data.error.slice(0, 80)
+          : null;
+
+    const error = new Error("CAMPAY_AUTH_FAILED");
+    error.providerHttpStatus = response.status;
+    error.providerErrorCode = providerErrorCode;
+
+    throw error;
+  }
+
+  return data.token.trim();
 }
 
 export async function onRequestPost({ request, env }) {
@@ -122,7 +148,10 @@ export async function onRequestPost({ request, env }) {
     for (const key of required) {
       if (!env[key]) {
         return json(
-          { success: false, message: "Payment service configuration is incomplete." },
+          {
+            success: false,
+            message: "Payment service configuration is incomplete."
+          },
           503
         );
       }
@@ -133,7 +162,10 @@ export async function onRequestPost({ request, env }) {
 
     if (!["DEV", "PROD"].includes(environment)) {
       return json(
-        { success: false, message: "Invalid payment environment configuration." },
+        {
+          success: false,
+          message: "Invalid payment environment configuration."
+        },
         503
       );
     }
@@ -149,7 +181,10 @@ export async function onRequestPost({ request, env }) {
 
     if (!origin || origin !== requestOrigin) {
       return json(
-        { success: false, message: "Request origin not allowed." },
+        {
+          success: false,
+          message: "Request origin not allowed."
+        },
         403
       );
     }
@@ -160,7 +195,10 @@ export async function onRequestPost({ request, env }) {
 
     if (!bearerMatch) {
       return json(
-        { success: false, message: "Please sign in again." },
+        {
+          success: false,
+          message: "Please sign in again."
+        },
         401
       );
     }
@@ -179,7 +217,10 @@ export async function onRequestPost({ request, env }) {
 
     if (!authResponse.ok) {
       return json(
-        { success: false, message: "Your session is invalid. Please sign in again." },
+        {
+          success: false,
+          message: "Your session is invalid. Please sign in again."
+        },
         401
       );
     }
@@ -206,7 +247,10 @@ export async function onRequestPost({ request, env }) {
 
     if (!body) {
       return json(
-        { success: false, message: "Invalid request data." },
+        {
+          success: false,
+          message: "Invalid request data."
+        },
         400
       );
     }
@@ -220,14 +264,20 @@ export async function onRequestPost({ request, env }) {
 
     if (!uuidPattern.test(invoiceId)) {
       return json(
-        { success: false, message: "Invalid invoice reference." },
+        {
+          success: false,
+          message: "Invalid invoice reference."
+        },
         400
       );
     }
 
     if (!["mtn_momo", "orange_money"].includes(paymentMethod)) {
       return json(
-        { success: false, message: "Unsupported payment method." },
+        {
+          success: false,
+          message: "Unsupported payment method."
+        },
         400
       );
     }
@@ -298,24 +348,36 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 8. Obtain CamPay authentication before submitting collection.
-    // If this fails, collection has not been attempted, so the
-    // pending database payment can safely be marked failed.
+    // If authentication fails, collection has not been attempted.
     let campayToken;
 
     try {
       campayToken = await getCampayToken(env, baseUrl);
-    } catch {
+    } catch (error) {
+      const diagnostic = {
+        reason: "CamPay authentication failed before collection submission.",
+        provider_http_status:
+          Number.isInteger(error?.providerHttpStatus)
+            ? error.providerHttpStatus
+            : null,
+        provider_error_code:
+          typeof error?.providerErrorCode === "string"
+            ? error.providerErrorCode
+            : null
+      };
+
       await markFailed(
         env,
         paymentId,
-        "CamPay authentication failed before collection submission."
+        JSON.stringify(diagnostic)
       );
 
       return json(
         {
           success: false,
           payment_id: paymentId,
-          message: "The payment provider is temporarily unavailable. Please try again later."
+          message:
+            "CamPay authentication failed. Please contact ASIF for verification."
         },
         502
       );
@@ -467,8 +529,8 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 13. Record the successful initiation. This does NOT mean
-    // the payment itself has been confirmed.
+    // 13. Record the successful initiation.
+    // This does NOT mean the payment itself has been confirmed.
     const auditSaved = await recordEvent(
       env,
       paymentId,
@@ -507,8 +569,8 @@ export async function onRequestPost({ request, env }) {
       200
     );
   } catch {
-    // Never mark a payment failed if collection may have reached
-    // CamPay. It must remain pending for reconciliation.
+    // Never mark a payment failed if collection may have reached CamPay.
+    // It must remain pending for reconciliation.
     if (paymentId) {
       if (!collectionAttempted) {
         await markFailed(
