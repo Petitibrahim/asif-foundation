@@ -83,16 +83,17 @@ async function markFailed(env, paymentId, reason) {
 }
 
 async function getCampayToken(env, baseUrl) {
-  const credentials = btoa(
-    `${env.CAMPAY_APP_USERNAME}:${env.CAMPAY_APP_PASSWORD}`
-  );
-
+  // Use the same JSON authentication method verified by test-auth.js.
+  // Do not use Basic Authentication for this CamPay integration.
   const response = await fetch(`${baseUrl}/api/token/`, {
     method: "POST",
     headers: {
-      Authorization: `Basic ${credentials}`,
       "Content-Type": "application/json"
-    }
+    },
+    body: JSON.stringify({
+      username: env.CAMPAY_APP_USERNAME,
+      password: env.CAMPAY_APP_PASSWORD
+    })
   });
 
   const responseText = await response.text();
@@ -110,9 +111,8 @@ async function getCampayToken(env, baseUrl) {
     typeof data.token !== "string" ||
     !data.token.trim()
   ) {
-    // Record only safe diagnostic fields.
-    // Never store credentials, authorization headers,
-    // access tokens, or the raw response body.
+    // Store only safe diagnostic fields.
+    // Never store credentials, tokens or raw response bodies.
     const providerErrorCode =
       typeof data?.code === "string"
         ? data.code.slice(0, 80)
