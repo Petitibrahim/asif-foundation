@@ -689,6 +689,22 @@
   </p>
 </section>
 
+
+<!-- CAMPAY AUTHENTICATION TEST -->
+<section class="admin-section" id="campayAuthTestPanel">
+  <h2>CamPay Connection Test</h2>
+  <p>Test CamPay DEMO authentication without making a payment.</p>
+
+  <button type="button" id="testCampayAuthButton">
+    Test CamPay Authentication
+  </button>
+
+  <p id="campayAuthTestMessage" role="status">
+    No test has been performed yet.
+  </p>
+</section>
+
+
 <!-- HOMEPAGE INFORMATION MANAGER -->
 <section class="panel" id="homepageManager">
   <h2>Homepage Information</h2>
@@ -3160,6 +3176,64 @@ document.getElementById("refreshLedgerButton").addEventListener(
   "click",
   loadTransactionLedger
 );
+
+
+/* CAMPAY AUTHENTICATION TEST */
+
+const testCampayAuthButton =
+  document.getElementById("testCampayAuthButton");
+
+if (testCampayAuthButton) {
+  testCampayAuthButton.addEventListener("click", async () => {
+    const message = document.getElementById("campayAuthTestMessage");
+
+    testCampayAuthButton.disabled = true;
+    message.textContent = "Testing CamPay authentication...";
+
+    try {
+      const { data, error } = await client.auth.getSession();
+
+      if (error) throw error;
+
+      const accessToken = data?.session?.access_token;
+
+      if (!accessToken) {
+        throw new Error("Your owner login session has expired.");
+      }
+
+      const response = await fetch("/api/campay/test-auth", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        message.textContent =
+          "TEST FAILED: " +
+          (result.message || result.error || "Unknown error") +
+          (result.http_status
+            ? " (HTTP " + result.http_status + ")"
+            : "");
+        return;
+      }
+
+      message.textContent =
+        "SUCCESS: CamPay authentication works. No payment was submitted.";
+
+    } catch (error) {
+      message.textContent = "TEST ERROR: " + error.message;
+    } finally {
+      testCampayAuthButton.disabled = false;
+    }
+  });
+}
+
+
 
 /* REFRESH AND SIGN OUT */
 
