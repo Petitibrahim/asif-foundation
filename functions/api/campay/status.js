@@ -69,25 +69,37 @@ async function recordEventIfMissing(env, paymentId, eventType, details = {}) {
 }
 
 async function getCampayToken(env, baseUrl) {
-  const credentials = btoa(
-    `${env.CAMPAY_APP_USERNAME}:${env.CAMPAY_APP_PASSWORD}`
-  );
-
+  // JSON authentication: same method verified by test-auth.js.
   const response = await fetch(`${baseUrl}/api/token/`, {
     method: "POST",
     headers: {
-      Authorization: `Basic ${credentials}`,
       "Content-Type": "application/json"
-    }
+    },
+    body: JSON.stringify({
+      username: env.CAMPAY_APP_USERNAME,
+      password: env.CAMPAY_APP_PASSWORD
+    })
   });
 
-  const data = await response.json().catch(() => null);
+  const responseText = await response.text();
+  let data = null;
 
-  if (!response.ok || !data || !data.token) {
+  try {
+    data = JSON.parse(responseText);
+  } catch {
+    data = null;
+  }
+
+  if (
+    !response.ok ||
+    !data ||
+    typeof data.token !== "string" ||
+    !data.token.trim()
+  ) {
     throw new Error("CAMPAY_AUTH_FAILED");
   }
 
-  return data.token;
+  return data.token.trim();
 }
 
 async function loadPayment(env, paymentId) {
@@ -337,9 +349,9 @@ export async function onRequestPost({ request, env }) {
     // 9. Return already failed or cancelled payments.
     if (["failed", "cancelled"].includes(payment.payment_status)) {
       const auditType =
-  payment.payment_status === "failed"
-    ? "campay_payment_status_recovered"
-    : "campay_payment_cancelled";
+        payment.payment_status === "failed"
+          ? "campay_payment_status_recovered"
+          : "campay_payment_cancelled";
 
       const auditSaved = await recordEventIfMissing(
         env,
@@ -393,7 +405,7 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 11. Obtain CamPay access token.
+    // 11. Obtain CamPay access token using JSON authentication.
     const campayToken = await getCampayToken(env, baseUrl);
 
     // 12. Ask CamPay for the actual transaction status.
@@ -541,7 +553,7 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 16. Interpret only documented provider statuses.
+    // 16. Interpret provider statuses.
     const providerStatus = String(providerData.status || "").toUpperCase();
 
     if (providerStatus === "PENDING") {
