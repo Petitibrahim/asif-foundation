@@ -82,8 +82,43 @@ async function markFailed(env, paymentId, reason) {
   }
 }
 
+// Extract only selected, bounded diagnostic fields.
+// Never store the complete provider response, credentials or tokens.
+function getSafeProviderDiagnostics(data, responseText, contentType) {
+  const safeString = (value, maxLength = 300) => {
+    if (typeof value !== "string") return null;
+
+    return value
+      .replace(/[\r\n\t]/g, " ")
+      .replace(/[\u0000-\u001f\u007f]/g, "")
+      .trim()
+      .slice(0, maxLength) || null;
+  };
+
+  const code =
+    safeString(data?.code, 80) ||
+    safeString(data?.error_code, 80) ||
+    null;
+
+  const message =
+    safeString(data?.message) ||
+    safeString(data?.error_description) ||
+    safeString(data?.detail) ||
+    safeString(data?.reason) ||
+    (typeof data?.error === "string"
+      ? safeString(data.error)
+      : null);
+
+  return {
+    provider_error_code: code,
+    provider_error_message: message,
+    provider_content_type: safeString(contentType, 120),
+    provider_response_is_json: Boolean(data),
+    provider_response_length: responseText.length
+  };
+}
+
 async function getCampayToken(env, baseUrl) {
-  // Use the same JSON authentication method verified by test-auth.js.
   const response = await fetch(`${baseUrl}/api/token/`, {
     method: "POST",
     headers: {
@@ -110,16 +145,13 @@ async function getCampayToken(env, baseUrl) {
     typeof data.token !== "string" ||
     !data.token.trim()
   ) {
-    const providerErrorCode =
-      typeof data?.code === "string"
-        ? data.code.slice(0, 80)
-        : typeof data?.error === "string"
-          ? data.error.slice(0, 80)
-          : null;
-
     const error = new Error("CAMPAY_AUTH_FAILED");
     error.providerHttpStatus = response.status;
-    error.providerErrorCode = providerErrorCode;
+    error.providerDiagnostics = getSafeProviderDiagnostics(
+      data,
+      responseText,
+      response.headers.get("Content-Type")
+    );
 
     throw error;
   }
@@ -297,12 +329,9 @@ export async function onRequestPost({ request, env }) {
       : `237${phone}`;
 
     // 6. Generate a unique UUID4 accepted by CamPay.
-    // This same reference is stored in ASIF and sent to CamPay.
     const externalReference = crypto.randomUUID();
 
-    // 7. Ask the secure database RPC to verify ownership,
-    // lock the invoice, calculate the balance and create
-    // the pending payment. Never trust an amount from the browser.
+    // 7. Verify invoice ownership and create pending payment.
     const rpcResponse = await supabaseRequest(
       env,
       "rpc/asif_create_online_fee_payment",
@@ -345,7 +374,7 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 8. Obtain CamPay authentication before submitting collection.
+    // 8. Obtain CamPay authentication before collection.
     let campayToken;
 
     try {
@@ -357,10 +386,7 @@ export async function onRequestPost({ request, env }) {
           Number.isInteger(error?.providerHttpStatus)
             ? error.providerHttpStatus
             : null,
-        provider_error_code:
-          typeof error?.providerErrorCode === "string"
-            ? error.providerErrorCode
-            : null
+        ...(error?.providerDiagnostics || {})
       };
 
       await markFailed(
@@ -380,12 +406,13 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 9. Submit the collection request.
-    // From this point onward, any uncertain result stays pending.
+    // 9. Submit collection request.
+    // After this point, an uncertain result must remain pending.
     collectionAttempted = true;
 
     let collectResponse;
-    let campayData;
+    let responseText;
+    let campayData = null;
 
     try {
       collectResponse = await fetch(`${baseUrl}/api/collect/`, {
@@ -403,7 +430,13 @@ export async function onRequestPost({ request, env }) {
         })
       });
 
-      campayData = await collectResponse.json().catch(() => null);
+      responseText = await collectResponse.text();
+
+      try {
+        campayData = JSON.parse(responseText);
+      } catch {
+        campayData = null;
+      }
     } catch {
       await recordEvent(
         env,
@@ -427,8 +460,14 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 10. An uncertain provider response must remain pending.
+    // 10. Record safe diagnostics for unsuccessful responses.
     if (!collectResponse.ok || !campayData) {
+      const diagnostics = getSafeProviderDiagnostics(
+        campayData,
+        responseText,
+        collectResponse.headers.get("Content-Type")
+      );
+
       await recordEvent(
         env,
         paymentId,
@@ -436,7 +475,8 @@ export async function onRequestPost({ request, env }) {
         {
           reason: "Provider returned an unsuccessful or unreadable response.",
           provider_http_status: collectResponse.status,
-          external_reference: externalReference
+          external_reference: externalReference,
+          ...diagnostics
         }
       ).catch(() => false);
 
@@ -482,7 +522,7 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 12. Store the provider reference for secure status checking.
+    // 12. Store provider reference for secure status checking.
     const saveReferenceResponse = await supabaseRequest(
       env,
       `asif_fee_payments?id=eq.${encodeURIComponent(paymentId)}&payment_status=eq.pending`,
@@ -538,8 +578,7 @@ export async function onRequestPost({ request, env }) {
       }
     ).catch(() => false);
 
-    // 14. Return pending. Only the status endpoint may confirm
-    // payment after independently verifying CamPay's status.
+    // 14. Return pending. Status endpoint alone may confirm payment.
     return json(
       {
         success: true,
@@ -564,7 +603,7 @@ export async function onRequestPost({ request, env }) {
       200
     );
   } catch {
-    // Never mark a payment failed if collection may have reached CamPay.
+    // Never mark failed after collection may have reached CamPay.
     if (paymentId) {
       if (!collectionAttempted) {
         await markFailed(
