@@ -31,21 +31,13 @@ async function getRows(env, path) {
   }
 
   const rows = await response.json();
-
   return Array.isArray(rows) ? rows : [];
 }
 
-async function recordEventIfMissing(env, paymentId, eventType, details = {}) {
+// Records every individual check. Unlike final-event recovery,
+// this function deliberately does not deduplicate repeated checks.
+async function recordEvent(env, paymentId, eventType, details = {}) {
   try {
-    const existing = await getRows(
-      env,
-      `asif_payment_events?payment_id=eq.${encodeURIComponent(paymentId)}&event_type=eq.${encodeURIComponent(eventType)}&select=id&limit=1`
-    );
-
-    if (existing.length > 0) {
-      return true;
-    }
-
     const response = await supabaseRequest(
       env,
       "asif_payment_events",
@@ -68,6 +60,32 @@ async function recordEventIfMissing(env, paymentId, eventType, details = {}) {
   }
 }
 
+// Used for final events that should exist only once.
+async function recordEventIfMissing(
+  env,
+  paymentId,
+  eventType,
+  details = {}
+) {
+  try {
+    const existing = await getRows(
+      env,
+      `asif_payment_events?payment_id=eq.${encodeURIComponent(paymentId)}&event_type=eq.${encodeURIComponent(eventType)}&select=id&limit=1`
+    );
+
+    if (existing.length > 0) return true;
+
+    return await recordEvent(
+      env,
+      paymentId,
+      eventType,
+      details
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function getCampayToken(env, baseUrl) {
   const response = await fetch(`${baseUrl}/api/token/`, {
     method: "POST",
@@ -81,6 +99,7 @@ async function getCampayToken(env, baseUrl) {
   });
 
   const responseText = await response.text();
+
   let data = null;
 
   try {
@@ -128,11 +147,13 @@ async function updatePayment(env, paymentId, values) {
   }
 
   const rows = await response.json();
-
   return Array.isArray(rows) ? rows : [];
 }
 
 export async function onRequestPost({ request, env }) {
+  let auditPaymentId = null;
+  let processingStage = "configuration_check";
+
   try {
     // 1. Check server configuration.
     const required = [
@@ -157,6 +178,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 2. Validate CamPay environment.
+    processingStage = "environment_validation";
+
     const environment = env.CAMPAY_ENVIRONMENT.trim().toUpperCase();
 
     if (!["DEV", "PROD"].includes(environment)) {
@@ -175,6 +198,8 @@ export async function onRequestPost({ request, env }) {
         : "https://www.campay.co";
 
     // 3. Require a same-origin request.
+    processingStage = "origin_validation";
+
     const origin = request.headers.get("Origin");
     const requestOrigin = new URL(request.url).origin;
 
@@ -189,6 +214,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 4. Authenticate the parent.
+    processingStage = "parent_authentication";
+
     const authorization = request.headers.get("Authorization") || "";
     const bearerMatch = authorization.match(/^Bearer\s+(.+)$/i);
 
@@ -242,6 +269,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 5. Validate payment ID.
+    processingStage = "payment_id_validation";
+
     const body = await request.json().catch(() => null);
 
     if (!body) {
@@ -269,7 +298,11 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
+    auditPaymentId = paymentId;
+
     // 6. Load the payment.
+    processingStage = "payment_database_lookup";
+
     const payment = await loadPayment(env, paymentId);
 
     if (!payment) {
@@ -283,6 +316,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 7. Verify invoice and student ownership.
+    processingStage = "parent_ownership_verification";
+
     const invoices = await getRows(
       env,
       `asif_fee_invoices?id=eq.${encodeURIComponent(payment.invoice_id)}&select=id,student_id&limit=1`
@@ -322,7 +357,21 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 8. Return already confirmed payments.
+    // 8. Record that this authenticated parent initiated a status check.
+    const checkStartedAt = new Date().toISOString();
+
+    await recordEvent(
+      env,
+      paymentId,
+      "campay_status_check_started",
+      {
+        check_started_at: checkStartedAt,
+        current_payment_status: payment.payment_status,
+        payment_method: payment.payment_method
+      }
+    );
+
+    // 9. Return already confirmed payments.
     if (payment.payment_status === "confirmed") {
       const auditSaved = await recordEventIfMissing(
         env,
@@ -331,6 +380,15 @@ export async function onRequestPost({ request, env }) {
         {
           recovered: true,
           receipt_number: payment.receipt_number || null
+        }
+      );
+
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_already_confirmed",
+        {
+          checked_at: new Date().toISOString()
         }
       );
 
@@ -345,7 +403,7 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 9. Return already failed or cancelled payments.
+    // 10. Return already failed or cancelled payments.
     if (["failed", "cancelled"].includes(payment.payment_status)) {
       const auditType =
         payment.payment_status === "failed"
@@ -357,6 +415,16 @@ export async function onRequestPost({ request, env }) {
         paymentId,
         auditType,
         { recovered: true }
+      );
+
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_terminal",
+        {
+          checked_at: new Date().toISOString(),
+          payment_status: payment.payment_status
+        }
       );
 
       return json({
@@ -372,11 +440,23 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 10. Only online pending payments can be checked.
+    // 11. Only online pending payments can be checked.
+    processingStage = "pending_payment_validation";
+
     if (
       !["mtn_momo", "orange_money"].includes(payment.payment_method) ||
       payment.payment_status !== "pending"
     ) {
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_not_eligible",
+        {
+          payment_status: payment.payment_status,
+          payment_method: payment.payment_method
+        }
+      );
+
       return json(
         {
           success: false,
@@ -390,6 +470,18 @@ export async function onRequestPost({ request, env }) {
       !payment.provider_transaction_id ||
       !payment.transaction_reference
     ) {
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_missing_reference",
+        {
+          provider_reference_available:
+            Boolean(payment.provider_transaction_id),
+          external_reference_available:
+            Boolean(payment.transaction_reference)
+        }
+      );
+
       return json(
         {
           success: false,
@@ -404,10 +496,40 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 11. Obtain CamPay access token.
-    const campayToken = await getCampayToken(env, baseUrl);
+    // 12. Obtain CamPay access token.
+    processingStage = "campay_authentication";
 
-    // 12. Ask CamPay for the actual transaction status.
+    let campayToken;
+
+    try {
+      campayToken = await getCampayToken(env, baseUrl);
+    } catch {
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_authentication_failed",
+        {
+          environment: environment,
+          checked_at: new Date().toISOString()
+        }
+      );
+
+      return json(
+        {
+          success: false,
+          pending: true,
+          payment_id: paymentId,
+          status: "pending",
+          message:
+            "Payment provider authentication failed. Your payment remains pending. Please check again later."
+        },
+        202
+      );
+    }
+
+    // 13. Ask CamPay for the actual transaction status.
+    processingStage = "campay_status_request";
+
     const providerReference = String(
       payment.provider_transaction_id
     ).trim();
@@ -423,9 +545,31 @@ export async function onRequestPost({ request, env }) {
       }
     );
 
-    const providerData = await statusResponse.json().catch(() => null);
+    const responseText = await statusResponse.text();
+
+    let providerData = null;
+
+    try {
+      providerData = JSON.parse(responseText);
+    } catch {
+      providerData = null;
+    }
 
     if (!statusResponse.ok || !providerData) {
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_api_error",
+        {
+          provider_http_status: statusResponse.status,
+          response_content_type:
+            statusResponse.headers.get("Content-Type") || null,
+          response_length: responseText.length,
+          json_parse_success: Boolean(providerData),
+          checked_at: new Date().toISOString()
+        }
+      );
+
       return json(
         {
           success: false,
@@ -439,13 +583,15 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 13. Require an exact provider transaction reference match.
+    // 14. Require an exact provider transaction reference match.
+    processingStage = "provider_reference_verification";
+
     if (
       typeof providerData.reference !== "string" ||
       !providerData.reference.trim() ||
       providerData.reference.trim() !== providerReference
     ) {
-      await recordEventIfMissing(
+      await recordEvent(
         env,
         paymentId,
         "campay_reference_mismatch",
@@ -463,18 +609,21 @@ export async function onRequestPost({ request, env }) {
           success: false,
           pending: true,
           payment_id: paymentId,
+          status: "pending",
           message: "Provider reference verification failed."
         },
         202
       );
     }
 
-    // 14. Require a collect transaction.
+    // 15. Require a collect transaction.
+    processingStage = "provider_endpoint_verification";
+
     if (
       typeof providerData.endpoint !== "string" ||
       providerData.endpoint.trim().toLowerCase() !== "collect"
     ) {
-      await recordEventIfMissing(
+      await recordEvent(
         env,
         paymentId,
         "campay_endpoint_mismatch",
@@ -492,19 +641,22 @@ export async function onRequestPost({ request, env }) {
           success: false,
           pending: true,
           payment_id: paymentId,
+          status: "pending",
           message: "Provider transaction type verification failed."
         },
         202
       );
     }
 
-    // 15. Verify external reference.
+    // 16. Verify external reference.
+    processingStage = "external_reference_verification";
+
     if (
       typeof providerData.external_reference !== "string" ||
       providerData.external_reference.trim() !==
         String(payment.transaction_reference).trim()
     ) {
-      await recordEventIfMissing(
+      await recordEvent(
         env,
         paymentId,
         "campay_external_reference_mismatch",
@@ -522,13 +674,16 @@ export async function onRequestPost({ request, env }) {
           success: false,
           pending: true,
           payment_id: paymentId,
+          status: "pending",
           message: "Payment reference verification failed."
         },
         202
       );
     }
 
-    // 16. Verify amount and currency.
+    // 17. Verify amount and currency.
+    processingStage = "amount_currency_verification";
+
     const providerAmount = Number(providerData.amount);
     const databaseAmount = Number(payment.amount);
 
@@ -538,7 +693,7 @@ export async function onRequestPost({ request, env }) {
       String(providerData.currency || "").toUpperCase() !== "XAF" ||
       String(payment.currency || "").toUpperCase() !== "XAF"
     ) {
-      await recordEventIfMissing(
+      await recordEvent(
         env,
         paymentId,
         "campay_amount_or_currency_mismatch",
@@ -556,6 +711,7 @@ export async function onRequestPost({ request, env }) {
           success: false,
           pending: true,
           payment_id: paymentId,
+          status: "pending",
           message:
             "The provider amount or currency did not match the invoice payment. ASIF must review this transaction."
         },
@@ -563,7 +719,9 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 17. Verify the payment operator.
+    // 18. Verify the payment operator.
+    processingStage = "operator_verification";
+
     const operator = String(
       providerData.operator || ""
     ).toUpperCase();
@@ -574,7 +732,7 @@ export async function onRequestPost({ request, env }) {
         : "ORANGE";
 
     if (operator !== expectedOperator) {
-      await recordEventIfMissing(
+      await recordEvent(
         env,
         paymentId,
         "campay_operator_mismatch",
@@ -589,18 +747,32 @@ export async function onRequestPost({ request, env }) {
           success: false,
           pending: true,
           payment_id: paymentId,
+          status: "pending",
           message: "The payment operator could not be verified."
         },
         202
       );
     }
 
-    // 18. Interpret provider status.
+    // 19. Interpret provider status.
+    processingStage = "provider_status_interpretation";
+
     const providerStatus = String(
       providerData.status || ""
     ).toUpperCase();
 
     if (providerStatus === "PENDING") {
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_pending",
+        {
+          provider_status: "PENDING",
+          provider_reference: providerReference,
+          checked_at: new Date().toISOString()
+        }
+      );
+
       return json({
         success: true,
         pending: true,
@@ -612,8 +784,10 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 19. Confirm only after every provider check passes.
+    // 20. Confirm only after every provider check passes.
     if (providerStatus === "SUCCESSFUL") {
+      processingStage = "payment_confirmation";
+
       const receiptNumber =
         `ASIF-RCP-${crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase()}`;
 
@@ -633,11 +807,23 @@ export async function onRequestPost({ request, env }) {
         updatedRows.length === 0 &&
         currentPayment?.payment_status !== "confirmed"
       ) {
+        await recordEvent(
+          env,
+          paymentId,
+          "campay_confirmation_update_conflict",
+          {
+            provider_status: "SUCCESSFUL",
+            current_database_status:
+              currentPayment?.payment_status || "not_found"
+          }
+        );
+
         return json(
           {
             success: false,
             pending: true,
             payment_id: paymentId,
+            status: "pending",
             message:
               "The payment record changed while being verified. Please check again."
           },
@@ -661,6 +847,17 @@ export async function onRequestPost({ request, env }) {
         }
       );
 
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_successful",
+        {
+          provider_status: "SUCCESSFUL",
+          provider_reference: providerReference,
+          checked_at: new Date().toISOString()
+        }
+      );
+
       return json({
         success: true,
         confirmed: true,
@@ -673,8 +870,10 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 20. Mark failed only when CamPay explicitly reports FAILED.
+    // 21. Mark failed only when CamPay explicitly reports FAILED.
     if (providerStatus === "FAILED") {
+      processingStage = "payment_failure_update";
+
       const updatedRows = await updatePayment(
         env,
         paymentId,
@@ -700,11 +899,23 @@ export async function onRequestPost({ request, env }) {
           });
         }
 
+        await recordEvent(
+          env,
+          paymentId,
+          "campay_failure_update_conflict",
+          {
+            provider_status: "FAILED",
+            current_database_status:
+              currentPayment?.payment_status || "not_found"
+          }
+        );
+
         return json(
           {
             success: false,
             pending: true,
             payment_id: paymentId,
+            status: "pending",
             message:
               "The payment record changed while being verified. Please check again."
           },
@@ -730,6 +941,17 @@ export async function onRequestPost({ request, env }) {
         }
       );
 
+      await recordEvent(
+        env,
+        paymentId,
+        "campay_status_check_failed",
+        {
+          provider_status: "FAILED",
+          provider_reference: providerReference,
+          checked_at: new Date().toISOString()
+        }
+      );
+
       return json({
         success: true,
         confirmed: false,
@@ -742,13 +964,14 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 21. Unknown statuses must never confirm or fail.
-    await recordEventIfMissing(
+    // 22. Unknown statuses must never confirm or fail.
+    await recordEvent(
       env,
       paymentId,
       "campay_unknown_provider_status",
       {
-        provider_status: providerStatus || "UNKNOWN"
+        provider_status: providerStatus || "UNKNOWN",
+        checked_at: new Date().toISOString()
       }
     );
 
@@ -764,11 +987,32 @@ export async function onRequestPost({ request, env }) {
       },
       202
     );
-  } catch {
+
+  } catch (error) {
+    // Record unexpected errors without exposing internal details
+    // or credentials to the parent portal.
+    if (auditPaymentId) {
+      await recordEvent(
+        env,
+        auditPaymentId,
+        "campay_status_check_error",
+        {
+          processing_stage: processingStage,
+          error_code:
+            typeof error?.message === "string"
+              ? error.message.slice(0, 100)
+              : "UNKNOWN_ERROR",
+          checked_at: new Date().toISOString()
+        }
+      );
+    }
+
     return json(
       {
         success: false,
         pending: true,
+        payment_id: auditPaymentId,
+        status: "pending",
         message:
           "Payment verification is temporarily unavailable. No payment status has been changed by this check."
       },
