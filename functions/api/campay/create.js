@@ -84,7 +84,6 @@ async function markFailed(env, paymentId, reason) {
 
 async function getCampayToken(env, baseUrl) {
   // Use the same JSON authentication method verified by test-auth.js.
-  // Do not use Basic Authentication for this CamPay integration.
   const response = await fetch(`${baseUrl}/api/token/`, {
     method: "POST",
     headers: {
@@ -111,8 +110,6 @@ async function getCampayToken(env, baseUrl) {
     typeof data.token !== "string" ||
     !data.token.trim()
   ) {
-    // Store only safe diagnostic fields.
-    // Never store credentials, tokens or raw response bodies.
     const providerErrorCode =
       typeof data?.code === "string"
         ? data.code.slice(0, 80)
@@ -299,8 +296,9 @@ export async function onRequestPost({ request, env }) {
       ? phone
       : `237${phone}`;
 
-    // 6. Generate a unique reference on the server.
-    const externalReference = `ASIF-${crypto.randomUUID()}`;
+    // 6. Generate a unique UUID4 accepted by CamPay.
+    // This same reference is stored in ASIF and sent to CamPay.
+    const externalReference = crypto.randomUUID();
 
     // 7. Ask the secure database RPC to verify ownership,
     // lock the invoice, calculate the balance and create
@@ -348,7 +346,6 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 8. Obtain CamPay authentication before submitting collection.
-    // If authentication fails, collection has not been attempted.
     let campayToken;
 
     try {
@@ -430,8 +427,7 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 10. A provider error after submission is not proof
-    // that no transaction was created. Keep the payment pending.
+    // 10. An uncertain provider response must remain pending.
     if (!collectResponse.ok || !campayData) {
       await recordEvent(
         env,
@@ -529,8 +525,7 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // 13. Record the successful initiation.
-    // This does NOT mean the payment itself has been confirmed.
+    // 13. Record successful initiation, not confirmed payment.
     const auditSaved = await recordEvent(
       env,
       paymentId,
@@ -570,7 +565,6 @@ export async function onRequestPost({ request, env }) {
     );
   } catch {
     // Never mark a payment failed if collection may have reached CamPay.
-    // It must remain pending for reconciliation.
     if (paymentId) {
       if (!collectionAttempted) {
         await markFailed(
