@@ -27,7 +27,32 @@ async function getRows(env, path) {
   const response = await supabaseRequest(env, path);
 
   if (!response.ok) {
-    throw new Error("DATABASE_READ_FAILED");
+    const responseText = await response.text();
+
+    let errorData = null;
+
+    try {
+      errorData = JSON.parse(responseText);
+    } catch {
+      errorData = null;
+    }
+
+    const errorCode =
+      typeof errorData?.code === "string"
+        ? errorData.code.slice(0, 80)
+        : "UNKNOWN_DATABASE_ERROR";
+
+    const errorMessage =
+      typeof errorData?.message === "string"
+        ? errorData.message.slice(0, 250)
+        : "Database request failed.";
+
+    const error = new Error("DATABASE_READ_FAILED");
+    error.databaseHttpStatus = response.status;
+    error.databaseErrorCode = errorCode;
+    error.databaseErrorMessage = errorMessage;
+
+    throw error;
   }
 
   const rows = await response.json();
@@ -964,33 +989,8 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 22. Unknown statuses must never confirm or fail.
-    await recordEvent(
-      env,
-      paymentId,
-      "campay_unknown_provider_status",
-      {
-        provider_status: providerStatus || "UNKNOWN",
-        checked_at: new Date().toISOString()
-      }
-    );
-
-    return json(
-      {
-        success: true,
-        pending: true,
-        confirmed: false,
-        payment_id: paymentId,
-        status: "pending",
-        message:
-          "The provider returned an unrecognized status. Your payment remains pending while ASIF verifies it."
-      },
-      202
-    );
-
-  } catch (error) {
-    // Record unexpected errors without exposing internal details
-    // or credentials to the parent portal.
+      } catch (error) {
+    // Record safe database diagnostics without exposing credentials.
     if (auditPaymentId) {
       await recordEvent(
         env,
@@ -1002,6 +1002,12 @@ export async function onRequestPost({ request, env }) {
             typeof error?.message === "string"
               ? error.message.slice(0, 100)
               : "UNKNOWN_ERROR",
+          database_http_status:
+            error?.databaseHttpStatus || null,
+          database_error_code:
+            error?.databaseErrorCode || null,
+          database_error_message:
+            error?.databaseErrorMessage || null,
           checked_at: new Date().toISOString()
         }
       );
